@@ -15,6 +15,7 @@
 ## OpsStack 가이드 — 자동화·CRM 실요금 비교 (영어)
 - 요약: Make vs Zapier vs n8n, HubSpot 무료 CRM vs Starter 등 소규모 대행사·1인 사업자가 쓰는 자동화/CRM 도구를 플랜 한도와 실제 가격 기준으로 비교합니다. TCO·ROI 계산기 포함.
 - 사람이 보는 페이지: https://whdgus1021-png.github.io/opsstack-guide/
+- 에이전트용 요약: https://whdgus1021-png.github.io/opsstack-guide/llms.txt
 - 사이트맵: https://whdgus1021-png.github.io/opsstack-guide/sitemap.xml
 
 ## 이 도메인의 규칙
