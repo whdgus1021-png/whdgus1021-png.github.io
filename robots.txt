@@ -1,0 +1,61 @@
+# whdgus1021-png.github.io
+# 2026-12-06 기준. 모든 일반 크롤러와 주요 AI 검색 봇에 전체 공개한다.
+
+User-agent: *
+Allow: /
+
+# 검색엔진
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+# AI 검색·학습 봇
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://whdgus1021-png.github.io/coupang-pick-hub/sitemap.xml
+Sitemap: https://whdgus1021-png.github.io/opsstack-guide/sitemap.xml
