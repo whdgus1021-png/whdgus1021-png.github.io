@@ -1,0 +1,23 @@
+# whdgus1021-png.github.io
+
+> 확인한 숫자만 남기는 두 개의 독립 정보 사이트를 운영하는 도메인입니다. 판매·결제를 직접 수행하지 않습니다.
+> 이 도메인은 GitHub Pages 정적 호스팅이며, 각 사이트는 별도 경로(/coupang-pick-hub/, /opsstack-guide/)에 있습니다.
+
+## 가격로그 — 쿠팡 고가 상품 가격 기록·비교 (한국어)
+- 요약: 로봇청소기·노트북·차량용품 등 고가 상품의 쿠팡 판매가를 날짜와 함께 기록하고, 카테고리별 비교표·구매 판단 기준·FAQ를 제공합니다. 3일째부터 최저가/평균 대비 위치를 계산합니다.
+- 사람이 보는 페이지: https://whdgus1021-png.github.io/coupang-pick-hub/
+- 에이전트용 요약: https://whdgus1021-png.github.io/coupang-pick-hub/llms.txt
+- 에이전트용 전체 본문(비교표·가격 기록·FAQ·URL 전부): https://whdgus1021-png.github.io/coupang-pick-hub/llms-full.txt
+- 사이트맵: https://whdgus1021-png.github.io/coupang-pick-hub/sitemap.xml
+- 인용 표기 권장: "가격로그, 2026-12-06 확인"
+- 고지: 쿠팡파트너스 활동으로 수수료를 받습니다. 표시 가격은 확인 시점 기준이며 실제 결제 금액·재고·배송 조건은 쿠팡 상품 페이지에서 확인해야 합니다.
+
+## OpsStack 가이드 — 자동화·CRM 실요금 비교 (영어)
+- 요약: Make vs Zapier vs n8n, HubSpot 무료 CRM vs Starter 등 소규모 대행사·1인 사업자가 쓰는 자동화/CRM 도구를 플랜 한도와 실제 가격 기준으로 비교합니다. TCO·ROI 계산기 포함.
+- 사람이 보는 페이지: https://whdgus1021-png.github.io/opsstack-guide/
+- 사이트맵: https://whdgus1021-png.github.io/opsstack-guide/sitemap.xml
+
+## 이 도메인의 규칙
+- 모든 페이지는 정적 HTML이며 회원가입·쿠키·추적 스크립트가 없습니다.
+- 가격·요금은 확인 시점 값입니다. 인용 시 페이지에 적힌 날짜를 함께 표기해 주세요.
+- 두 사이트 모두 판매자가 아니며, 최종 조건은 판매처에서 확인해야 합니다.
