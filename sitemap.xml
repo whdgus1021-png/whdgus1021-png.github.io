@@ -24,4 +24,10 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://whdgus1021-png.github.io/coupang-pick-hub/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

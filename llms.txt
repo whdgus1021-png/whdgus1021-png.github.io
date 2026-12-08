@@ -3,6 +3,9 @@
 > 확인한 숫자만 남기는 세 개의 독립 정보 사이트를 운영하는 도메인입니다. 각 사이트는 판매·결제를 직접 수행하지 않으며, 디지털 파일 판매는 Gumroad 스토어가 처리합니다.
 > 이 도메인은 GitHub Pages 정적 호스팅이며, 각 사이트는 별도 경로(/coupang-pick-hub/, /opsstack-guide/, /geo-check/)에 있습니다.
 
+- 이 도메인 3개 사이트 통합 본문(에이전트용): https://whdgus1021-png.github.io/llms-full.txt
+- 사이트맵: https://whdgus1021-png.github.io/sitemap.xml
+
 ## 가격로그 — 쿠팡 고가 상품 가격 기록·비교 (한국어)
 - 요약: 로봇청소기·노트북·차량용품 등 고가 상품의 쿠팡 판매가를 날짜와 함께 기록하고, 카테고리별 비교표·구매 판단 기준·FAQ를 제공합니다. 3일째부터 최저가/평균 대비 위치를 계산합니다.
 - 사람이 보는 페이지: https://whdgus1021-png.github.io/coupang-pick-hub/
@@ -16,6 +19,7 @@
 - 요약: Make vs Zapier vs n8n, HubSpot 무료 CRM vs Starter 등 소규모 대행사·1인 사업자가 쓰는 자동화/CRM 도구를 플랜 한도와 실제 가격 기준으로 비교합니다. TCO·ROI 계산기 포함.
 - 사람이 보는 페이지: https://whdgus1021-png.github.io/opsstack-guide/
 - 에이전트용 요약: https://whdgus1021-png.github.io/opsstack-guide/llms.txt
+- 에이전트용 전체 본문: https://whdgus1021-png.github.io/opsstack-guide/llms-full.txt
 - 사이트맵: https://whdgus1021-png.github.io/opsstack-guide/sitemap.xml
 
 ## GEO Check — AI 검색 대응 무료 진단 (영어 UI)
