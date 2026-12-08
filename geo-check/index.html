@@ -403,6 +403,20 @@ function fetchText(url, timeoutMs){
   return step();
 }
 
+/* try each candidate URL in order, return the first that loads */
+function fetchFirst(urls){
+  var i = 0;
+  function next(){
+    if(i >= urls.length) return Promise.resolve({ok:false, text:"", status:0, url:""});
+    var target = urls[i++];
+    return fetchText(target, 10000).then(function(r){
+      if(r.ok) return {ok:true, text:r.text, status:r.status, url:target};
+      return next();
+    });
+  }
+  return next();
+}
+
 /* ---------- robots.txt parser ---------- */
 function parseRobots(txt){
   var groups = [], cur = null;
@@ -500,6 +514,7 @@ function C(cat, weight, sev, title, detail, fix){ return {cat:cat, w:weight, sev
 function buildChecks(){
   var out = [];
   var p = state.page || null;
+  var srcNote = state.llmsUrl ? (" (read from <code>" + esc(state.llmsUrl.replace(/^https?:\/\/[^/]+/,"")) + "</code>)") : "";
 
   /* --- 1. crawler permission (25) --- */
   if(state.robotsState === "unknown"){
@@ -540,11 +555,13 @@ function buildChecks(){
     var txt = found ? state.llms : "";
     var hasH1 = /^#\s+\S/m.test(txt);
     var hasSum = /^\s*>\s*\S/m.test(txt);
-    var linkCount = (txt.match(/\[[^\]]+\]\(https?:\/\/[^)]+\)/g)||[]).length;
+    var mdLinks = (txt.match(/\[[^\]]+\]\([^)]+\)/g)||[]).length;
+    var bareLinks = (txt.match(/^\s*[-*]\s+.*https?:\/\/\S+/gm)||[]).length;
+    var linkCount = Math.max(mdLinks, bareLinks);
 
     out.push(C("llms", 8, found ? "pass" : "fail",
       found ? "llms.txt found" : "No llms.txt",
-      found ? ("A machine-readable site summary exists (" + (txt.length/1024).toFixed(1) + " KB).")
+      found ? ("A machine-readable site summary exists (" + (txt.length/1024).toFixed(1) + " KB)" + srcNote + ".")
             : "There is no <code>/llms.txt</code>, so answer engines must guess your canonical pages from navigation and links.",
       found ? "" : "Publish <code>/llms.txt</code> at the domain root — the starter below is enough to begin."));
 
@@ -661,7 +678,7 @@ function render(){
   var g = gradeOf(res.pct);
 
   $("results").classList.add("on");
-  $("resHost").textContent = state.host || "Pasted source";
+  $("resHost").textContent = (state.base && state.base.replace(/^https?:\/\//,"")) || state.host || "Pasted source";
   var gr = $("grade"); gr.textContent = g.g; gr.style.color = g.c; gr.style.borderColor = g.c;
   $("resLine").textContent = g.line + " Scored " + res.earned + " of " + res.possible + " available points.";
 
@@ -709,7 +726,7 @@ function render(){
       d.className = "f sev-" + c.sev;
       d.innerHTML = '<div class="ic">' + icon + '</div><div><div class="t">' + esc(c.title) + '</div>' +
         '<div class="d">' + c.detail + '</div>' +
-        (c.fix ? '<div class="fix"><b>Fix:</b> ' + c.fix + '</div>' : '') + '</div>';
+        (c.fix && c.sev !== "pass" ? '<div class="fix"><b>Fix:</b> ' + c.fix + '</div>' : '') + '</div>';
       gEl.appendChild(d);
     });
     body.appendChild(gEl);
@@ -717,7 +734,7 @@ function render(){
 
   /* snippets */
   var host = state.host || "example.com";
-  var origin = host ? "https://" + host : "https://example.com";
+  var origin = state.base || (host ? "https://" + host : "https://example.com");
   var botBlock = "# AI search & agent crawlers — allow citation\n" + AI_BOTS.concat(["ChatGPT-User","Claude-User","Claude-SearchBot","Perplexity-User","Applebot-Extended"]).map(function(b){
     return "User-agent: " + (typeof b === "string" ? b : b.name) + "\nAllow: /";
   }).join("\n\n") + "\n\n# Search engines\nUser-agent: *\nAllow: /\n\nSitemap: " + origin + "/sitemap.xml\n";
@@ -777,6 +794,8 @@ function runUrl(){
   var u = new URL(url);
   state.mode = "url"; state.target = url; state.host = stripWww(u.hostname);
   var origin = u.origin;
+  var dir = u.origin + u.pathname.replace(/[^/]*$/, "");
+  state.base = dir.replace(/\/$/, "");
   var btn = $("run"); btn.disabled = true; btn.textContent = "Auditing…";
 
   setStatus("Fetching page HTML…");
@@ -786,15 +805,19 @@ function runUrl(){
       return null;
     }
     setStatus("Fetching robots.txt, llms.txt, llms-full.txt…");
+    var pathLlms = dir.replace(/\/$/, "") + "/llms.txt";
+    var pathFull = dir.replace(/\/$/, "") + "/llms-full.txt";
+    var llmsCands = dir !== origin + "/" ? [pathLlms, origin + "/llms.txt"] : [origin + "/llms.txt"];
+    var fullCands = dir !== origin + "/" ? [pathFull, origin + "/llms-full.txt"] : [origin + "/llms-full.txt"];
     return Promise.all([
       fetchText(origin + "/robots.txt", 10000),
-      fetchText(origin + "/llms.txt", 10000),
-      fetchText(origin + "/llms-full.txt", 10000)
+      fetchFirst(llmsCands),
+      fetchFirst(fullCands)
     ]).then(function(r){
       state.html = page.text;
       state.page = parseHtml(page.text);
-      state.robots = r[0].text; state.robotsState = r[0].ok ? "found" : (r[0].status === 404 ? "missing" : "missing");
-      state.llms = r[1].text;   state.llmsState = r[1].ok ? "found" : "missing";
+      state.robots = r[0].text; state.robotsState = r[0].ok ? "found" : "missing";
+      state.llms = r[1].text;   state.llmsState = r[1].ok ? "found" : "missing"; state.llmsUrl = r[1].url || "";
       state.llmsFull = r[2].text; state.llmsFullState = r[2].ok ? "found" : "missing";
       state.checks = buildChecks();
       render();
@@ -815,7 +838,7 @@ function runPaste(){
   showErr(""); $("results").classList.remove("on");
   if(!html.trim()){ showErr("Paste the page HTML source first (Ctrl/Cmd+U on the page)."); return; }
   state.mode = "paste"; state.html = html; state.page = parseHtml(html);
-  state.host = "";
+  state.host = ""; state.base = "https://example.com"; state.llmsUrl = "";
   if(robots.trim()){ state.robots = robots; state.robotsState = "found"; }
   else { state.robots = ""; state.robotsState = "unknown"; }
   state.llmsState = "unknown"; state.llmsFullState = "unknown";
@@ -828,7 +851,7 @@ function runRobotsOnly(){
   showErr("");
   if(!txt.trim()){ showErr("Paste the contents of robots.txt."); return; }
   state.mode = "robots"; state.robots = txt; state.robotsState = "found";
-  state.page = null; state.host = "";
+  state.page = null; state.host = ""; state.base = "https://example.com"; state.llmsUrl = "";
   state.llmsState = "unknown"; state.llmsFullState = "unknown";
   state.checks = buildChecks();
   render();
