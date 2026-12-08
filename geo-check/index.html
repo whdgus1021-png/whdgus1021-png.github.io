@@ -1411,10 +1411,11 @@ function runUrl(){
       if(label) line.querySelector(".u").textContent=label;
     }
 
+    var sideOpts={rendered:(page.route!=="direct")};
     return Promise.all([
-      probe(u.origin+"/robots.txt",10000),
-      probeFirst(llmsCands,10000),
-      probeFirst(fullCands,10000)
+      probe(u.origin+"/robots.txt",10000,sideOpts),
+      probeFirst(llmsCands,10000,sideOpts),
+      probeFirst(fullCands,10000,sideOpts)
     ]).then(function(r){
       var robots=r[0], llms=r[1], full=r[2];
       pushLog("robots.txt",robots); pushLog("llms.txt",llms); pushLog("llms-full.txt",full);
