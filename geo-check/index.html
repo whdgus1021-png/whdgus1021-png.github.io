@@ -480,6 +480,10 @@ footer a{color:var(--mut)}
         <tbody></tbody>
       </table></div>
       <p class="cap">Both pages are read with the same rules, the same weights and the same parser, in this browser, seconds apart. A signal the competitor leads is a concrete advantage you can copy structurally — not a promise about traffic.</p>
+      <div id="cmpPaste" hidden style="padding:0 16px 14px;border-top:1px solid var(--line2)">
+        <div class="field" style="margin-top:12px"><label for="cmpHtml">Or paste the competitor page source — view-source on that page, then copy everything</label><textarea id="cmpHtml" style="min-height:104px" placeholder="<!doctype html>&#10;<html lang=&quot;en&quot;>…"></textarea></div>
+        <button class="ghost" id="cmpUse" type="button">Compare pasted source</button>
+      </div>
     </div>
 
     <div class="block" id="simBlock">
@@ -696,7 +700,7 @@ var S = {
   mode:"url", target:"", host:"", origin:"", dir:"", path:"/",
   page:null, robots:{text:"",state:"unknown",note:""}, llms:{text:"",state:"unknown",url:""},
   llmsFull:{text:"",state:"unknown",url:""}, groups:null, matrix:[], checks:[], score:null,
-  fetchLog:[], stamp:"", statusNote:"", compare:null
+  fetchLog:[], stamp:"", statusNote:"", compare:null, compareError:"", comparePending:""
 };
 var running = false;
 
@@ -1265,9 +1269,12 @@ function snap(){
 }
 function accessStat(rec){
   var m=(rec.matrix||[]).filter(function(r){ return r.scored; });
-  var blocked=0;
-  m.forEach(function(r){ if(r.decision==="deny") blocked++; });
-  return {total:m.length, blocked:blocked, allowed:m.length-blocked};
+  var blocked=0, known=0;
+  m.forEach(function(r){
+    if(r.decision==="deny"){ blocked++; known++; }
+    else if(r.decision==="allow"){ known++; }
+  });
+  return {total:m.length, known:known, blocked:blocked, allowed:known-blocked};
 }
 function robotsRank(st){ return st==="found"?3:(st==="missing"?2:(st==="soft404"?1:0)); }
 function robotsLabel(st){
@@ -1279,8 +1286,8 @@ function compareRows(a,b){
   function pa(x){ return (x!==null&&x!==undefined)?x:null; }
   function add(o){ o.av=pa(o.av); o.bv=pa(o.bv); rows.push(o); }
   add({name:"Overall score", w:3, av:a.pct, bv:b.pct, al:a.pct+" / 100", bl:b.pct+" / 100", u:"pts"});
-  add({name:"Scored crawlers allowed", w:5, av:A.total?A.allowed:null, bv:B.total?B.allowed:null,
-    al:A.total?A.allowed+" of "+A.total:"not read", bl:B.total?B.allowed+" of "+B.total:"not read", u:"agents"});
+  add({name:"Scored crawlers allowed", w:5, av:A.known?A.allowed:null, bv:B.known?B.allowed:null,
+    al:A.known?A.allowed+" of "+A.known:"not read", bl:B.known?B.allowed+" of "+B.known:"not read", u:"agents"});
   add({name:"robots.txt", w:2, av:robotsRank(a.robotsState), bv:robotsRank(b.robotsState),
     al:robotsLabel(a.robotsState), bl:robotsLabel(b.robotsState)});
   add({name:"llms.txt", w:2, av:a.llmsState==="found"?a.llmsBytes:null, bv:b.llmsState==="found"?b.llmsBytes:null,
@@ -1557,7 +1564,26 @@ function render(){
 /* ---------------- comparison, simulation, plan: renderers ---------------- */
 function renderCompare(){
   var box=$("cmpBlock"), rec=S.compare;
-  if(!rec){ box.hidden=true; return; }
+  if(!rec){
+    if(S.comparePending){
+      box.hidden=false;
+      $("cmpBar").innerHTML='<b>'+esc(S.host||"you")+'</b> '+((S.score&&S.score.pct)||0)+' <span style="color:var(--dim)">vs</span> <b>'+esc(S.comparePending.replace(/^https?:\/\//,""))+'</b> — reading the competitor page and its files…<span class="tag">same rules, same run</span>';
+      $("cmpNote").textContent="reading competitor";
+      $("cmpTbl").querySelector("tbody").innerHTML='<tr><td colspan="4" style="color:var(--dim)">Fetching the competitor page, robots.txt, llms.txt and llms-full.txt. Public relays are tried when the direct read is refused, so this can take up to ~20 seconds.</td></tr>';
+      $("cmpPaste").hidden=true;
+      return;
+    }
+    if(S.compareError){
+      box.hidden=false;
+      $("cmpBar").innerHTML='<b>'+esc(S.host||"you")+'</b> '+((S.score&&S.score.pct)||0)+' <span style="color:var(--dim)">vs</span> <b>competitor</b> — could not be read: '+esc(S.compareError)+'<span class="tag">your audit above is complete</span>';
+      $("cmpNote").textContent="competitor unreadable";
+      $("cmpPaste").hidden=false;
+      $("cmpTbl").querySelector("tbody").innerHTML='<tr><td colspan="4" style="color:var(--dim)">The competitor page refused the read from this browser and the public relays did not answer (they are rate-limited). Try the site&#39;s homepage, a different URL on the same site, or re-run in a minute. Your own audit is unaffected.</td></tr>';
+    } else {
+      box.hidden=true;
+    }
+    return;
+  }
   box.hidden=false;
   var mine=snap();
   var rows=compareRows(mine,rec);
@@ -1951,6 +1977,7 @@ function resetRun(){
   S.llms={text:"",state:"unknown",url:""};
   S.llmsFull={text:"",state:"unknown",url:""};
   S.statusNote={label:"",cls:""};
+  S.compare=null; S.compareError=""; S.comparePending="";
 }
 
 function finishRun(quiet){
@@ -2073,15 +2100,20 @@ function runUrl(){
     if(!ok) return true;
     if(!cmp || cmp===url) return true;
     var primary=S;
+    primary.comparePending=cmp;
+    render();
     S=blankState();
     return auditUrlInto(cmp,"vs").then(function(){
       primary.compare=snap();
+      primary.comparePending="";
       S=primary;
       render();
       return true;
     },function(err){
+      primary.compareError=(err&&err.message)?err.message:"unknown error";
+      primary.comparePending="";
       S=primary;
-      toast("Competitor page could not be read: "+(err&&err.message?err.message:"unknown error"));
+      render();
       return true;
     });
   }).catch(function(e){
@@ -2145,6 +2177,32 @@ $("run").addEventListener("click",runUrl);
 $("url").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); runUrl(); } });
 $("run-paste").addEventListener("click",runPaste);
 $("run-robots").addEventListener("click",runRobotsOnly);
+
+function usePastedCompetitor(){
+  var html=$("cmpHtml").value;
+  if(!html.trim()){ toast("Paste the competitor page source first."); return; }
+  if(html.length>4*1024*1024){ toast("That paste is larger than 4 MB."); return; }
+  var keep=S;
+  S=blankState();
+  S.mode="paste";
+  try{ S.host=new URL(normUrl($("cmp").value)||"https://competitor.example").hostname.replace(/^www\./,""); }catch(e){ S.host="competitor"; }
+  S.path="/"; S.origin="https://"+S.host; S.dir=S.origin+"/";
+  S.page=parseHtml(html,S.origin);
+  S.robots={text:"",state:"unknown",note:"not pasted"};
+  S.llms={text:"",state:"unknown",url:""};
+  S.llmsFull={text:"",state:"unknown",url:""};
+  S.stamp=stampNow();
+  S.matrix=buildMatrix();
+  S.checks=buildChecks();
+  S.score=scoreAll(S.checks);
+  keep.compare=snap();
+  keep.compareError="";
+  S=keep;
+  render();
+  toast("Compared against the pasted source. Files for that page are not read.");
+}
+
+$("cmpUse").addEventListener("click",usePastedCompetitor);
 
 $("print").addEventListener("click",function(){ if(S.checks.length) window.print(); });
 
