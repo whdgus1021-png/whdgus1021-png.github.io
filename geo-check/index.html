@@ -463,7 +463,7 @@ function botStatus(groups, bot){
 }
 
 /* ---------- HTML parsing ---------- */
-function parseHtml(html){
+function parseHtml(html, origin){
   var doc = new DOMParser().parseFromString(html, "text/html");
   var q = function(sel){ return doc.querySelector(sel); };
   var meta = function(name){
@@ -500,16 +500,19 @@ function parseHtml(html){
   var bodyText = (doc.body ? doc.body.textContent : "").replace(/\s+/g," ").trim();
 
   /* internal links for the starter llms.txt */
-  var seen = {}, pageLinks = [];
+  var seen = {}, internal = [], external = [];
   Array.prototype.slice.call(doc.querySelectorAll("a[href]")).forEach(function(a){
     var href = a.getAttribute("href") || "";
     var label = (a.textContent || "").replace(/\s+/g," ").trim();
     if(!label || label.length < 3 || label.length > 80) return;
     if(!/^(\/|https?:\/\/)/i.test(href)) return;
-    if(href.indexOf("#") === 0) return;
-    if(seen[href]) return;
-    seen[href] = 1; pageLinks.push({href:href, label:label});
+    if(href.charAt(0) === "#" || seen[href]) return;
+    if(/^\$/.test(label) || /\/issues?\/?$/.test(href)) return;
+    seen[href] = 1;
+    var isInternal = href.charAt(0) === "/" || (origin && href.indexOf(origin) === 0);
+    (isInternal ? internal : external).push({href:href, label:label});
   });
+  var pageLinks = internal.concat(external);
 
   return {
     title: (doc.title||"").trim(),
@@ -835,7 +838,7 @@ function runUrl(){
       fetchFirst(fullCands)
     ]).then(function(r){
       state.html = page.text;
-      state.page = parseHtml(page.text);
+      state.page = parseHtml(page.text, origin);
       state.robots = r[0].text; state.robotsState = r[0].ok ? "found" : "missing";
       state.llms = r[1].text;   state.llmsState = r[1].ok ? "found" : "missing"; state.llmsUrl = r[1].url || "";
       state.llmsFull = r[2].text; state.llmsFullState = r[2].ok ? "found" : "missing";
