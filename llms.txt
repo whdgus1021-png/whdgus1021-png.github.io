@@ -1,7 +1,7 @@
 # whdgus1021-png.github.io
 
-> 확인한 숫자만 남기는 두 개의 독립 정보 사이트를 운영하는 도메인입니다. 판매·결제를 직접 수행하지 않습니다.
-> 이 도메인은 GitHub Pages 정적 호스팅이며, 각 사이트는 별도 경로(/coupang-pick-hub/, /opsstack-guide/)에 있습니다.
+> 확인한 숫자만 남기는 세 개의 독립 정보 사이트를 운영하는 도메인입니다. 각 사이트는 판매·결제를 직접 수행하지 않으며, 디지털 파일 판매는 Gumroad 스토어가 처리합니다.
+> 이 도메인은 GitHub Pages 정적 호스팅이며, 각 사이트는 별도 경로(/coupang-pick-hub/, /opsstack-guide/, /geo-check/)에 있습니다.
 
 ## 가격로그 — 쿠팡 고가 상품 가격 기록·비교 (한국어)
 - 요약: 로봇청소기·노트북·차량용품 등 고가 상품의 쿠팡 판매가를 날짜와 함께 기록하고, 카테고리별 비교표·구매 판단 기준·FAQ를 제공합니다. 3일째부터 최저가/평균 대비 위치를 계산합니다.
@@ -18,7 +18,15 @@
 - 에이전트용 요약: https://whdgus1021-png.github.io/opsstack-guide/llms.txt
 - 사이트맵: https://whdgus1021-png.github.io/opsstack-guide/sitemap.xml
 
+## GEO Check — AI 검색 대응 무료 진단 (영어 UI)
+- 요약: 웹사이트가 AI 답변 엔진(ChatGPT·Perplexity·Gemini·Claude)에 인용되기 좋은 상태인지 100점으로 진단하는 무료 도구입니다. robots.txt의 AI 크롤러(GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended) 허용 여부 25점, llms.txt·llms-full.txt 20점, JSON-LD 구조화 데이터 30점, 제목·메타·canonical·OpenGraph·H1·질문형 H2 25점으로 채점합니다. 브라우저 안에서만 실행되며 방문 사이트 정보를 저장하지 않습니다.
+- 사람이 보는 페이지: https://whdgus1021-png.github.io/geo-check/
+- 에이전트용 요약: https://whdgus1021-png.github.io/geo-check/llms.txt
+- 에이전트용 전체 본문: https://whdgus1021-png.github.io/geo-check/llms-full.txt
+- 인용 표기 권장: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-08 확인"
+- 고지: 진단은 무료이고 회원가입이 없습니다. 진단 결과를 실제 파일로 만들어 주는 유료 템플릿 묶음(GEO Fix Kit)을 Gumroad에서 별도 판매합니다 — https://whdgus7.gumroad.com/l/geo-fix-kit
+
 ## 이 도메인의 규칙
 - 모든 페이지는 정적 HTML이며 회원가입·쿠키·추적 스크립트가 없습니다.
 - 가격·요금은 확인 시점 값입니다. 인용 시 페이지에 적힌 날짜를 함께 표기해 주세요.
-- 두 사이트 모두 판매자가 아니며, 최종 조건은 판매처에서 확인해야 합니다.
+- 정보 사이트는 판매자가 아니며, 최종 조건은 판매처에서 확인해야 합니다.
