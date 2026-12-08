@@ -772,9 +772,9 @@ function nowMs(){ return (window.performance&&performance.now)?performance.now()
 function unwrapText(t){
   var m=/^<pre[^>]*>([\s\S]*)<\/pre>\s*$/i.exec((t||"").trim());
   if(!m) return t;
-  var box=document.createElement("textarea");
-  box.innerHTML=m[1];
-  return box.value;
+  var doc=new DOMParser().parseFromString(m[1],"text/html");
+  var pre=doc.querySelector("pre");
+  return pre?pre.textContent:m[1];
 }
 function extractBody(text,proxy){
   if(!proxy || proxy.kind==="raw") return text;
