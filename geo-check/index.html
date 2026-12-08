@@ -385,6 +385,7 @@ function fetchText(url, timeoutMs){
   function step(){
     if(i >= attempts.length) return Promise.resolve({ok:false, text:"", status:lastStatus});
     var mk = attempts[i++];
+    var isDirect = (mk === null);
     var target = mk ? mk(url) : url;
     var ctrl = new AbortController();
     var timer = setTimeout(function(){ ctrl.abort(); }, timeoutMs);
@@ -392,6 +393,8 @@ function fetchText(url, timeoutMs){
       .then(function(res){
         clearTimeout(timer);
         lastStatus = res.status;
+        /* a direct 404 is definitive: the file does not exist, so skip the proxies */
+        if(isDirect && res.status === 404) return {ok:false, text:"", status:404};
         if(!res.ok){ return step(); }
         return res.text().then(function(t){
           if(!t || !t.length){ return step(); }
@@ -496,6 +499,18 @@ function parseHtml(html){
 
   var bodyText = (doc.body ? doc.body.textContent : "").replace(/\s+/g," ").trim();
 
+  /* internal links for the starter llms.txt */
+  var seen = {}, pageLinks = [];
+  Array.prototype.slice.call(doc.querySelectorAll("a[href]")).forEach(function(a){
+    var href = a.getAttribute("href") || "";
+    var label = (a.textContent || "").replace(/\s+/g," ").trim();
+    if(!label || label.length < 3 || label.length > 80) return;
+    if(!/^(\/|https?:\/\/)/i.test(href)) return;
+    if(href.indexOf("#") === 0) return;
+    if(seen[href]) return;
+    seen[href] = 1; pageLinks.push({href:href, label:label});
+  });
+
   return {
     title: (doc.title||"").trim(),
     lang: (doc.documentElement.getAttribute("lang")||"").trim(),
@@ -504,7 +519,7 @@ function parseHtml(html){
     ogTitle: meta("og:title"), ogDesc: meta("og:description"), ogImage: meta("og:image"),
     h1s: h1s, h2s: h2s, questionH2: questionH2,
     types: types, jsonldBlocks: blocks.length, invalidJsonLd: invalid, microdata: microdata,
-    hasType: hasType, words: bodyText ? bodyText.split(" ").length : 0
+    hasType: hasType, words: bodyText ? bodyText.split(" ").length : 0, links: pageLinks.slice(0,6)
   };
 }
 
@@ -742,8 +757,13 @@ function render(){
 
   var title = (state.page && state.page.title) || (host ? host : "Your site");
   var desc = (state.page && state.page.desc) || "One sentence on what this site offers and who it is for.";
-  var links = (state.page && state.page.h2s ? state.page.h2s.slice(0,5) : []).map(function(h){ return "- [" + h + "](" + origin + "/)"; }).join("\n");
-  var llms = "# " + title + "\n\n> " + desc + "\n\n## Key pages\n" + (links || "- [Home](" + origin + "/)") +
+  var links = (state.page && state.page.links && state.page.links.length)
+    ? state.page.links.slice(0,6).map(function(l){
+        var abs = /^https?:\/\//i.test(l.href) ? l.href : origin + l.href;
+        return "- [" + l.label + "](" + abs + ")";
+      }).join("\n")
+    : "- [Home](" + origin + "/)";
+  var llms = "# " + title + "\n\n> " + desc + "\n\n## Key pages\n" + links +
     "\n\n## About\n- Source of truth: " + origin + "/\n- Contact: " + origin + "/#contact\n\n## Notes\n- All prices and figures were checked on the date shown on each page.\n- Quote with the page title and the date published.\n";
   $("snip-llms").textContent = llms;
 
