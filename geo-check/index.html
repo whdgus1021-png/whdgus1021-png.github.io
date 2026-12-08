@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GEO Check — AI search readiness audit for any URL</title>
-<meta name="description" content="Audit what AI answer engines receive from a URL: crawler rules with the matched robots.txt line, llms.txt structure, JSON-LD parse results and page structure.">
+<title>GEO Check — AI search readiness audit and competitor comparison</title>
+<meta name="description" content="Audit what AI answer engines receive from a URL — crawler rules with the matched robots.txt line, llms.txt structure, JSON-LD parse results and quotable structure — then compare the page head-to-head with a competitor and copy patches built from its own title, links and questions.">
 <link rel="canonical" href="https://whdgus1021-png.github.io/geo-check/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GEO Check — AI search readiness audit">
-<meta property="og:description" content="A 100-point audit of what answer engines actually receive: crawler permissions with matched robots.txt lines, llms.txt structure, parsed JSON-LD types and extractable page structure.">
+<meta property="og:title" content="GEO Check — AI search readiness audit and competitor comparison">
+<meta property="og:description" content="A 100-point audit of what answer engines actually receive, a head-to-head against a competitor URL, a citation-path simulation and paste-ready robots.txt, llms.txt and JSON-LD built from your own page.">
 <meta property="og:url" content="https://whdgus1021-png.github.io/geo-check/">
 <meta property="og:image" content="https://whdgus1021-png.github.io/geo-check/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,7 +44,10 @@
         "Crawler permission matrix with the matched robots.txt directive and line number",
         "llms.txt and llms-full.txt structure check with size, token estimate and link count",
         "JSON-LD parse results per block, with detected @type inventory",
-        "100-point citation-readiness scorecard and a downloadable Markdown report"
+        "100-point citation-readiness scorecard and a downloadable Markdown report",
+        "Head-to-head comparison against a competitor URL on 17 signals",
+        "Paste-ready robots.txt diff, llms.txt and JSON-LD generated from the audited page",
+        "Citation-path simulation per engine and an impact-by-effort fix order"
       ]
     },
     {
@@ -74,6 +77,16 @@
           "@type": "Question",
           "name": "Is the audit free?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. The full audit, score and fix list need no account. A paid toolkit provides the finished files the audit points to; nothing on the page requires a purchase to run a scan." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can GEO Check compare my page against a competitor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A second URL in the competitor field is audited with the same rules, weights and parser in the same run, and 17 signals are shown side by side: overall score, allowed crawlers, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph and canonical. It reads public pages only and reports what it measured, not a traffic estimate." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the simulation tell me whether ChatGPT will cite me?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, and neither can any tool working from outside. The simulation models four steps an answer engine takes — index reach, reading, passage extraction, attribution — and marks the first step the page fails, using the robots rules, parsed page and schema it just read. Whether a specific prompt cites a page depends on the question, the engine and the competing sources." }
         },
         {
           "@type": "Question",
@@ -251,6 +264,77 @@ td .sub{display:block;color:var(--dim);font-size:11.5px;font-family:var(--mono);
 .codebox .cp{position:absolute;top:6px;right:6px}
 pre{font-family:var(--mono)}
 
+/* head-to-head */
+.cmpbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft);font-size:12.5px;color:var(--ink2)}
+.cmpbar b{font-family:var(--mono);font-size:12px}
+.cmpbar .tag{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+table.h2h td:first-child{color:var(--ink)}
+table.h2h td.lead{background:#f5faf7}
+table.h2h th.you{background:#f5faf7}
+.win{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--pass)}
+.lose{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fail)}
+.tie{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+
+/* simulation */
+.sim{padding:0}
+.simrow{display:grid;grid-template-columns:180px 1fr 92px;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.simrow:last-child{border-bottom:0}
+@media(max-width:700px){.simrow{grid-template-columns:1fr;gap:6px}}
+.simrow .en{font-size:13px;font-weight:600;color:var(--ink)}
+.simrow .en span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--dim);font-weight:400;margin-top:2px}
+.stages{display:flex;gap:6px;flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:3px;padding:3px 7px;background:var(--paper)}
+.st i{width:7px;height:7px;border-radius:50%;background:var(--line);display:inline-block}
+.st.ok i{background:var(--pass)} .st.warn i{background:var(--warn)} .st.fail i{background:var(--fail)} .st.unknown i{background:var(--dim)}
+.st.fail{border-color:#ecc8c3;background:#fdf4f3;color:#7d2118}
+.st.warn{border-color:#e6d6ac;background:#fdf8ec;color:var(--warn)}
+.st.ok{color:var(--pass);border-color:#bfdccc;background:#f2f9f5}
+.simrow .v{font-family:var(--mono);font-size:11px;text-align:right;color:var(--ink2)}
+@media(max-width:700px){.simrow .v{text-align:left}}
+.simrow .why{grid-column:2/4;font-size:12px;color:var(--mut);line-height:1.55;margin-top:-2px}
+@media(max-width:700px){.simrow .why{grid-column:1}}
+
+/* roadmap matrix */
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(max-width:700px){.mx{grid-template-columns:1fr}}
+.mxc{background:var(--paper);padding:12px 16px;min-height:96px}
+.mxc h5{margin:0 0 8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.mxc h5 em{font-style:normal;color:var(--dim);text-transform:none;letter-spacing:0}
+.mxq{border-left:3px solid var(--line)}
+.mxq.q1{border-left-color:var(--fail)} .mxq.q2{border-left-color:var(--warn)} .mxq.q3{border-left-color:var(--info)} .mxq.q4{border-left-color:var(--line)}
+.mxi{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--ink2);padding:3px 0}
+.mxi b{font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:600;white-space:nowrap}
+.mxi span{color:var(--dim);font-family:var(--mono);font-size:10.5px;white-space:nowrap}
+.road{padding:0}
+.roadrow{display:grid;grid-template-columns:26px 1fr 64px 64px;gap:12px;align-items:baseline;padding:9px 16px;border-top:1px solid var(--line2);font-size:13px}
+.roadrow:first-child{border-top:0}
+@media(max-width:640px){.roadrow{grid-template-columns:22px 1fr;gap:2px 10px}.roadrow .n,.roadrow .e{grid-column:2}}
+.roadrow .i{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.roadrow .p{font-family:var(--mono);font-size:11px;color:var(--pass);text-align:right}
+.roadrow .e{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right}
+.roadrow .d{display:block;font-size:12px;color:var(--mut);margin-top:1px;line-height:1.5}
+
+/* patch diff */
+.snip .why{font-size:12px;color:var(--mut);padding:8px 16px 0;line-height:1.55;border-top:0}
+pre.diff{padding:12px 16px;font-size:11.5px;line-height:1.7;overflow:auto;max-height:300px;background:#fcfcfc;margin:0;white-space:pre}
+pre.diff .add{display:block;background:#f1f9f4;color:#11613e}
+pre.diff .del{display:block;background:#fdf3f2;color:#8d2b20}
+pre.diff .ctx{display:block;color:var(--dim)}
+.artnote{display:flex;gap:10px;align-items:baseline;padding:9px 16px;background:var(--soft);border-top:1px solid var(--line2);font-size:12px;color:var(--ink2);flex-wrap:wrap}
+.artnote .chip{margin-left:auto}
+
+/* next step */
+.next{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.next p{margin:0;font-size:12.5px;color:var(--mut)}
+.next a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+@media print{
+  .hdr,.panel,.next,.buy,footer,#toast{display:none!important}
+  body{background:#fff}
+  #results{margin-top:0}
+  .block,.kit{break-inside:avoid}
+  pre{white-space:pre-wrap;max-height:none!important}
+}
+
 /* snippets */
 .snip{border-top:1px solid var(--line)}
 .snip:first-of-type{border-top:0}
@@ -349,7 +433,10 @@ footer a{color:var(--mut)}
         <div class="grow"><label class="sr" for="url">Website URL</label><input id="url" type="text" placeholder="example.com or https://example.com/pricing" spellcheck="false" autocomplete="url"></div>
         <button class="primary" id="run" type="button">Run audit</button>
       </div>
-      <p class="hint">Reads four public files and nothing else: the page, <code>/robots.txt</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>. Direct first, then three public relays raced in parallel if the direct read is refused; a 10–12 second budget per request. If a site blocks every route, the paste tabs score the same way.</p>
+      <div class="inrow" style="margin-top:8px">
+        <div class="grow"><label class="sr" for="cmp">Competitor URL, optional</label><input id="cmp" type="text" placeholder="Optional: a competitor URL to compare against" spellcheck="false" autocomplete="url"></div>
+      </div>
+      <p class="hint">Reads four public files and nothing else: the page, <code>/robots.txt</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>. Direct first, then three public relays raced in parallel if the direct read is refused; a 10–12 second budget per request. Add a competitor URL to run the same checks on both pages and see the gap line by line. If a site blocks every route, the paste tabs score the same way.</p>
     </div>
 
     <div class="pane" id="pane-html" role="tabpanel" aria-labelledby="tab-html" hidden>
@@ -383,6 +470,30 @@ footer a{color:var(--mut)}
         <p class="verdict" id="verdict"></p>
       </div>
       <div class="score-r" id="cats"></div>
+    </div>
+
+    <div class="block" id="cmpBlock" hidden>
+      <h3><span class="bt">Head-to-head</span><span class="bs" id="cmpNote"></span></h3>
+      <div class="cmpbar" id="cmpBar"></div>
+      <div class="tbl-wrap"><table class="resp h2h" id="cmpTbl">
+        <thead><tr><th>Signal</th><th class="you">You</th><th>Competitor</th><th>Gap</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="cap">Both pages are read with the same rules, the same weights and the same parser, in this browser, seconds apart. A signal the competitor leads is a concrete advantage you can copy structurally — not a promise about traffic.</p>
+    </div>
+
+    <div class="block" id="simBlock">
+      <h3><span class="bt">Citation path simulation</span><span class="bs" id="simNote"></span></h3>
+      <div class="sim" id="simBody"></div>
+      <p class="cap">A simulation, not a live query. It maps the four steps an answer engine takes before it can name a page — index reach, read, passage extraction, attribution — and marks the first step the page fails. It does not ask ChatGPT or Perplexity anything; no tool can tell you from outside whether a specific prompt will cite you.</p>
+    </div>
+
+    <div class="block" id="planBlock">
+      <h3><span class="bt">What to fix, in order</span><span class="bs" id="planNote"></span></h3>
+      <div class="mx" id="mx"></div>
+      <div class="road" id="road"></div>
+      <p class="cap">Impact is the points the check is worth in this rubric, half weight for a warning. Effort is an estimate of the hands-on time to make the change, not calendar time. Order is impact first, then effort.</p>
+      <div class="next"><p id="nextLine"></p><a href="#kit">Files for the rest of the list</a></div>
     </div>
 
     <div class="block">
@@ -419,49 +530,55 @@ footer a{color:var(--mut)}
 
     <div class="tools" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
       <button class="ghost" id="dl" type="button">Download report (.md)</button>
+      <button class="ghost" id="print" type="button">Print / save as PDF</button>
       <button class="ghost" id="copyLink" type="button">Copy share link</button>
       <button class="ghost" id="copySummary" type="button">Copy score line</button>
       <button class="ghost" id="rerun" type="button">Re-run</button>
     </div>
 
     <div class="block">
-      <h3><span class="bt">Starter files built from this page</span><span class="bs">copy · edit · deploy</span></h3>
+      <h3><span class="bt">Patch preview — built from this page</span><span class="bs">copy · review · deploy</span></h3>
       <div class="snip">
-        <div class="sh"><span class="fn">robots.txt</span><span class="d">explicit allow block for the six scored agents</span><button class="ghost sm cp" data-copy="snip-robots" type="button">Copy</button></div>
+        <div class="sh"><span class="fn">robots.txt · diff</span><span class="d">what changes for the blocked agents on this path</span><button class="ghost sm cp" data-copy="snip-robots-diff" type="button">Copy</button></div>
+        <pre class="diff" id="snip-robots-diff"></pre>
+      </div>
+      <div class="snip">
+        <div class="sh"><span class="fn">robots.txt · merge block</span><span class="d">paste under your existing groups, keep your sitemap line</span><button class="ghost sm cp" data-copy="snip-robots" type="button">Copy</button></div>
         <pre id="snip-robots"></pre>
       </div>
       <div class="snip">
-        <div class="sh"><span class="fn">llms.txt</span><span class="d">title, summary and the page's own links</span><button class="ghost sm cp" data-copy="snip-llms" type="button">Copy</button></div>
+        <div class="sh"><span class="fn">llms.txt</span><span class="d">site name, summary, real links and question headings from this page</span><button class="ghost sm cp" data-copy="snip-llms" type="button">Copy</button></div>
         <pre id="snip-llms"></pre>
       </div>
       <div class="snip">
-        <div class="sh"><span class="fn">JSON-LD · Organization</span><span class="d">publisher identity block</span><button class="ghost sm cp" data-copy="snip-jsonld" type="button">Copy</button></div>
+        <div class="sh"><span class="fn">JSON-LD · @graph</span><span class="d">publisher, site, breadcrumb and FAQPage from the page's own text</span><button class="ghost sm cp" data-copy="snip-jsonld" type="button">Copy</button></div>
         <pre id="snip-jsonld"></pre>
       </div>
+      <div class="artnote" id="artNote"></div>
     </div>
 
     <div class="kit" id="kit">
       <div class="kh"><span class="kt">GEO Fix Kit</span><span class="kp">$29 solo · $49 team · instant download</span></div>
       <div class="kb">
-        <h4>The files this audit asks for, written before you start.</h4>
-        <p>Every finding above resolves to a file: an allow block, a page map, a schema library. The kit is those files as working tools, not advice about them — two offline HTML generators, a validated JSON-LD library, a deploy checklist with rollback and a 30-day task list.</p>
+        <h4>What this page already gives you, and the part it cannot.</h4>
+        <p>The audit above is complete for one URL and free: every finding, the competitor gap, the four artifacts generated from your own page, and the report. What a single tab cannot do is repeat that across a sitemap, verify the result after deploy, or hand a client something with your name on it. That is what the kit is: the same logic as files you run offline, over a whole site.</p>
         <table>
-          <thead><tr><th>File</th><th>What it does</th><th class="m num">Size</th></tr></thead>
+          <thead><tr><th>Work</th><th>Free audit (this page)</th><th>Solo $29</th><th>Team $49</th></tr></thead>
           <tbody>
-            <tr><td>tools/llms-txt-generator.html</td><td>Writes <code>llms.txt</code> and <code>llms-full.txt</code> from your page list; counts links, words and KB as you type.</td><td class="m num">18.1 KB</td></tr>
-            <tr><td>tools/jsonld-builder.html</td><td>Builds Organization, Product, FAQPage, Article and BreadcrumbList with @id and required-field checks; validates before copy.</td><td class="m num">19.6 KB</td></tr>
-            <tr><td>snippets/robots-ai-allow.txt</td><td>Merge-safe allow block. Keeps your sitemap and existing rules.</td><td class="m num">1.1 KB</td></tr>
-            <tr><td>snippets/jsonld/*.json</td><td>Five finished blocks with placeholder values, one file per type.</td><td class="m num">3.0 KB</td></tr>
-            <tr><td>checklists/deploy-checklist.md</td><td>Six stages from pre-change baseline to rollback, each step verifiable with a command.</td><td class="m num">6.7 KB</td></tr>
-            <tr><td>plans/30-day-ai-visibility-plan.md</td><td>One task per working day for four weeks, in priority order.</td><td class="m num">4.7 KB</td></tr>
-            <tr><td>audit/audit-template.md</td><td>The four-part scorecard on one sheet, re-usable per client site.</td><td class="m num">2.8 KB</td></tr>
+            <tr><td>One page, 100-point score</td><td>Yes</td><td>Yes, offline</td><td>Yes, offline</td></tr>
+            <tr><td>Head-to-head vs competitor</td><td>Yes</td><td>Worksheet + tracker</td><td>Worksheet + tracker</td></tr>
+            <tr><td>llms.txt / robots / JSON-LD</td><td>One page, copy by hand</td><td>Batch generator, site-wide</td><td>Batch + JSON-LD library</td></tr>
+            <tr><td>Pages per run</td><td>1</td><td>Sitemap list, unlimited</td><td>Sitemap list, unlimited</td></tr>
+            <tr><td>Post-deploy verification</td><td>Re-run by hand</td><td>Checklist with commands</td><td>Verifier script + history sheet</td></tr>
+            <tr><td>Client deliverable</td><td>Markdown / PDF, yours</td><td>Audit template</td><td>White-label report template</td></tr>
+            <tr><td>Multi-site</td><td>&mdash;</td><td>1 client</td><td>Unlimited, tracker included</td></tr>
           </tbody>
         </table>
-        <p class="not">What it does not do: it will not write your page copy and it will not guarantee citations. Those are the two parts that still take judgement.</p>
+        <p class="not">Comparable AI-visibility subscriptions start at &euro;29/month (Otterly Lite) and $95/month (Peec AI Starter) for prompt tracking this tool does not attempt. The kit is a one-time file set for the mechanical work, with a 30-day refund and no account.</p>
         <div class="buy">
-          <a class="primary" id="buy-solo" href="https://whdgus7.gumroad.com/l/geo-fix-kit" target="_blank" rel="noopener">Solo — $29</a>
-          <a class="ghost" id="buy-team" href="https://whdgus7.gumroad.com/l/geo-fix-kit-team" target="_blank" rel="noopener">Team — $49</a>
-          <span class="fine">Gumroad checkout · ZIP delivered immediately · 30-day refund</span>
+          <a class="primary" id="buy-solo" href="https://whdgus7.gumroad.com/l/geo-fix-kit" target="_blank" rel="noopener">Solo &mdash; $29</a>
+          <a class="ghost" id="buy-team" href="https://whdgus7.gumroad.com/l/geo-fix-kit-team" target="_blank" rel="noopener">Team &mdash; $49</a>
+          <span class="fine">Gumroad checkout &middot; ZIP delivered immediately &middot; 30-day refund</span>
         </div>
       </div>
     </div>
@@ -520,6 +637,8 @@ footer a{color:var(--mut)}
     <details class="faq"><summary>Why are GPTBot and OAI-SearchBot scored differently?</summary><p>They are different tokens with different consequences. GPTBot collects training data; blocking it excludes you from future model training. OAI-SearchBot builds the ChatGPT search index and decides which pages can be cited; blocking it removes you from those answers today. The audit scores the six citation-path agents and reports the rest.</p></details>
     <details class="faq"><summary>Does adding llms.txt improve citations?</summary><p>It is a proposed convention, not a ratified standard, and no engine guarantees it is read. What it reliably does is give crawlers and agents a short map of canonical pages with a one-line summary, removing ambiguity about what the site is and which page answers what. Low cost, low risk — not a ranking lever on its own.</p></details>
     <details class="faq"><summary>The URL audit says the site blocked the read. Now what?</summary><p>Use the paste tabs. Open the page, view its source, and paste it with any robots.txt you have; the parser and the scoring are identical, and checks it cannot see are excluded from the denominator rather than counted as failures.</p></details>
+    <details class="faq"><summary>How does the competitor comparison work?</summary><p>Paste a second URL and both pages are read with the same rules, weights and parser, seconds apart, then compared on 17 signals: allowed crawlers, robots.txt, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph and canonical. Both pages are public and nothing is stored. The gap shows what a competitor does structurally that you do not — it is not a traffic or ranking estimate.</p></details>
+    <details class="faq"><summary>Can any tool tell me whether ChatGPT will cite me?</summary><p>Not from outside. Citations depend on the question, the engine and the competing sources. What can be checked is whether the page is reachable, readable, quotable and attributable — the four steps the citation simulation walks for each engine, marking the first one the page fails.</p></details>
     <details class="faq"><summary>Is the audit free?</summary><p>Yes — score, findings and fix snippets need no account and no payment. The GEO Fix Kit is a paid download of the finished files the audit points to, for people who would rather not build them by hand.</p></details>
     <details class="faq"><summary>How is the score calculated?</summary><p>25 points for crawler access, 20 for llms.txt and llms-full.txt, 30 for JSON-LD structured data and 25 for citation-ready structure. A warning earns half its weight; a check that could not be evaluated is removed from both sides of the fraction.</p></details>
   </section>
@@ -556,6 +675,10 @@ var TRAINING = [
   {name:"Amazonbot",         use:"Amazon / Alexa crawling."},
   {name:"DuckAssistBot",     use:"DuckDuckGo AI answers."}
 ];
+var REFS = [
+  {name:"Googlebot", role:"Search engine", use:"Google Search, and the index Google AI Overviews and AI Mode draw on."},
+  {name:"Bingbot",   role:"Search engine", use:"Bing Search, and the index Microsoft Copilot draws on."}
+];
 var PROXIES = [
   {name:"allorigins", kind:"raw",  fn:function(u){ return "https://api.allorigins.win/raw?url="+encodeURIComponent(u); }},
   {name:"codetabs",   kind:"raw",  fn:function(u){ return "https://api.codetabs.com/v1/proxy/?quest="+encodeURIComponent(u); }},
@@ -573,7 +696,7 @@ var S = {
   mode:"url", target:"", host:"", origin:"", dir:"", path:"/",
   page:null, robots:{text:"",state:"unknown",note:""}, llms:{text:"",state:"unknown",url:""},
   llmsFull:{text:"",state:"unknown",url:""}, groups:null, matrix:[], checks:[], score:null,
-  fetchLog:[], stamp:"", statusNote:""
+  fetchLog:[], stamp:"", statusNote:"", compare:null
 };
 var running = false;
 
@@ -839,6 +962,26 @@ function parseHtml(html,origin){
     (isInternal?internal:external).push({href:href,label:label});
   });
 
+  var faq=[];
+  [].slice.call(doc.querySelectorAll("h2,h3")).forEach(function(h){
+    if(faq.length>=6) return;
+    var qt=(h.textContent||"").replace(/\s+/g," ").trim();
+    if(!qt || qt.length>180) return;
+    if(!(/\?\s*$/.test(qt) || qWords.test(qt))) return;
+    var sib=h.nextElementSibling, answer="";
+    while(sib && !answer){
+      if(/^(P|LI|BLOCKQUOTE|DD)$/.test(sib.tagName)) answer=(sib.textContent||"").replace(/\s+/g," ").trim();
+      sib=sib.nextElementSibling;
+    }
+    if(answer.length>=40) faq.push({q:qt,a:answer.slice(0,400)});
+  });
+  var firstP="";
+  var paras=doc.querySelectorAll("p");
+  for(var pi=0; pi<paras.length && pi<10; pi++){
+    var ptxt=(paras[pi].textContent||"").replace(/\s+/g," ").trim();
+    if(ptxt.length>80){ firstP=ptxt; break; }
+  }
+
   var bodyText=doc.body?(doc.body.textContent||"").replace(/\s+/g," ").trim():"";
   return {
     title:(doc.title||"").replace(/\s+/g," ").trim(),
@@ -846,7 +989,7 @@ function parseHtml(html,origin){
     desc:meta("description"),
     canonical:(doc.querySelector('link[rel="canonical"]')||{getAttribute:function(){return "";}}).getAttribute("href")||"",
     ogTitle:meta("og:title"), ogDesc:meta("og:description"), ogImage:meta("og:image"),
-    h1s:h1s, h2s:h2s, questionH2:questionH2,
+    h1s:h1s, h2s:h2s, questionH2:questionH2, faq:faq, firstP:firstP, siteName:meta("og:site_name"),
     typeMap:types, blocks:blockReports, jsonldBlocks:blocks.length, invalidJsonLd:invalid, microdata:microdata,
     hasType:hasType, words:bodyText?bodyText.split(/\s+/).length:0,
     links:internal.concat(external).slice(0,8), internalCount:internal.length, externalCount:external.length
@@ -860,6 +1003,10 @@ function buildMatrix(){
   AGENTS.forEach(function(a){
     var d=botDecision(S.groups,a.name,path);
     rows.push({name:a.name,role:a.role,w:a.w,scored:true,use:a.use,decision:d.state,rule:d.rule,scope:d.scope,partial:d.partial});
+  });
+  REFS.forEach(function(a){
+    var d=botDecision(S.groups,a.name,path);
+    rows.push({name:a.name,role:a.role,w:0,scored:false,use:a.use,decision:d.state,rule:d.rule,scope:d.scope,partial:d.partial});
   });
   TRAINING.forEach(function(a){
     var d=botDecision(S.groups,a.name,path);
@@ -1074,6 +1221,188 @@ function gradeOf(p){
   return {g:"F",c:"var(--fail)",line:"Effectively unreadable to answer engines. Start with crawler permission and the publisher block."};
 }
 
+/* ---------------- records, comparison, simulation, plan ---------------- */
+function blankState(){
+  return {mode:"url",target:"",host:"",origin:"",dir:"",path:"/",page:null,
+    robots:{text:"",state:"unknown",note:""},llms:{text:"",state:"unknown",url:""},
+    llmsFull:{text:"",state:"unknown",url:""},groups:null,matrix:[],checks:[],score:null,
+    fetchLog:[],stamp:"",statusNote:{},compare:null};
+}
+function snap(){
+  var p=S.page, sc=S.score||{pct:0,earned:0,possible:0,cats:{}};
+  function hasType(names){
+    if(!p) return false;
+    var keys=Object.keys(p.typeMap).map(function(k){ return k.toLowerCase(); });
+    return names.some(function(n){ return keys.indexOf(n.toLowerCase())!==-1; });
+  }
+  var llmsLinks=0;
+  if(S.llms.text){
+    var md=(S.llms.text.match(/\[[^\]]+\]\([^)]+\)/g)||[]).length;
+    var bare=(S.llms.text.match(/^\s*[-*]\s+\S+\s+https?:\/\/\S+/gm)||[]).length;
+    llmsLinks=Math.max(md,bare);
+  }
+  return {
+    target:S.target, host:S.host||"", mode:S.mode, path:S.path, stamp:S.stamp,
+    pct:sc.pct, earned:sc.earned, possible:sc.possible, cats:sc.cats,
+    robotsState:S.robots.state, llmsState:S.llms.state, llmsBytes:(S.llms.text||"").length,
+    llmsLinks:llmsLinks, llmsFull: !!((S.llmsFull.text||"").trim()),
+    matrix:S.matrix.map(function(r){
+      return {name:r.name,role:r.role,decision:r.decision,partial:r.partial,w:r.w,scored:r.scored,
+        rule:r.rule?{line:r.rule.line,type:r.rule.type,path:r.rule.path}:null,scope:r.scope};
+    }),
+    page:p?{
+      title:p.title, desc:p.desc, h1s:p.h1s, h2s:p.h2s, q:p.questionH2.length,
+      types:Object.keys(p.typeMap), blocks:p.jsonldBlocks, invalid:p.invalidJsonLd,
+      words:p.words, internal:p.internalCount, external:p.externalCount,
+      canonical:p.canonical, lang:p.lang, og:[p.ogTitle,p.ogDesc,p.ogImage].filter(Boolean).length,
+      faq:(p.faq||[]).slice(0,6), links:(p.links||[]).slice(0,8),
+      hasOrg:hasType(["organization","localbusiness","corporation","person"]),
+      hasFaq:hasType(["faqpage","qapage","howto"]),
+      hasArt:hasType(["article","blogposting","newsarticle","techarticle"]),
+      hasProd:hasType(["product","service","softwareapplication","offer","course","book"])
+    }:null
+  };
+}
+function accessStat(rec){
+  var m=(rec.matrix||[]).filter(function(r){ return r.scored; });
+  var blocked=0;
+  m.forEach(function(r){ if(r.decision==="deny") blocked++; });
+  return {total:m.length, blocked:blocked, allowed:m.length-blocked};
+}
+function robotsRank(st){ return st==="found"?3:(st==="missing"?2:(st==="soft404"?1:0)); }
+function robotsLabel(st){
+  return st==="found"?"rules served":(st==="missing"?"no file (allowed)":(st==="soft404"?"soft 404":"not read"));
+}
+function cmpNum(x){ return (x===null||x===undefined)?null:x; }
+function compareRows(a,b){
+  var A=accessStat(a), B=accessStat(b), rows=[];
+  function pa(x){ return (x!==null&&x!==undefined)?x:null; }
+  function add(o){ o.av=pa(o.av); o.bv=pa(o.bv); rows.push(o); }
+  add({name:"Overall score", w:3, av:a.pct, bv:b.pct, al:a.pct+" / 100", bl:b.pct+" / 100", u:"pts"});
+  add({name:"Scored crawlers allowed", w:5, av:A.total?A.allowed:null, bv:B.total?B.allowed:null,
+    al:A.total?A.allowed+" of "+A.total:"not read", bl:B.total?B.allowed+" of "+B.total:"not read", u:"agents"});
+  add({name:"robots.txt", w:2, av:robotsRank(a.robotsState), bv:robotsRank(b.robotsState),
+    al:robotsLabel(a.robotsState), bl:robotsLabel(b.robotsState)});
+  add({name:"llms.txt", w:2, av:a.llmsState==="found"?a.llmsBytes:null, bv:b.llmsState==="found"?b.llmsBytes:null,
+    al:a.llmsState==="found"?kb(a.llmsBytes):(a.llmsState==="unknown"?"not read":"absent"),
+    bl:b.llmsState==="found"?kb(b.llmsBytes):(b.llmsState==="unknown"?"not read":"absent"),
+    fd:function(d){ return " by "+kb(d); }});
+  add({name:"llms.txt links", w:2, av:a.llmsState==="found"?a.llmsLinks:null, bv:b.llmsState==="found"?b.llmsLinks:null,
+    al:a.llmsState==="found"?a.llmsLinks+"":"—", bl:b.llmsState==="found"?b.llmsLinks+"":"—", u:"links"});
+  add({name:"llms-full.txt", w:2, av:a.llmsFull?1:0, bv:b.llmsFull?1:0, al:a.llmsFull?"present":"absent", bl:b.llmsFull?"present":"absent"});
+  var ap=a.page, bp=b.page;
+  add({name:"JSON-LD blocks", w:2, av:ap?ap.blocks:null, bv:bp?bp.blocks:null, al:ap?String(ap.blocks):"—", bl:bp?String(bp.blocks):"—"});
+  add({name:"Schema types used", w:2, av:ap?ap.types.length:null, bv:bp?bp.types.length:null, al:ap?String(ap.types.length):"—", bl:bp?String(bp.types.length):"—", u:"types"});
+  add({name:"Publisher identity (Organization)", w:3, av:ap?(ap.hasOrg?1:0):null, bv:bp?(bp.hasOrg?1:0):null,
+    al:ap?(ap.hasOrg?"yes":"no"):"—", bl:bp?(bp.hasOrg?"yes":"no"):"—"});
+  add({name:"FAQ / Q&A markup", w:3, av:ap?(ap.hasFaq?1:0):null, bv:bp?(bp.hasFaq?1:0):null,
+    al:ap?(ap.hasFaq?"yes":"no"):"—", bl:bp?(bp.hasFaq?"yes":"no"):"—"});
+  add({name:"Question-form headings", w:2, av:ap?ap.q:null, bv:bp?bp.q:null, al:ap?String(ap.q):"—", bl:bp?String(bp.q):"—", u:"headings"});
+  add({name:"Body words", w:1, av:ap?ap.words:null, bv:bp?bp.words:null, al:ap?String(ap.words):"—", bl:bp?String(bp.words):"—", fd:function(d){ return " by "+d.toLocaleString()+" words"; }});
+  add({name:"Internal links", w:1, av:ap?ap.internal:null, bv:bp?bp.internal:null, al:ap?String(ap.internal):"—", bl:bp?String(bp.internal):"—", u:"links"});
+  add({name:"Title length on spec", w:1, av:ap?(ap.title.length>=15&&ap.title.length<=70?1:0):null,
+    bv:bp?(bp.title.length>=15&&bp.title.length<=70?1:0):null,
+    al:ap?(ap.title.length+" chars"):"—", bl:bp?(bp.title.length+" chars"):"—"});
+  add({name:"Meta description on spec", w:1, av:ap?(ap.desc.length>=50&&ap.desc.length<=160?1:0):null,
+    bv:bp?(bp.desc.length>=50&&bp.desc.length<=160?1:0):null,
+    al:ap?(ap.desc.length?"length "+ap.desc.length:"absent"):"—", bl:bp?(bp.desc.length?"length "+bp.desc.length:"absent"):"—"});
+  add({name:"Open Graph fields", w:1, av:ap?ap.og:null, bv:bp?bp.og:null, al:ap?(ap.og+"/3"):"—", bl:bp?(bp.og+"/3"):"—"});
+  add({name:"Canonical", w:1, av:ap?(ap.canonical?1:0):null, bv:bp?(bp.canonical?1:0):null,
+    al:ap?(ap.canonical?"set":"missing"):"—", bl:bp?(bp.canonical?"set":"missing"):"—"});
+  rows.forEach(function(r){
+    if(r.av===null||r.bv===null) r.verdict="unknown";
+    else if(r.av>r.bv) r.verdict="you";
+    else if(r.bv>r.av) r.verdict="them";
+    else r.verdict="tie";
+  });
+  return rows;
+}
+
+/* citation path simulation — a model of the four steps, not a live query */
+var ENGINES=[
+  {n:"ChatGPT Search", idx:"OAI-SearchBot", live:"ChatGPT-User", note:"index crawler + on-demand fetch"},
+  {n:"Perplexity", idx:"PerplexityBot", live:"Perplexity-User", note:"index crawler + on-demand fetch"},
+  {n:"Claude", idx:"ClaudeBot", live:"Claude-User", note:"crawl + in-session read"},
+  {n:"Google AI Overviews", idx:"Googlebot", live:null, note:"Google Search index"},
+  {n:"Microsoft Copilot", idx:"Bingbot", live:null, note:"Bing index"}
+];
+function simulate(rec){
+  var byName={};
+  (rec.matrix||[]).forEach(function(r){ byName[r.name]=r; });
+  var p=rec.page;
+  return ENGINES.map(function(e){
+    var idxRow=byName[e.idx];
+    var reach = idxRow ? (idxRow.decision==="deny"?"fail":(idxRow.decision==="unknown"?"unknown":"ok")) : "unknown";
+    var read = p ? ((p.title && p.words>120)?"ok":((p.title||p.words>60)?"warn":"fail")) : "unknown";
+    var extractN = p ? (p.q + (p.faq?p.faq.length:0) + (p.hasFaq?1:0)) : 0;
+    var extract = p ? (extractN>=2?"ok":(extractN===1?"warn":"fail")) : "unknown";
+    var attrN = p ? ((p.hasOrg?1:0)+(p.canonical?1:0)+(p.hasArt?1:0)) : 0;
+    var attribute = p ? (attrN>=2?"ok":(attrN===1?"warn":"fail")) : "unknown";
+    var stages=[
+      {id:"reach", st:reach, label:"index reach"},
+      {id:"read", st:read, label:"read"},
+      {id:"extract", st:extract, label:"extract"},
+      {id:"attribute", st:attribute, label:"attribute"}
+    ];
+    var stopped=null;
+    stages.forEach(function(s){ if(!stopped && s.st==="fail") stopped=s; });
+    var unknown=stages.filter(function(s){ return s.st==="unknown"; }).length;
+    var warns=stages.filter(function(s){ return s.st==="warn"; }).length;
+    var verdict = stopped ? "Stops at "+stopped.id : (unknown?"Unknown":(warns?"At risk":"Clear"));
+    var why="";
+    if(stopped){
+      if(stopped.id==="reach"){
+        var rule=idxRow&&idxRow.rule?("robots.txt line "+idxRow.rule.line+" ("+idxRow.rule.type+": "+idxRow.rule.path+")"):"robots.txt";
+        why=e.idx+" is blocked for this path by "+rule+", so the page never enters "+e.n+"'s answer pool.";
+      } else if(stopped.id==="read"){
+        why="The page yields too little text to be read as an answer source ("+(p?p.words+" words":"no HTML")+(p&&!p.title?", no title":"")+").";
+      } else if(stopped.id==="extract"){
+        why="No question-form heading, FAQ passage or Q&A markup — an extractor has no natural passage to lift.";
+      } else {
+        why="Nothing marks the publisher (Organization/LocalBusiness), the canonical URL or an article date, so an engine cannot attribute the claim.";
+      }
+    } else if(unknown){
+      why="robots.txt could not be read here, so the index-reach step is unproven. Open /robots.txt in a tab or paste it.";
+    } else if(warns){
+      why="Every step opens, but "+(warns===1?"one stage is thin":"two stages are thin")+" — closing the warnings above raises the chance an extractor keeps the passage.";
+    } else {
+      why="All four steps open: the index crawler is allowed, the page reads as a document, it holds quotable question-answer material and the publisher is typed.";
+    }
+    return {engine:e.n, note:e.note, stages:stages, verdict:verdict, stopped:stopped?stopped.id:null, why:why};
+  });
+}
+
+/* what to fix, in order */
+function effortOf(c){
+  var t=(c.title||"").toLowerCase(), cat=c.cat;
+  if(/robots|is blocked|not evaluated$/.test(t) && cat==="access") return 5;
+  if(/no llms\.txt|llms\.txt present|llms\.txt not/.test(t)) return 20;
+  if(/llms-full/.test(t)) return 25;
+  if(/header|canonical links|cannot be checked/.test(t)) return 10;
+  if(/no structured data|structured data present/.test(t)) return 15;
+  if(/publisher identity/.test(t)) return 10;
+  if(/faq \/ q&a/.test(t)) return 30;
+  if(/product, service/.test(t)) return 15;
+  if(/article typing/.test(t)) return 20;
+  if(/site and navigation/.test(t)) return 10;
+  if(/^title:/.test(t)) return 5;
+  if(/meta description/.test(t)) return 5;
+  if(/canonical set|no canonical/.test(t)) return 5;
+  if(/open graph/.test(t)) return 5;
+  if(/h1 heading/.test(t)) return 10;
+  if(/question-form/.test(t)) return 20;
+  return 15;
+}
+function planItems(){
+  return S.checks.filter(function(c){ return !c.skip && (c.sev==="fail"||c.sev==="warn"); })
+    .map(function(c){
+      return {title:c.title, cat:c.cat, sev:c.sev,
+        impact:Math.round((c.sev==="fail"?c.w:c.w*0.5)*10)/10,
+        eff:effortOf(c)};
+    })
+    .sort(function(a,b){ return (b.impact-a.impact)||(a.eff-b.eff); });
+}
+
 /* ---------------- render ---------------- */
 function render(){
   var res=scoreAll(S.checks);
@@ -1118,6 +1447,10 @@ function render(){
       '<div class="cv">'+(c.p?(Math.round(c.e)+"/"+Math.round(c.p)):"n/a")+'</div>';
     cats.appendChild(row);
   });
+
+  renderCompare();
+  renderSim();
+  renderPlan();
 
   /* fetch log */
   var ft=$("fetchTbl").querySelector("tbody"); ft.innerHTML="";
@@ -1214,36 +1547,240 @@ function render(){
     body.appendChild(grp);
   });
 
-  /* snippets */
-  var origin=S.origin||"https://example.com";
-  var botBlock="# AI search and agent crawlers\n"+
-    AGENTS.map(function(a){ return "User-agent: "+a.name+"\nAllow: /"; }).join("\n\n")+
-    "\n\n# Search engines\nUser-agent: *\nAllow: /\n\nSitemap: "+origin+"/sitemap.xml\n";
-  $("snip-robots").textContent=botBlock;
-
-  var title=(S.page&&S.page.title)||S.host||"Your site";
-  var desc=(S.page&&S.page.desc)||"One sentence on what this site offers and who it is for.";
-  var links=(S.page&&S.page.links&&S.page.links.length)
-    ? S.page.links.slice(0,7).map(function(l){
-        var abs;
-        try{ abs=new URL(l.href,origin+"/").href; }catch(e){ abs=origin+"/"; }
-        return "- ["+l.label.replace(/[.\s]+$/,"")+"]("+abs+")";
-      }).join("\n")
-    : "- [Home]("+origin+"/)";
-  $("snip-llms").textContent="# "+title.split("|")[0].split("—")[0].trim()+"\n\n> "+desc.slice(0,200)+"\n\n## Key pages\n"+links+
-    "\n\n## Notes\n- Canonical source: "+origin+"/\n- Figures are as of the date shown on each page.\n- Quote with the page title and publication date.\n";
-  $("snip-jsonld").textContent=JSON.stringify({
-    "@context":"https://schema.org",
-    "@type":"Organization",
-    "name":(title.split("|")[0].split("—")[0].trim()||"Your company"),
-    "url":origin+"/",
-    "logo":origin+"/logo.png",
-    "description":desc.slice(0,200),
-    "sameAs":["https://www.linkedin.com/company/your-company"]
-  },null,2)+"\n";
+  /* patches */
+  buildPatches();
 
   tailCopyWiring();
   $("results").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+
+/* ---------------- comparison, simulation, plan: renderers ---------------- */
+function renderCompare(){
+  var box=$("cmpBlock"), rec=S.compare;
+  if(!rec){ box.hidden=true; return; }
+  box.hidden=false;
+  var mine=snap();
+  var rows=compareRows(mine,rec);
+  var youWin=0,theyWin=0,tie=0;
+  rows.forEach(function(r){ if(r.verdict==="you")youWin++; else if(r.verdict==="them")theyWin++; else if(r.verdict==="tie")tie++; });
+  var gapRows=rows.filter(function(r){ return r.verdict==="them"; }).sort(function(a,b){ return b.w-a.w; });
+  var topGaps=gapRows.slice(0,2).map(function(r){ return r.name.toLowerCase(); }).join(" and ");
+  function labelOf(r){ var h=r.host||"you"; return (r.path&&r.path!=="/")?(h+r.path):h; }
+  $("cmpBar").innerHTML='<b>'+esc(labelOf(mine))+'</b> '+mine.pct+' <span style="color:var(--dim)">vs</span> <b>'+esc(labelOf(rec))+'</b> '+rec.pct+
+    ' &nbsp;·&nbsp; you lead on '+youWin+', they lead on '+theyWin+', '+tie+' tied'+
+    (topGaps?' &nbsp;·&nbsp; they are ahead on '+esc(topGaps):'')+
+    '<span class="tag">same rules, same run</span>';
+  var tb=$("cmpTbl").querySelector("tbody");
+  tb.innerHTML="";
+  rows.forEach(function(r){
+    var gap, cls;
+    function delta(){
+      if(typeof r.av!=="number"||typeof r.bv!=="number") return "";
+      var d=Math.abs(r.av-r.bv);
+      if(r.fd) return r.fd(d);
+      if(r.u) return " by "+(Math.round(d*10)/10)+" "+r.u;
+      return "";
+    }
+    if(r.verdict==="you"){ gap="you lead"+delta(); cls="win"; }
+    else if(r.verdict==="them"){ gap="they lead"+delta(); cls="lose"; }
+    else if(r.verdict==="tie"){ gap="tied"; cls="tie"; }
+    else { gap="not comparable"; cls="tie"; }
+    var tr=document.createElement("tr");
+    tr.innerHTML='<td>'+esc(r.name)+'</td>'+
+      '<td class="m'+(r.verdict==="you"?" lead":"")+'">'+esc(r.al)+'</td>'+
+      '<td class="m'+(r.verdict==="them"?" lead":"")+'">'+esc(r.bl)+'</td>'+
+      '<td><span class="'+cls+'">'+esc(gap)+'</span></td>';
+    tb.appendChild(tr);
+  });
+  $("cmpNote").textContent=rows.length+" signals · "+gapRows.length+" behind";
+}
+
+function renderSim(){
+  var body=$("simBody");
+  body.innerHTML="";
+  var rows=simulate(snap());
+  var clear=0;
+  rows.forEach(function(r){
+    if(r.verdict==="Clear") clear++;
+    var d=document.createElement("div");
+    d.className="simrow";
+    d.innerHTML='<div class="en">'+esc(r.engine)+'<span>'+esc(r.note)+'</span></div>'+
+      '<div class="stages">'+r.stages.map(function(st,i){
+        return '<span class="st '+st.st+'" title="'+esc(st.label)+'"><i></i>'+(i+1)+' '+esc(st.label)+'</span>';
+      }).join("")+'</div>'+
+      '<div class="v">'+esc(r.verdict)+'</div>'+
+      '<div class="why">'+esc(r.why)+'</div>';
+    body.appendChild(d);
+  });
+  $("simNote").textContent=clear+" of "+rows.length+" paths clear";
+}
+
+function renderPlan(){
+  var items=planItems();
+  var total=0, mins=0;
+  items.forEach(function(it){ total+=it.impact; mins+=it.eff; });
+  $("planNote").textContent=items.length
+    ? (items.length+" items · +"+Math.round(total*10)/10+" pts recoverable · ~"+mins+" min of hands-on work")
+    : "nothing actionable";
+  var maxImpact=0;
+  items.forEach(function(it){ if(it.impact>maxImpact) maxImpact=it.impact; });
+  var hiMark=Math.max(2,Math.round(maxImpact*0.6*10)/10);
+  var q={1:[],2:[],3:[],4:[]};
+  items.forEach(function(it){
+    var hi=it.impact>=hiMark, lo=it.eff<=10;
+    q[hi&&lo?1:(hi?2:(lo?3:4))].push(it);
+  });
+  var meta=[
+    {t:"Do first",s:"high impact · low effort",c:"q1"},
+    {t:"Schedule",s:"high impact · more effort",c:"q2"},
+    {t:"Batch later",s:"low impact · low effort",c:"q3"},
+    {t:"Skip unless asked",s:"low impact · more effort",c:"q4"}
+  ];
+  var mx=$("mx");
+  mx.innerHTML="";
+  meta.forEach(function(m,i){
+    var list=q[i+1];
+    var cell=document.createElement("div");
+    cell.className="mxc mxq "+m.c;
+    cell.innerHTML='<h5><span>'+m.t+'</span><em>'+m.s+'</em></h5>'+
+      (list.length?list.map(function(it){
+        return '<div class="mxi"><b>+'+it.impact+'</b><span>'+it.eff+'m</span><span style="flex:1;font-family:var(--sans);font-size:12.5px;color:var(--ink2);white-space:normal">'+esc(it.title)+'</span></div>';
+      }).join(""):'<div class="mxi" style="color:var(--dim);font-size:12px">nothing in this quadrant</div>');
+    mx.appendChild(cell);
+  });
+  var road=$("road");
+  road.innerHTML="";
+  items.slice(0,6).forEach(function(it,i){
+    var row=document.createElement("div");
+    row.className="roadrow";
+    row.innerHTML='<div class="i">'+(i+1)+'</div>'+
+      '<div>'+esc(it.title)+'<span class="d">'+esc(CATS[it.cat].label)+(it.sev==="warn"?" · warning (half weight)":"")+'</span></div>'+
+      '<div class="p">+'+it.impact+' pts</div><div class="e">~'+it.eff+' min</div>';
+    road.appendChild(row);
+  });
+  $("nextLine").textContent=items.length>6
+    ? ("The remaining "+(items.length-6)+" items are smaller. Doing them by hand across one page is fine; across a sitemap it is not — that gap is what the kit fills.")
+    : (items.length ? "Everything on this page is reachable by hand. Re-run the audit after deploying to confirm each point landed." : "No mechanical work is left on this page.");
+}
+
+/* ---------------- patch preview ---------------- */
+function siteNameOf(){
+  var p=S.page;
+  if(p&&p.siteName) return p.siteName.trim();
+  if(p&&p.title) return p.title.split("|")[0].split("—")[0].split(" - ")[0].trim();
+  return S.host||"Your site";
+}
+function buildPatches(){
+  var host=S.host||"example.com";
+  var base=(S.origin&&S.origin!=="https://example.com")?S.origin:("https://"+host);
+  var p=S.page;
+  var path=S.path||"/";
+  var name=siteNameOf();
+  var desc=((p&&p.desc)||(p&&p.firstP?p.firstP:"")).replace(/\s+/g," ").trim();
+  if(!desc) desc="One sentence on what this site offers and who it is for.";
+  if(desc.length>220) desc=desc.slice(0,217).trim()+"…";
+  var blocked=S.matrix.filter(function(r){ return r.scored && r.decision==="deny"; });
+
+  /* robots diff */
+  var lines=[];
+  lines.push({c:"ctx",t:"# "+host+" · path "+path});
+  if(S.robots.state==="found"){
+    lines.push({c:"ctx",t:"# current robots.txt, "+S.robots.text.split(/\r?\n/).length+" lines"});
+    if(blocked.length){
+      blocked.forEach(function(r){
+        lines.push({c:"del",t:"- User-agent: "+r.name});
+        lines.push({c:"del",t:"- "+r.rule.type+": "+r.rule.path+"   (line "+r.rule.line+") — blocks this path"});
+      });
+    } else {
+      lines.push({c:"ctx",t:"# no scored agent is blocked on this path; nothing to remove"});
+    }
+  } else if(S.robots.state==="missing"){
+    lines.push({c:"ctx",t:"# no robots.txt is served; every agent is allowed by default"});
+    lines.push({c:"ctx",t:"# adding the block below makes that intent explicit and survives template changes"});
+  } else {
+    lines.push({c:"ctx",t:"# robots.txt was not read here ("+robotsLabel(S.robots.state)+")"});
+  }
+  var allowAgents=blocked.length?blocked.map(function(r){ return r.name; }):AGENTS.map(function(a){ return a.name; });
+  allowAgents.forEach(function(n){
+    lines.push({c:"add",t:"+ User-agent: "+n});
+    lines.push({c:"add",t:"+ Allow: /"});
+    lines.push({c:"add",t:"+"});
+  });
+  var diffHtml=lines.map(function(l){ return '<span class="'+l.c+'">'+esc(l.t)+"</span>"; }).join("");
+  $("snip-robots-diff").innerHTML=diffHtml;
+
+  /* robots merge block */
+  var merge=["# AI search crawlers — merges under your existing groups",
+    "# keep every Sitemap: and existing rule; do not replace the file"];
+  var mergeAgents=blocked.length?blocked.map(function(r){ return r.name; }):AGENTS.map(function(a){ return a.name; });
+  mergeAgents.forEach(function(n){ merge.push("","User-agent: "+n,"Allow: /"); });
+  merge.push("","Sitemap: "+base+"/sitemap.xml","");
+  $("snip-robots").textContent=merge.join("\n");
+
+  /* llms.txt from this page */
+  var internal=(p&&p.links?p.links:[]).filter(function(l){
+    try{
+      var absU=new URL(l.href,base+(path==="/"?"/":path));
+      return absU.hostname===host || (S.origin&&absU.origin===S.origin);
+    }catch(e){ return false; }
+  }).slice(0,8);
+  var L=["# "+name,"","> "+desc,""];
+  L.push("## Key pages");
+  if(internal.length){
+    internal.forEach(function(l){
+      var abs;
+      try{ abs=new URL(l.href,base+(path==="/"?"/":path)).href; }catch(e){ abs=base+"/"; }
+      L.push("- ["+l.label.replace(/[.\s]+$/,"")+"]("+abs+"): "+((p&&p.h1s[0])?p.h1s[0].slice(0,80):"what this page answers"));
+    });
+  } else {
+    L.push("- [Home]("+base+"/): what this site offers");
+  }
+  if(p&&p.faq&&p.faq.length){
+    L.push("","## Questions this page answers");
+    p.faq.slice(0,5).forEach(function(f){ L.push("- "+f.q); });
+  }
+  L.push("","## Notes");
+  L.push("- Canonical source: "+base+path);
+  L.push("- Quote with the page title and the date shown on the page.");
+  L.push("");
+  $("snip-llms").textContent=L.join("\n");
+
+  /* JSON-LD graph, only the blocks that are missing */
+  var existing=(p?Object.keys(p.typeMap):[]).map(function(t){ return t.toLowerCase(); });
+  var has=function(n){ return existing.indexOf(n.toLowerCase())!==-1; };
+  var logo=(p&&p.ogImage&&/^https?:\/\//.test(p.ogImage))?p.ogImage:(base+"/logo.png");
+  var graph=[];
+  if(!has("Organization")) graph.push({"@type":"Organization","@id":base+"/#organization","name":name,"url":base+"/","logo":logo,"description":desc});
+  if(!has("WebSite")) graph.push({"@type":"WebSite","@id":base+"/#website","name":name,"url":base+"/","inLanguage":(p&&p.lang)||"en","publisher":{"@id":base+"/#organization"}});
+  if(!has("BreadcrumbList") && path!=="/"){
+    var segs=path.split("/").filter(Boolean);
+    var items=[{"@type":"ListItem","position":1,"name":"Home","item":base+"/"}];
+    var acc=base;
+    segs.forEach(function(sg,i){
+      acc+="/"+sg;
+      items.push({"@type":"ListItem","position":i+2,"name":sg.replace(/[-_]/g," ").replace(/\.\w+$/,""),"item":acc});
+    });
+    graph.push({"@type":"BreadcrumbList","@id":base+path+"#breadcrumb","itemListElement":items});
+  }
+  if(p&&p.faq&&p.faq.length && !has("FAQPage")){
+    graph.push({"@type":"FAQPage","@id":base+path+"#faq","mainEntity":p.faq.slice(0,5).map(function(f){
+      return {"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}};
+    })});
+  }
+  var out=graph.length?JSON.stringify({"@context":"https://schema.org","@graph":graph},null,2):"// Nothing to add: Organization, WebSite, BreadcrumbList and FAQPage are already on this page.\n";
+  $("snip-jsonld").textContent=out+"\n";
+
+  var added=graph.map(function(g){ return g["@type"]; });
+  var skipped=[];
+  if(has("Organization")) skipped.push("Organization");
+  if(has("WebSite")) skipped.push("WebSite");
+  if(has("BreadcrumbList")) skipped.push("BreadcrumbList");
+  if(p&&p.faq&&p.faq.length&&has("FAQPage")) skipped.push("FAQPage");
+  $("artNote").innerHTML="<span><b>Adds</b> "+(added.length?esc(added.join(", ")):"nothing")+
+    (skipped.length?" &nbsp; <b>Keeps</b> "+esc(skipped.join(", "))+" already on the page":"")+
+    " &nbsp; <b>From</b> this page's title, description, links and question headings"+
+    (p&&p.faq&&p.faq.length?" ("+p.faq.length+" question"+(p.faq.length===1?"":"s")+")":"")+".</span>"+
+    '<span class="chip '+(blocked.length?"fail":"pass")+'">'+blocked.length+" agent"+(blocked.length===1?"":"s")+" blocked</span>";
 }
 
 function tailCopyWiring(){
@@ -1308,6 +1845,49 @@ function buildMarkdown(){
     });
     L.push("");
   }
+  if(S.compare){
+    var mine=snap(), rows=compareRows(mine,S.compare), wins=0, losses=0;
+    rows.forEach(function(r){ if(r.verdict==="you")wins++; else if(r.verdict==="them")losses++; });
+    L.push("## Head-to-head — "+(mine.host||"you")+" vs "+S.compare.host);
+    L.push("");
+    L.push("Both pages read with the same rules in the same run. You lead on "+wins+", the competitor leads on "+losses+".");
+    L.push("");
+    L.push("| Signal | "+(mine.host||"You")+" | "+S.compare.host+" | Verdict |");
+    L.push("| --- | --- | --- | --- |");
+    rows.forEach(function(r){
+      L.push("| "+r.name+" | "+dec(r.al||"—")+" | "+dec(r.bl||"—")+" | "+(r.verdict==="you"?"you lead":r.verdict==="them"?"they lead":r.verdict==="tie"?"tied":"not comparable")+" |");
+    });
+    L.push("");
+  }
+
+  L.push("## Citation path simulation");
+  L.push("");
+  L.push("A model of the four steps an answer engine takes before it can name a page. It is not a live query and does not predict any specific answer.");
+  L.push("");
+  L.push("| Engine | Reach | Read | Extract | Attribute | Verdict |");
+  L.push("| --- | --- | --- | --- | --- | --- |");
+  simulate(snap()).forEach(function(r){
+    function m(st){ return st==="ok"?"open":st==="warn"?"thin":st==="fail"?"blocked":"unknown"; }
+    L.push("| "+r.engine+" | "+m(r.stages[0].st)+" | "+m(r.stages[1].st)+" | "+m(r.stages[2].st)+" | "+m(r.stages[3].st)+" | "+r.verdict+" |");
+  });
+  L.push("");
+
+  var plans=planItems();
+  L.push("## What to fix, in order");
+  L.push("");
+  if(plans.length){
+    L.push("Impact is the points the check is worth (warnings half weight). Effort is hands-on time, estimated.");
+    L.push("");
+    L.push("| # | Action | Area | Impact | Effort |");
+    L.push("| --- | --- | --- | --- | --- |");
+    plans.forEach(function(it,i){
+      L.push("| "+(i+1)+" | "+it.title+" | "+CATS[it.cat].label+" | +"+it.impact+" | ~"+it.eff+" min |");
+    });
+  } else {
+    L.push("Nothing in the rubric is failing or warning on this page.");
+  }
+  L.push("");
+
   L.push("## Findings");
   L.push("");
   ["access","llms","schema","content"].forEach(function(cat){
@@ -1329,6 +1909,28 @@ function buildMarkdown(){
     });
     L.push("");
   });
+  L.push("## Appendix — patches generated from this page");
+  L.push("");
+  L.push("Review before deploying. The robots block merges; it does not replace your file.");
+  L.push("");
+  L.push("### robots.txt");
+  L.push("");
+  L.push("```");
+  L.push($("snip-robots").textContent.replace(/\n+$/,""));
+  L.push("```");
+  L.push("");
+  L.push("### llms.txt");
+  L.push("");
+  L.push("```");
+  L.push($("snip-llms").textContent.replace(/\n+$/,""));
+  L.push("```");
+  L.push("");
+  L.push("### JSON-LD");
+  L.push("");
+  L.push("```json");
+  L.push($("snip-jsonld").textContent.replace(/\n+$/,""));
+  L.push("```");
+  L.push("");
   L.push("---");
   L.push("Generated in the browser from four public files. Warnings earn half weight; checks that could not be evaluated are removed from both sides of the fraction.");
   return L.join("\n");
@@ -1351,37 +1953,29 @@ function resetRun(){
   S.statusNote={label:"",cls:""};
 }
 
-function finishRun(){
+function finishRun(quiet){
   S.stamp=stampNow();
   if(S.robots.state==="found") S.groups=parseRobots(S.robots.text);
   else if(S.robots.state==="missing"||S.robots.state==="soft404") S.groups=[];
   else S.groups=null;
   S.matrix=buildMatrix();
   S.checks=buildChecks();
-  render();
+  S.score=scoreAll(S.checks);
+  if(!quiet) render();
 }
 
-function runUrl(){
-  if(running) return;
-  var url=normUrl($("url").value);
-  resetRun();
-  if(!url){
-    showErr("That is not a URL I can fetch. Use a host or a full http(s) address — <code>example.com</code> or <code>https://example.com/pricing</code>.");
-    return;
-  }
-  var u; try{ u=new URL(url); }catch(e){ showErr("That URL does not parse."); return; }
-
-  running=true; setBusy(true);
+function auditUrlInto(url,tag){
+  var u=new URL(url);
   S.mode="url"; S.target=url; S.host=u.hostname.replace(/^www\./,"");
   S.origin=u.origin; S.path=u.pathname||"/";
   var dir=u.origin+u.pathname.replace(/[^/]*$/,"");
   S.dir=dir;
 
-  logLine("GET",url,"",true);
+  logLine("GET",(tag?tag+" ":"")+url,"",true);
   var pageLine=document.querySelectorAll("#runlog .lg");
   pageLine=pageLine[pageLine.length-1];
 
-  probe(url,14000,{rendered:true}).then(function(page){
+  return probe(url,14000,{rendered:true}).then(function(page){
     pushLog("page",page,page.route!=="direct"?(page.route==="microlink"?"rendered DOM":"relayed"):"");
     if(pageLine){
       var r=pageLine.querySelector(".r");
@@ -1402,11 +1996,11 @@ function runUrl(){
     var llmsCands=atRoot?[u.origin+"/llms.txt"]:[rootDir+"/llms.txt",u.origin+"/llms.txt"];
     var fullCands=atRoot?[u.origin+"/llms-full.txt"]:[rootDir+"/llms-full.txt",u.origin+"/llms-full.txt"];
 
-    logLine("GET",u.origin+"/robots.txt","",true);
+    logLine("GET",(tag?tag+" ":"")+u.origin+"/robots.txt","",true);
     var robotLine=document.querySelectorAll("#runlog .lg"); robotLine=robotLine[robotLine.length-1];
-    logLine("GET",llmsCands[0]+(llmsCands[1]?" (+root fallback)":""),"",true);
+    logLine("GET",(tag?tag+" ":"")+llmsCands[0]+(llmsCands[1]?" (+root fallback)":""),"",true);
     var llmsLine=document.querySelectorAll("#runlog .lg"); llmsLine=llmsLine[llmsLine.length-1];
-    logLine("GET",fullCands[0]+(fullCands[1]?" (+root fallback)":""),"",true);
+    logLine("GET",(tag?tag+" ":"")+fullCands[0]+(fullCands[1]?" (+root fallback)":""),"",true);
     var fullLine=document.querySelectorAll("#runlog .lg"); fullLine=fullLine[fullLine.length-1];
 
     function paint(line,res,label){
@@ -1459,19 +2053,46 @@ function runUrl(){
       S.statusNote = (page.route==="direct")
         ? {label:"HTTP "+page.status,cls:"pass"}
         : {label:"via "+page.route,cls:"info"};
-      finishRun();
+      finishRun(!!tag);
+      return true;
+    });
+  });
+}
+
+function runUrl(){
+  if(running) return;
+  var url=normUrl($("url").value);
+  var cmp=normUrl($("cmp").value);
+  resetRun();
+  if(!url){
+    showErr("That is not a URL I can fetch. Use a host or a full http(s) address — <code>example.com</code> or <code>https://example.com/pricing</code>.");
+    return;
+  }
+  running=true; setBusy(true);
+  auditUrlInto(url,"").then(function(ok){
+    if(!ok) return true;
+    if(!cmp || cmp===url) return true;
+    var primary=S;
+    S=blankState();
+    return auditUrlInto(cmp,"vs").then(function(){
+      primary.compare=snap();
+      S=primary;
+      render();
+      return true;
+    },function(err){
+      S=primary;
+      toast("Competitor page could not be read: "+(err&&err.message?err.message:"unknown error"));
       return true;
     });
   }).catch(function(e){
     showErr(e&&e.message?e.message:"The audit failed for an unknown reason. Try the paste tabs.");
   }).then(function(){
     running=false; setBusy(false);
-    if(S.checks.length){
+    if(S&&S.checks.length){
       try{ history.replaceState(null,"",location.pathname+"?url="+encodeURIComponent(S.target)); }catch(e){}
     }
   });
 }
-
 function runPaste(){
   if(running) return;
   var html=$("htmlsrc").value;
@@ -1524,6 +2145,8 @@ $("run").addEventListener("click",runUrl);
 $("url").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); runUrl(); } });
 $("run-paste").addEventListener("click",runPaste);
 $("run-robots").addEventListener("click",runRobotsOnly);
+
+$("print").addEventListener("click",function(){ if(S.checks.length) window.print(); });
 
 $("rerun").addEventListener("click",function(){
   if(S.mode==="url" && S.target){ $("url").value=S.target; runUrl(); }

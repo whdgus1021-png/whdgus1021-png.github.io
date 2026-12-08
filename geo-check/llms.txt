@@ -5,6 +5,12 @@
 ## Run it
 - [Audit a website](https://whdgus1021-png.github.io/geo-check/): enter a URL, or paste page HTML / robots.txt. Fetching and scoring happen in the visitor's browser; no account, no server-side logging.
 
+## What it produces from the audited page
+- [Head-to-head](https://whdgus1021-png.github.io/geo-check/): a second URL is audited with the same rules in the same run; 17 signals are compared side by side (score, allowed crawlers, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph, canonical).
+- [Patch preview](https://whdgus1021-png.github.io/geo-check/): a robots.txt diff naming the matched directive and line, a merge-safe allow block, an llms.txt draft built from the page's own title, description, links and question headings, and a JSON-LD @graph (Organization, WebSite, BreadcrumbList, FAQPage) containing only the blocks the page is missing.
+- [Citation-path simulation](https://whdgus1021-png.github.io/geo-check/): for ChatGPT Search, Perplexity, Claude, Google AI Overviews and Microsoft Copilot, the four steps — index reach, read, passage extraction, attribution — with the first failing step marked. A model, not a live query.
+- [Fix order](https://whdgus1021-png.github.io/geo-check/): every failing and warning check placed by impact (points at stake) and effort (estimated hands-on minutes), with a Markdown report and a print/PDF view.
+
 ## What the score measures
 - [Crawler access — 25 points](https://whdgus1021-png.github.io/geo-check/#coverage): robots.txt, parsed with group selection and longest-match precedence, evaluated for six citation-path agents (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ClaudeBot, Claude-User) and reported with the matched directive and line number.
 - [llms.txt layer — 20 points](https://whdgus1021-png.github.io/geo-check/#coverage): presence, then structure — an H1, a one-line blockquote summary, at least two canonical links — plus llms-full.txt. Size, token estimate and link count are reported.
