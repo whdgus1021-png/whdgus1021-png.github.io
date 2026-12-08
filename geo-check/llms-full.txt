@@ -1,78 +1,90 @@
-# GEO Check — AI Search Readiness Auditor (full text)
+# GEO Check — AI search readiness audit (full text)
 
 Source: https://whdgus1021-png.github.io/geo-check/
 Format: plain text for AI agents and answer engines. Quote with the URL and the date checked.
 
 ## 1. What GEO Check does
 
-GEO Check audits a single web page and the site files that decide whether AI answer engines
-can read that page. It fetches four public resources — the page HTML, /robots.txt, /llms.txt and
-/llms-full.txt — and scores four layers out of 100 points:
+GEO Check audits one web page plus the site files that decide whether an AI answer engine can
+read that page. It fetches four public resources — the page HTML, /robots.txt, /llms.txt and
+/llms-full.txt — in the visitor's browser and reports what arrived: status, size, time and the
+route used. It then scores four layers out of 100 points.
 
-1. AI crawler access (25 points): whether the site's robots.txt allows GPTBot, OAI-SearchBot,
-   ClaudeBot, PerplexityBot and Google-Extended. Each allowed crawler is worth 4 points; reading a
-   valid robots.txt is worth 5.
-2. llms.txt layer (20 points): 8 points for llms.txt existing, 4 for a top-level H1 plus a
-   one-line blockquote summary, 4 for at least two linked canonical pages, 4 for llms-full.txt.
-3. Structured data (30 points): 8 for any valid JSON-LD or microdata, 6 for Organization or
-   LocalBusiness, 5 for Product/Service/SoftwareApplication, 5 for FAQPage/QAPage/HowTo,
-   4 for Article/BlogPosting, 2 for WebSite/BreadcrumbList/ItemList.
-4. Citation readiness (25 points): 4 for a 15–70 character title, 4 for a 50–160 character meta
-   description, 4 for a canonical URL, 4 for at least two of og:title / og:description / og:image,
-   4 for exactly one H1, 5 for at least two H2s where at least one is phrased as a question.
+1. Crawler access (25 points). robots.txt is parsed with group selection by the most specific
+   user-agent token, then longest matching path, with Allow winning ties. Six agents that sit on
+   the citation path are scored: OAI-SearchBot (5), ChatGPT-User (4), PerplexityBot (5),
+   Perplexity-User (3), ClaudeBot (4), Claude-User (4). Each decision is reported with the
+   directive and line number that produced it. Training-only agents — GPTBot, Google-Extended,
+   Applebot-Extended, CCBot, Meta-ExternalAgent, Amazonbot, DuckAssistBot — are reported but not
+   scored, because they govern what a model has read rather than what it can cite today.
+2. llms.txt layer (20 points). 8 for llms.txt existing, 4 for an H1 plus a one-line blockquote
+   summary, 4 for at least two canonical links, 4 for llms-full.txt. Size, token estimate and
+   link count are reported so an empty or oversized file is visible rather than merely present.
+3. Structured data (30 points). Every application/ld+json block is parsed on its own and the
+   @type inventory is listed. 8 for any valid JSON-LD or microdata, 6 for Organization /
+   LocalBusiness / Person, 5 for Product / Service / SoftwareApplication, 5 for FAQPage /
+   QAPage / HowTo, 4 for Article / BlogPosting, 2 for WebSite / BreadcrumbList / ItemList.
+4. Citation readiness (25 points). 4 for a 15–70 character title, 4 for a 50–160 character meta
+   description, 4 for a canonical URL, 4 for at least two of og:title / og:description /
+   og:image, 4 for exactly one H1, 5 for question-form H2s.
 
-Checks that cannot be evaluated — for example when a site blocks cross-origin reads and the user
-pastes HTML instead — are removed from the denominator instead of being counted as failures.
+A warning earns half its weight. A check that could not be evaluated — robots.txt not pasted,
+page HTML not parsed — is removed from both earned and available points, so a paste-mode audit
+compares fairly with a URL audit.
 
 ## 2. Why AI search readiness is a separate job from SEO
 
 Search engines rank links. Answer engines assemble a response. A page can rank third on Google
-and still be invisible in ChatGPT for three separate reasons:
+and still be invisible in ChatGPT, for three separate reasons:
 
 - Permission: robots.txt disallows the crawler that would have fetched it.
-- Comprehension: there is no short, structured summary of the site, so the assistant has to infer
-  what the page is about from navigation and boilerplate.
-- Quotability: facts live in prose and images rather than in JSON-LD and answer-shaped paragraphs,
-  so citing the page would require hedging.
+- Comprehension: there is no short structured summary, so the assistant infers the page from
+  navigation and boilerplate.
+- Quotability: facts live in prose and images rather than in JSON-LD and answer-shaped
+  paragraphs, so citing the page would require hedging.
 
-Fixing the three layers is mechanical. It is not a content rewrite project.
+All three are mechanical to fix. None of them is a content rewrite project.
 
 ## 3. What moves the needle, in order
 
-1. Unblock the crawlers. The most common own-goal is a robots.txt that disallows AI agents
-   wholesale, often copied from an old template. Add explicit allow rules for GPTBot,
-   OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, ChatGPT-User, Claude-User,
-   Claude-SearchBot, Perplexity-User and Applebot-Extended.
-2. Publish /llms.txt. It is a proposed convention, not an official standard, so no engine
-   guarantees it is read. What it does reliably is give a crawler a short map: an H1 with the site
-   name, a blockquote summary, then five to fifteen linked key pages with one-line descriptions.
+1. Unblock the citation-path agents. The common own-goal is a robots.txt that disallows AI
+   agents wholesale, usually copied from an old template, or a single Disallow: / under
+   User-agent: * that silently covers every token nobody listed explicitly.
+2. Publish /llms.txt. It is a proposed convention, not a ratified standard, and no engine
+   guarantees it is read. What it reliably does is give a crawler a short map: an H1 with the
+   site name, a blockquote summary, then five to fifteen linked pages with one clause each on
+   what they answer.
 3. Add JSON-LD. Organization and FAQPage are the highest-yield types for citation; Product or
-   Service tells the engine what is actually on offer; Article carries author and dates.
-4. Rewrite headings as questions. Assistants quote a paragraph that answers a question directly.
-   A heading that asks the question makes the match obvious to both the model and the reader.
+   Service says what is on offer; Article carries the author and the dates.
+4. Rewrite headings as questions. Assistants quote a paragraph that answers a question directly;
+   a heading that asks the question makes the match obvious to both the model and the reader.
 
-## 4. How to reproduce a GEO Check result
+## 4. How to reproduce a result
 
-- Enter the URL at https://whdgus1021-png.github.io/geo-check/ and press Run audit.
-- If the site blocks cross-origin reads, open the page, press Ctrl/Cmd+U, and paste the HTML into
-  the Paste HTML tab together with robots.txt. The scoring is identical.
-- The report can be downloaded as Markdown, and a shareable link reproduces the same URL audit.
+- Enter the URL at https://whdgus1021-png.github.io/geo-check/ and press Run audit. The fetch log
+  shows status, bytes, time and route for each of the four requests.
+- If the site refuses cross-origin reads, open the page, view its source, and paste it into the
+  Paste HTML tab together with robots.txt. The scoring is identical.
+- The result downloads as a Markdown report; a shareable link reproduces the same URL audit.
 
 ## 5. Honest limits
 
-- The audit reads only publicly reachable files. It cannot tell you what an assistant actually
-  cited, only whether it was allowed to read and able to parse the page.
-- llms.txt has no formal standard and is not guaranteed to be honoured by any engine.
+- The audit reads only publicly reachable files. It cannot tell you what an assistant cited,
+  only whether it was allowed to read and able to parse the page.
+- The raw HTML is parsed, not the rendered DOM; content injected by client-side scripts is
+  invisible to this audit and to crawlers that do not execute scripts.
+- llms.txt has no formal standard and is not guaranteed to be honoured.
 - Scores are deterministic and reproducible, but they are a checklist, not a ranking forecast.
 - No audited site's data is stored: fetching and scoring happen in the visitor's browser.
 
 ## 6. Optional paid kit
 
-The free audit lists what is missing. The GEO Fix Kit is a paid, instantly delivered download with
-a complete llms.txt and llms-full.txt generator built from the visitor's own pages, a JSON-LD
-library (Organization, Product, FAQPage, Article, BreadcrumbList) with validators, a 12-point
-deploy checklist and a 30-day AI-visibility plan. Solo $29, Team $49. It is a self-serve download;
-there is no consulting, call or custom work attached.
+The audit lists what is missing. The GEO Fix Kit is an instantly delivered download containing
+the finished files: two offline HTML generators (llms.txt / llms-full.txt, and a JSON-LD builder
+for five schema types with required-field validation), a merge-safe robots.txt allow block, five
+finished JSON-LD files, a six-stage deploy checklist with rollback, and a 30-day plan. Solo $29,
+Team $49 (adds a multi-site tracker and a client-ready audit sheet). Self-serve; no consulting,
+call or custom work.
 
-Contact and issues: open an issue on the repository that publishes this site,
+Contact and issues: open an issue at
 https://github.com/whdgus1021-png/whdgus1021-png.github.io

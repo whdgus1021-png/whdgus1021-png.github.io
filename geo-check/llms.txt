@@ -1,22 +1,25 @@
-# GEO Check — AI Search Readiness Auditor
+# GEO Check — AI search readiness audit
 
-> A free, no-signup web tool that scores how readable a website is to AI answer engines (ChatGPT, Perplexity, Gemini, Claude). It audits robots.txt AI-crawler permissions, llms.txt / llms-full.txt presence, JSON-LD structured data coverage, and citation-ready page structure out of 100 points.
+> A free, no-signup browser tool that fetches a page's HTML, /robots.txt, /llms.txt and /llms-full.txt and scores what an AI answer engine actually receives: crawler permissions, machine-readable map, parsed structured data and extractable page structure, out of 100 points.
 
 ## Run it
-- [Audit a website](https://whdgus1021-png.github.io/geo-check/): enter a URL, or paste page HTML / robots.txt. Everything runs in the browser; no account, no server-side logging.
+- [Audit a website](https://whdgus1021-png.github.io/geo-check/): enter a URL, or paste page HTML / robots.txt. Fetching and scoring happen in the visitor's browser; no account, no server-side logging.
 
 ## What the score measures
-- [Crawler access (25 points)](https://whdgus1021-png.github.io/geo-check/#checks): whether robots.txt allows GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended.
-- [llms.txt layer (20 points)](https://whdgus1021-png.github.io/geo-check/#checks): existence of llms.txt and llms-full.txt, plus header, summary and canonical links.
-- [Structured data (30 points)](https://whdgus1021-png.github.io/geo-check/#checks): JSON-LD with Organization, Product/Service, FAQPage, Article and WebSite/BreadcrumbList types.
-- [Citation readiness (25 points)](https://whdgus1021-png.github.io/geo-check/#checks): title, meta description, canonical, Open Graph, one H1, question-form H2s.
+- [Crawler access — 25 points](https://whdgus1021-png.github.io/geo-check/#coverage): robots.txt, parsed with group selection and longest-match precedence, evaluated for six citation-path agents (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ClaudeBot, Claude-User) and reported with the matched directive and line number.
+- [llms.txt layer — 20 points](https://whdgus1021-png.github.io/geo-check/#coverage): presence, then structure — an H1, a one-line blockquote summary, at least two canonical links — plus llms-full.txt. Size, token estimate and link count are reported.
+- [Structured data — 30 points](https://whdgus1021-png.github.io/geo-check/#coverage): every JSON-LD block parsed individually with its @type inventory; Organization, Product/Service/Article, FAQPage, Article dates and WebSite/BreadcrumbList weighted by citation value.
+- [Citation readiness — 25 points](https://whdgus1021-png.github.io/geo-check/#coverage): title and description length, canonical, Open Graph, one H1, question-form H2s.
 
-## Background
-- [Why GEO is a separate job from SEO](https://whdgus1021-png.github.io/geo-check/#why): permission, summaries and facts are three different layers; a page can rank on Google and stay invisible in answer engines.
-- [FAQ](https://whdgus1021-png.github.io/geo-check/#faq): what GEO is, whether llms.txt improves citations, how the score is calculated.
-- [Full text for agents](https://whdgus1021-png.github.io/geo-check/llms-full.txt): the complete guide content in one file.
+## Crawler roles
+- [Agent reference](https://whdgus1021-png.github.io/geo-check/#agents): what each token controls. GPTBot, Google-Extended, Applebot-Extended and CCBot govern training, not citations; OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ClaudeBot and Claude-User sit on the citation path and are the ones scored.
+
+## Method and limits
+- [Notes](https://whdgus1021-png.github.io/geo-check/#notes): robots matching rules, raw-HTML parsing without JS rendering, cross-origin routing through public relays, soft-404 detection, scoring arithmetic, and what the audit does not measure.
+- [FAQ](https://whdgus1021-png.github.io/geo-check/#faq): why GPTBot and OAI-SearchBot score differently, whether llms.txt improves citations, what to do when a site blocks the fetch.
+- [Full text for agents](https://whdgus1021-png.github.io/geo-check/llms-full.txt): the complete description in one file.
 
 ## Notes for citation
-- All checks are deterministic and can be reproduced in a browser; no data is collected from audited sites.
-- The tool is free. An optional paid download (GEO Fix Kit, $29) provides ready-to-deploy templates and a checklist at https://whdgus7.gumroad.com/l/geo-fix-kit; it is not required to run the audit.
-- Quote as: "GEO Check, AI Search Readiness Auditor (whdgus1021-png.github.io/geo-check), checked YYYY-MM-DD".
+- Every check is deterministic and reproducible in a browser; no data is collected from audited sites.
+- The audit is free. An optional paid download (GEO Fix Kit, $29 solo / $49 team) provides the files the audit points to, at https://whdgus7.gumroad.com/l/geo-fix-kit — not required to run the audit.
+- Quote as: "GEO Check, AI search readiness audit (whdgus1021-png.github.io/geo-check), checked YYYY-MM-DD".

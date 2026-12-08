@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GEO Check — AI search readiness audit for any URL</title>
-<meta name="description" content="Fetch a page's HTML, robots.txt, llms.txt and llms-full.txt, and see exactly which AI crawlers your rules admit, which schema types parse, and what an answer engine receives. Free, no account, runs in the tab.">
+<meta name="description" content="Audit what AI answer engines receive from a URL: crawler rules with the matched robots.txt line, llms.txt structure, JSON-LD parse results and page structure.">
 <link rel="canonical" href="https://whdgus1021-png.github.io/geo-check/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GEO Check — AI search readiness audit">
@@ -125,7 +125,7 @@ a:hover{text-decoration:underline;text-underline-offset:2px}
 /* hero */
 .hero{padding:54px 0 26px}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 16px}
-h1{font-size:clamp(28px,4.2vw,40px);line-height:1.16;letter-spacing:-.022em;font-weight:650;margin:0 0 16px;max-width:21ch}
+h1{font-size:clamp(28px,4.2vw,40px);line-height:1.16;letter-spacing:-.022em;font-weight:650;margin:0 0 16px;max-width:26ch}
 .lede{margin:0;color:var(--ink2);font-size:16px;line-height:1.65;max-width:70ch}
 .lede code,.hint code,.detail code,.fix code,.note code{font-family:var(--mono);font-size:.88em;background:var(--soft2);border:1px solid var(--line2);border-radius:3px;padding:.5px 4px;color:var(--ink)}
 
@@ -167,6 +167,12 @@ button.ghost.sm{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padd
 .lg .r.ok{color:var(--pass)} .lg .r.bad{color:var(--fail)} .lg .r.warn{color:var(--warn)} .lg .r.pend{color:var(--dim)}
 .spin{width:7px;height:7px;background:var(--ink);display:inline-block;animation:blink 1s steps(2,end) infinite;vertical-align:middle;margin-right:6px}
 @keyframes blink{50%{opacity:.15}}
+@media(max-width:640px){
+  .lg{display:grid;grid-template-columns:36px 1fr;gap:1px 8px;font-size:10.5px;align-items:baseline}
+  .lg .k{grid-row:1;grid-column:1}
+  .lg .r{grid-row:1;grid-column:2;margin:0;text-align:left}
+  .lg .u{grid-row:2;grid-column:1/3;font-size:10.5px;color:var(--mut)}
+}
 
 /* results */
 #results{display:none;margin-top:30px}
@@ -215,6 +221,16 @@ td.num{text-align:right}
 td .sub{display:block;color:var(--dim);font-size:11.5px;font-family:var(--mono);margin-top:2px}
 .cap{padding:9px 16px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--dim);background:var(--paper)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;padding:8px 16px 12px;font-size:11.5px;color:var(--dim);font-family:var(--mono)}
+@media(max-width:640px){
+  table.resp thead{display:none}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:auto}
+  table.resp tr{border-bottom:1px solid var(--line2);padding:9px 0}
+  table.resp tr:first-child{border-top:0}
+  table.resp td{border:0;padding:2px 16px;display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:baseline;font-size:12.5px}
+  table.resp td::before{content:attr(data-label);font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+  table.resp td.num{text-align:left}
+  table.resp td .sub{display:inline;margin-left:6px}
+}
 
 /* findings */
 .fgroup{border-bottom:1px solid var(--line)}
@@ -331,7 +347,7 @@ footer a{color:var(--mut)}
         <div class="grow"><label class="sr" for="url">Website URL</label><input id="url" type="text" placeholder="example.com or https://example.com/pricing" spellcheck="false" autocomplete="url"></div>
         <button class="primary" id="run" type="button">Run audit</button>
       </div>
-      <p class="hint">Reads four public files and nothing else: the page, <code>/robots.txt</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>. A 12-second timeout per request, direct first and public CORS relays only if the direct read is refused. If a site blocks every route, the paste tabs score the same way.</p>
+      <p class="hint">Reads four public files and nothing else: the page, <code>/robots.txt</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>. Direct first, then three public relays raced in parallel if the direct read is refused; a 10–12 second budget per request. If a site blocks every route, the paste tabs score the same way.</p>
     </div>
 
     <div class="pane" id="pane-html" role="tabpanel" aria-labelledby="tab-html" hidden>
@@ -369,16 +385,16 @@ footer a{color:var(--mut)}
 
     <div class="block">
       <h3><span class="bt">Fetch log</span><span class="bs" id="logNote">4 requests</span></h3>
-      <div class="tbl-wrap"><table id="fetchTbl">
+      <div class="tbl-wrap"><table id="fetchTbl" class="resp">
         <thead><tr><th>Resource</th><th>URL</th><th class="m">Status</th><th class="m num">Bytes</th><th class="m num">Time</th><th>Route</th></tr></thead>
         <tbody></tbody>
       </table></div>
-      <p class="cap">Sizes are decoded text length of what the browser received, not <code>Content-Length</code>. A relay route means the site would not allow a cross-origin read; its body was fetched by a public proxy and is otherwise identical.</p>
+      <p class="cap">Sizes are the decoded text length of what the browser received, not <code>Content-Length</code>. A relay route means the site refused a cross-origin read and a public proxy fetched the file instead; <code>microlink</code> returns a rendered snapshot, so its size and DOM can differ slightly from the raw response.</p>
     </div>
 
     <div class="block">
       <h3><span class="bt">Crawler matrix</span><span class="bs" id="matrixNote"></span></h3>
-      <div class="tbl-wrap"><table id="matrixTbl">
+      <div class="tbl-wrap"><table id="matrixTbl" class="resp">
         <thead><tr><th>Agent</th><th>Role</th><th>Your rule</th><th>Decision</th></tr></thead>
         <tbody></tbody>
       </table></div>
@@ -387,7 +403,7 @@ footer a{color:var(--mut)}
 
     <div class="block">
       <h3><span class="bt">Structured data read from the page</span><span class="bs" id="schemaNote"></span></h3>
-      <div class="tbl-wrap"><table id="schemaTbl">
+      <div class="tbl-wrap"><table id="schemaTbl" class="resp">
         <thead><tr><th class="m">Block</th><th>Parse</th><th>@type values</th></tr></thead>
         <tbody></tbody>
       </table></div>
@@ -489,7 +505,7 @@ footer a{color:var(--mut)}
     <dl class="dl">
       <div class="row"><dt>Robots evaluation</dt><dd>Groups are selected by the most specific matching <code>User-agent</code> token, falling back to <code>*</code>. Within the selected groups the longest matching path wins, and <code>Allow</code> wins a tie. Empty <code>Disallow:</code> means no restriction. <code>*</code> and <code>$</code> wildcards are honoured. The decision is reported for the audited path.</dd></div>
       <div class="row"><dt>Not rendered</dt><dd>The raw HTML is parsed, not the rendered DOM. Content injected client-side after load is invisible to this audit — and to a crawler that does not execute scripts.</dd></div>
-      <div class="row"><dt>Cross-origin reads</dt><dd>A browser can only read another origin's file if that server allows it. When the direct read is refused, up to three public relays are tried in order and the route is shown per request. A relay can be rate-limited; a failed relay does not mean the file is missing.</dd></div>
+      <div class="row"><dt>Cross-origin reads</dt><dd>A browser can only read another origin's file if that server allows it. When the direct read is refused, three public relays are raced in parallel — AllOrigins, CodeTabs and Microlink — and whichever answers is named in the log. Relays are rate-limited and can be down, so a failed relay does not mean the file is missing. Microlink returns a rendered DOM snapshot rather than the raw bytes, which the route column marks.</dd></div>
       <div class="row"><dt>Soft 404s</dt><dd>Many hosts answer a missing <code>/llms.txt</code> with the site's HTML and a 200. A response that parses as HTML is treated as absent, and the log says so.</dd></div>
       <div class="row"><dt>Scoring</dt><dd>Points per check are fixed and shown next to each finding. A warning earns half. Anything the run could not observe is excluded from both earned and available points, so a paste-mode audit compares fairly with a URL audit.</dd></div>
       <div class="row"><dt>What is not measured</dt><dd>Rank positions, click-through, freshness signals, internal linking depth, backlinks and actual citation frequency in each assistant. Those need per-query sampling, not a single fetch.</dd></div>
@@ -539,9 +555,9 @@ var TRAINING = [
   {name:"DuckAssistBot",     use:"DuckDuckGo AI answers."}
 ];
 var PROXIES = [
-  {name:"allorigins", fn:function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }},
-  {name:"codetabs",   fn:function(u){ return "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(u); }},
-  {name:"corsproxy",  fn:function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); }}
+  {name:"allorigins", kind:"raw",  fn:function(u){ return "https://api.allorigins.win/raw?url="+encodeURIComponent(u); }},
+  {name:"codetabs",   kind:"raw",  fn:function(u){ return "https://api.codetabs.com/v1/proxy/?quest="+encodeURIComponent(u); }},
+  {name:"microlink",  kind:"json", fn:function(u){ return "https://api.microlink.io/?url="+encodeURIComponent(u)+"&data.h.selector=html&data.h.attr=outerHTML&data.t.selector=body&data.t.type=text"; }}
 ];
 var CATS = {
   access:  {label:"AI crawler access", max:25},
@@ -622,41 +638,67 @@ function copyText(txt,btn,okLabel,idleLabel){
 }
 
 /* ---------------- fetching ---------------- */
+function nowMs(){ return (window.performance&&performance.now)?performance.now():Date.now(); }
+function unwrapText(t){
+  var m=/^<pre[^>]*>([\s\S]*)<\/pre>\s*$/i.exec((t||"").trim());
+  if(!m) return t;
+  var box=document.createElement("textarea");
+  box.innerHTML=m[1];
+  return box.value;
+}
+function extractBody(text,proxy){
+  if(!proxy || proxy.kind==="raw") return text;
+  var j;
+  try{ j=JSON.parse(text); }catch(e){ return ""; }
+  if(!j || j.status!=="success" || !j.data) return "";
+  if(typeof j.data.h==="string" && j.data.h.length>40) return j.data.h;
+  if(typeof j.data.t==="string" && j.data.t.trim()) return unwrapText(j.data.t);
+  return "";
+}
+function attempt(target,route,timeoutMs,proxy){
+  var t0=nowMs(), ctrl=null, timer=null;
+  var opts={redirect:"follow",credentials:"omit",cache:"no-store"};
+  try{ ctrl=new AbortController(); opts.signal=ctrl.signal; timer=setTimeout(function(){ ctrl.abort(); },timeoutMs); }catch(e){}
+  function finish(res,text){
+    if(timer) clearTimeout(timer);
+    var body=(proxy && proxy.kind!=="raw")?extractBody(text,proxy):(text||"");
+    var ok=!!(res&&res.ok) && body.length>0;
+    return {ok:ok,status:res?res.status:0,text:body,bytes:body.length,ms:Math.round(nowMs()-t0),route:route};
+  }
+  return fetch(target,opts).then(function(res){
+    return res.text().then(function(text){ return finish(res,text); },function(){ return finish(res,""); });
+  },function(){ return finish(null,""); });
+}
+/* direct first; on refusal, the relays race in parallel and the first success wins.
+   Worst case is bounded, so a CORS-blocked host cannot hang the audit. */
 function probe(url,timeoutMs){
   timeoutMs=timeoutMs||12000;
-  var t0=(window.performance&&performance.now)?performance.now():Date.now();
-  var routes=[{name:"direct",fn:function(u){return u;}}].concat(PROXIES);
-  var i=0, last={ok:false,status:0,text:"",route:"none",ms:0,bytes:0,url:url};
-  function elapsed(){ return Math.round(((window.performance&&performance.now)?performance.now():Date.now())-t0); }
-  function step(){
-    if(i>=routes.length) return Promise.resolve(last);
-    var r=routes[i++];
-    var ctrl=null, timer=null;
-    var opts={redirect:"follow",credentials:"omit",cache:"no-store"};
-    try{ ctrl=new AbortController(); opts.signal=ctrl.signal; timer=setTimeout(function(){ ctrl.abort(); },timeoutMs); }catch(e){}
-    return fetch(r.fn(url),opts).then(function(res){
-      if(timer) clearTimeout(timer);
-      return res.text().catch(function(){ return ""; }).then(function(text){
-        last={ok:!!res.ok,status:res.status,text:text||"",route:r.name,ms:elapsed(),bytes:(text||"").length,url:url};
-        if(res.ok && (text||"").length) return last;
-        if(r.name==="direct" && res.status===404) return last;   /* definitive: file absent */
-        if(!res.ok && r.name==="direct" && res.status>=400 && res.status<500 && res.status!==403 && res.status!==408 && res.status!==429) return last;
-        return step();
+  return attempt(url,"direct",Math.min(timeoutMs,10000),null).then(function(direct){
+    direct.url=url;
+    if(direct.ok || direct.status===404) return direct;
+    return new Promise(function(resolve){
+      var done=false, pending=PROXIES.length;
+      var guard=setTimeout(function(){ if(!done){ done=true; direct.route="none"; resolve(direct); } },18000);
+      PROXIES.forEach(function(p){
+        attempt(p.fn(url),p.name,timeoutMs,p).then(function(r){
+          pending--;
+          if(r.ok && !done){ done=true; clearTimeout(guard); r.url=url; resolve(r); return; }
+          if(pending===0 && !done){ done=true; clearTimeout(guard); direct.route="none"; resolve(direct); }
+        });
       });
-    }).catch(function(){
-      if(timer) clearTimeout(timer);
-      last={ok:false,status:0,text:"",route:r.name,ms:elapsed(),bytes:0,url:url};
-      return step();
     });
-  }
-  return step();
+  });
 }
 function probeFirst(urls,timeoutMs){
   var i=0;
   function next(){
     if(i>=urls.length) return Promise.resolve({ok:false,status:0,text:"",route:"none",ms:0,bytes:0,url:urls[urls.length-1]||""});
     var u=urls[i++];
-    return probe(u,timeoutMs).then(function(r){ return r.ok ? r : next(); });
+    return probe(u,timeoutMs).then(function(r){
+      if(r.ok) return r;
+      if(r.status===0) return r;   /* host refuses every route: a sibling path will too */
+      return next();
+    });
   }
   return next();
 }
@@ -1070,12 +1112,12 @@ function render(){
     S.fetchLog.forEach(function(f){
       var cls=f.status===200||f.status==="200"?"pass":(f.status===404?"warn":"fail");
       var tr=document.createElement("tr");
-      tr.innerHTML='<td class="m">'+esc(f.id)+'</td>'+
-        '<td class="m" style="word-break:break-all;max-width:280px">'+esc(String(f.url).replace(/^https?:\/\//,""))+'</td>'+
-        '<td><span class="chip '+cls+'">'+esc(String(f.status))+'</span></td>'+
-        '<td class="m num">'+(f.bytes?kb(f.bytes):"—")+'</td>'+
-        '<td class="m num">'+(f.ms?f.ms+" ms":"—")+'</td>'+
-        '<td class="m">'+esc(f.route)+(f.note?'<span class="sub">'+esc(f.note)+'</span>':"")+'</td>';
+      tr.innerHTML='<td class="m" data-label="Resource">'+esc(f.id)+'</td>'+
+        '<td class="m" data-label="URL" style="word-break:break-all;max-width:280px">'+esc(String(f.url).replace(/^https?:\/\//,""))+'</td>'+
+        '<td data-label="Status"><span class="chip '+cls+'">'+esc(String(f.status))+'</span></td>'+
+        '<td class="m num" data-label="Bytes">'+(f.bytes?kb(f.bytes):"—")+'</td>'+
+        '<td class="m num" data-label="Time">'+(f.ms?f.ms+" ms":"—")+'</td>'+
+        '<td class="m" data-label="Route">'+esc(f.route)+(f.note?'<span class="sub">'+esc(f.note)+'</span>':"")+'</td>';
       ft.appendChild(tr);
     });
   }
@@ -1093,10 +1135,10 @@ function render(){
       ? ('line '+r.rule.line+' · '+r.rule.type+': '+esc(r.rule.path))
       : (r.scope==="empty"?"no rules — allowed":(r.decision==="unknown"?"not read":"no matching directive"));
     var tr=document.createElement("tr");
-    tr.innerHTML='<td class="m">'+esc(r.name)+'</td>'+
-      '<td>'+esc(r.role)+'</td>'+
-      '<td class="m" style="font-size:11.5px">'+ruleTxt+'</td>'+
-      '<td><span class="chip '+chip+'">'+esc(txt)+'</span></td>';
+    tr.innerHTML='<td class="m" data-label="Agent">'+esc(r.name)+'</td>'+
+      '<td data-label="Role">'+esc(r.role)+'</td>'+
+      '<td class="m" data-label="Your rule" style="font-size:11.5px">'+ruleTxt+'</td>'+
+      '<td data-label="Decision"><span class="chip '+chip+'">'+esc(txt)+'</span></td>';
     mt.appendChild(tr);
   });
   $("matrixNote").textContent=S.robots.state==="found"?"evaluated for "+(S.path||"/"):"not evaluated";
@@ -1113,9 +1155,9 @@ function render(){
   } else {
     S.page.blocks.forEach(function(b){
       var tr=document.createElement("tr");
-      tr.innerHTML='<td class="m">#'+b.i+' <span style="color:var(--dim)">· '+kb(b.bytes)+'</span></td>'+
-        '<td>'+(b.ok?'<span class="chip pass">parsed</span>':'<span class="chip fail">failed</span><span class="sub">'+esc(b.error)+'</span>')+'</td>'+
-        '<td class="m">'+esc(b.types.join(", "))+'</td>';
+      tr.innerHTML='<td class="m" data-label="Block">#'+b.i+' <span style="color:var(--dim)">· '+kb(b.bytes)+'</span></td>'+
+        '<td data-label="Parse">'+(b.ok?'<span class="chip pass">parsed</span>':'<span class="chip fail">failed</span><span class="sub">'+esc(b.error)+'</span>')+'</td>'+
+        '<td class="m" data-label="@type">'+esc(b.types.join(", "))+'</td>';
       stb.appendChild(tr);
     });
     var allTypes=Object.keys(S.page.typeMap);
@@ -1323,12 +1365,12 @@ function runUrl(){
     if(pageLine){
       var r=pageLine.querySelector(".r");
       r.className="r "+(page.ok?"ok":"bad");
-      r.textContent=page.ok?("200 · "+kb(page.bytes)+" · "+page.ms+" ms · "+page.route):("failed"+(page.status?" · HTTP "+page.status:" · blocked")+" · "+page.route);
+      r.textContent=page.ok?("200 · "+kb(page.bytes)+" · "+page.ms+" ms · "+page.route):("failed"+(page.status?" · HTTP "+page.status:" · blocked")+" · "+(page.route==="none"?"no route answered":page.route));
     }
     if(!page.ok){
       if(page.status===404) throw new Error("HTTP 404 — that address does not exist. Check the path, or paste the page source instead.");
       if(page.status && page.status>=500) throw new Error("The server answered HTTP "+page.status+". Nothing to parse — try again later, or paste the page source.");
-      throw new Error("The page could not be read from this browser. The site refuses cross-origin reads and every route failed. Open the page, view its source, and paste it in the “Paste HTML” tab — scoring is identical.");
+      throw new Error("The page could not be read from this browser. The site refused a cross-origin read and the public relays did not answer (they are rate-limited and occasionally down). Open the page, view its source, and paste it in the “Paste HTML” tab — scoring is identical.");
     }
     if(!looksHtml(page.text)) throw new Error("The response does not look like an HTML document (no <code>&lt;html&gt;</code> or <code>&lt;head&gt;</code> in the first 3 KB). If this URL serves a PDF, JSON or an image, there is no page structure to score.");
 
@@ -1351,7 +1393,7 @@ function runUrl(){
       var r=line.querySelector(".r");
       r.className="r "+(res.ok?"ok":(res.status===404?"warn":"bad"));
       r.textContent=res.ok?("200 · "+kb(res.bytes)+" · "+res.ms+" ms · "+res.route)
-        :((res.status?("HTTP "+res.status):"blocked")+" · "+res.route);
+        :((res.status?("HTTP "+res.status):"blocked")+" · "+(res.route==="none"?"no route answered":res.route));
       if(label) line.querySelector(".u").textContent=label;
     }
 
