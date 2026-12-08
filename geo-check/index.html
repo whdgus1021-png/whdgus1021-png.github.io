@@ -762,8 +762,9 @@ function render(){
   var desc = (state.page && state.page.desc) || "One sentence on what this site offers and who it is for.";
   var links = (state.page && state.page.links && state.page.links.length)
     ? state.page.links.slice(0,6).map(function(l){
-        var abs = /^https?:\/\//i.test(l.href) ? l.href : origin + l.href;
-        return "- [" + l.label + "](" + abs + ")";
+        var abs;
+        try { abs = new URL(l.href, origin + "/").href; } catch(e){ abs = origin + "/"; }
+        return "- [" + l.label.replace(/\.$/, "") + "](" + abs + ")";
       }).join("\n")
     : "- [Home](" + origin + "/)";
   var llms = "# " + title + "\n\n> " + desc + "\n\n## Key pages\n" + links +
