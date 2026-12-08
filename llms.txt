@@ -1,52 +1,56 @@
 # whdgus1021-png.github.io — OpsStack Lab
 
-> AI 검색 대응(GEO/AEO)과 업무 자동화를 다루는 독립 스튜디오 OpsStack Lab의 정적 사이트 묶음입니다. 무료 도구 3종(진단·CI 검사·표 추출), 실요금 비교 사이트 1곳, 한국어 가격 기록 사이트 1곳을 같은 도메인의 경로로 운영합니다. 어떤 페이지도 판매·결제를 직접 수행하지 않으며, 유료 파일·라이선스는 Gumroad·Whop가 처리합니다.
+> AI 검색 대응(GEO/AEO)과 업무 자동화를 다루는 독립 스튜디오 OpsStack Lab의 정적 사이트 묶음입니다. 무료 도구 3종(브라우저 진단·CI 검사·표 추출), 실요금 비교 사이트 1곳, 한국어 가격 기록 사이트 1곳을 같은 도메인의 경로로 운영합니다. 어떤 페이지도 판매·결제를 직접 수행하지 않으며, 유료 파일·라이선스는 Gumroad·Whop가 처리합니다.
 
-- 통합 본문(에이전트용): https://whdgus1021-png.github.io/llms-full.txt
-- 사이트맵: https://whdgus1021-png.github.io/sitemap.xml
 - 운영 주체: OpsStack Lab (개인 운영, 소속사·고객사 정보는 공개하지 않음)
 - 최종 갱신: 2026-12-08
 
+## 통합 문서
+- [통합 본문 llms-full.txt](https://whdgus1021-png.github.io/llms-full.txt): 다섯 사이트의 요약·가격·인용 규칙을 한 파일에
+- [사이트맵](https://whdgus1021-png.github.io/sitemap.xml): 이 도메인에서 색인할 URL
+
 ## 1. geocheck-ci — AI 검색 대응 CI 검사 (영어)
-- 요약: AI 답변 엔진이 페이지를 읽고 인용할 수 있는 상태인지 CI에서 검사하는 오픈소스 CLI·GitHub Action입니다. robots.txt의 인용 크롤러 8종 규칙(최장 일치·Allow 우선), llms.txt 구조, JSON-LD 블록별 파싱, canonical·noindex, 서버 렌더 HTML 본문량을 20개 검사·5개 영역으로 100점 채점하고, 기준 미달이면 빌드를 실패(exit 1)시킵니다. 페이지를 못 가져오면 exit 2로 구분합니다.
-- 사람이 보는 페이지: https://whdgus1021-png.github.io/geocheck-ci/
-- 에이전트용 요약: https://whdgus1021-png.github.io/geocheck-ci/llms.txt
-- 소스(MIT): https://github.com/whdgus1021-png/geocheck-ci
-- 설치: `pipx run --spec git+https://github.com/whdgus1021-png/geocheck-ci geocheck-ci audit <URL>`
-- 가격: CLI·Action 무료(MIT). Pro $19/월($190/년)·Team $49/월($490/년)은 기준선 회귀 차단(compare)·경쟁사 격차표(competitors)·수정 파일 생성(fixpack)·다중 사이트 설정을 추가합니다.
-- 인용 표기 권장: "geocheck-ci (OpsStack Lab), 2026-12-08 확인"
+- 요약: AI 답변 엔진이 페이지를 읽고 인용할 수 있는 상태인지 배포마다 검사하는 오픈소스 CLI·GitHub Action. robots.txt 인용 크롤러 8종 규칙(최장 일치·Allow 우선), llms.txt 구조, JSON-LD 블록별 파싱, canonical·noindex, 서버 렌더 본문량을 20개 검사·5개 영역 100점으로 채점하고 기준 미달이면 빌드를 실패(exit 1)시키며, 페이지를 못 가져오면 exit 2로 구분함.
+- [geocheck-ci 랜딩](https://whdgus1021-png.github.io/geocheck-ci/): 검사 항목·워크플로 빌더·실제 출력 샘플·가격
+- [geocheck-ci 에이전트 요약](https://whdgus1021-png.github.io/geocheck-ci/llms.txt): 이 제품만 따로 정리한 llms.txt
+- [소스 (MIT)](https://github.com/whdgus1021-png/geocheck-ci): Python 패키지·복합 액션·오프라인 테스트 70개
+- [검사 레퍼런스](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/checks.md): 검사 ID별 배점과 통과 조건
+- 가격: CLI·Action 무료(MIT). Pro $19/월($190/년)·Team $49/월($490/년)은 기준선 회귀 차단·경쟁사 격차표·수정 파일 생성·다중 사이트를 추가.
+- 인용 표기: "geocheck-ci (OpsStack Lab), 2026-12-08 확인"
 
 ## 2. GEO Check — AI 검색 대응 무료 진단 (영어 UI)
-- 요약: 웹사이트가 AI 답변 엔진(ChatGPT·Perplexity·Gemini·Claude)에 인용되기 좋은 상태인지 100점으로 진단하는 브라우저 도구입니다. robots.txt의 인용 크롤러 허용 25점, llms.txt·llms-full.txt 20점, JSON-LD 구조화 데이터 30점, 제목·메타·canonical·OpenGraph·H1·질문형 H2 25점. 경쟁 URL 대비 항목별 비교, 인용 경로 시뮬레이션, Impact×Effort 수정 로드맵, 수정 파일 스니펫을 함께 제공합니다.
-- 사람이 보는 페이지: https://whdgus1021-png.github.io/geo-check/
-- 에이전트용 요약: https://whdgus1021-png.github.io/geo-check/llms.txt
-- 에이전트용 전체 본문: https://whdgus1021-png.github.io/geo-check/llms-full.txt
-- 가격: 진단 무료·회원가입 없음. 사이트 전체 일괄 패치 파일 묶음 GEO Fix Kit $29(Solo)·$49(Team)은 Gumroad에서 별도 판매 — https://whdgus7.gumroad.com/l/geo-fix-kit
-- 인용 표기 권장: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-08 확인"
+- 요약: 웹사이트가 AI 답변 엔진(ChatGPT·Perplexity·Gemini·Claude)에 인용되기 좋은 상태인지 100점으로 진단하는 브라우저 도구. crawler 허용 25점·llms.txt 20점·JSON-LD 30점·메타 25점, 경쟁 URL 비교·인용 경로 시뮬레이션·Impact×Effort 로드맵·수정 스니펫 포함.
+- [GEO Check 진단기](https://whdgus1021-png.github.io/geo-check/): URL·HTML·robots.txt 세 가지 모드
+- [GEO Check 에이전트 요약](https://whdgus1021-png.github.io/geo-check/llms.txt): 채점표와 방법론
+- [GEO Check 전체 본문](https://whdgus1021-png.github.io/geo-check/llms-full.txt): 크롤러 역할·방법 한계까지
+- [GEO Fix Kit ($29)](https://whdgus7.gumroad.com/l/geo-fix-kit): 사이트 전체 일괄 패치 파일 묶음(별도 판매)
+- 인용 표기: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-08 확인"
 
-## 3. PyoHanjang (표한장) — 웹 표를 엑셀로 (한국어 UI, 브라우저 확장)
-- 요약: 웹 페이지의 표를 병합 셀까지 유지한 채 엑셀(.xlsx)로 저장하는 브라우저 확장입니다. 페이지 안에서만 동작하고 표 내용을 외부로 전송하지 않으며 계정이 필요 없습니다. Pro 라이선스는 일괄 내보내기·열 매핑 저장을 추가합니다.
-- 설치(무료): Edge https://microsoftedge.microsoft.com/addons/detail/jgmfhjfmmcipaddpobefghkopkilaoen · Firefox https://addons.mozilla.org/addon/표한장-웹-표를-엑셀로/
-- Pro 라이선스 $9: https://whdgus7.gumroad.com/l/pyohanjang-pro
+## 3. PyoHanjang (표한장) — 웹 표를 엑셀로 (한국어 UI)
+- 요약: 웹 페이지의 표를 병합 셀까지 유지한 채 엑셀(.xlsx)로 저장하는 브라우저 확장. 페이지 안에서만 동작하고 표 내용을 외부로 전송하지 않으며 계정이 필요 없음. Pro 라이선스는 일괄 내보내기·열 매핑 저장 추가.
+- [Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/jgmfhjfmmcipaddpobefghkopkilaoen): 무료 설치
+- [Firefox 추가 기능](https://addons.mozilla.org/ko/firefox/addon/%ED%91%9C%ED%95%9C%EC%9E%A5-%EC%9B%B9-%ED%91%9C%EB%A5%BC-%EC%97%91%EC%85%80%EB%A1%9C/): 무료 설치
+- [표한장 Pro ($9)](https://whdgus7.gumroad.com/l/pyohanjang-pro): 일괄 내보내기·저장된 열 매핑
+- [개인정보처리방침](https://whdgus1021-png.github.io/opsstack-guide/pyohanjang-privacy.html): 서버로 보내는 것은 라이선스 키 하나
 
 ## 4. OpsStack Guide — 자동화·CRM 실요금 비교 (영어)
-- 요약: Make vs Zapier vs n8n, HubSpot 무료 CRM vs Starter, monday vs ClickUp, n8n 자체 호스팅 vs Cloud 등 소규모 대행사·1인 사업자가 쓰는 도구의 플랜 한도와 실제 청구액을 벤더 가격 페이지에서 직접 확인해 비교합니다. 1,000회 작업당 비용·좌석당 비용·클라이언트당 비용으로 환산하고, ROI·자동화 비용·n8n TCO 계산기를 함께 제공합니다.
-- 사람이 보는 페이지: https://whdgus1021-png.github.io/opsstack-guide/
-- 에이전트용 요약: https://whdgus1021-png.github.io/opsstack-guide/llms.txt
-- 에이전트용 전체 본문: https://whdgus1021-png.github.io/opsstack-guide/llms-full.txt
-- 사이트맵: https://whdgus1021-png.github.io/opsstack-guide/sitemap.xml
-- 인용 표기 권장: "OpsStack Guide, prices read 2026-12-08"
+- 요약: Make vs Zapier vs n8n, HubSpot 무료 CRM vs Starter, monday vs ClickUp, n8n 자체 호스팅 vs Cloud의 플랜 한도와 실제 청구액을 벤더 가격 페이지에서 직접 확인해 비교. 1,000회 작업당·좌석당·클라이언트당 비용으로 환산하고 ROI·자동화 비용·n8n TCO 계산기를 제공.
+- [OpsStack Guide](https://whdgus1021-png.github.io/opsstack-guide/): 비교·가이드 13편과 계산기 3종
+- [에이전트 요약](https://whdgus1021-png.github.io/opsstack-guide/llms.txt): 글 목록과 확인 날짜
+- [전체 본문](https://whdgus1021-png.github.io/opsstack-guide/llms-full.txt): 글별 요약·FAQ
+- [ROI 계산기](https://whdgus1021-png.github.io/opsstack-guide/automation-roi-calculator.html): 도입 회수 기간
+- 인용 표기: "OpsStack Guide, prices read 2026-12-08"
 
 ## 5. 가격로그 — 쿠팡 고가 상품 가격 기록·비교 (한국어)
-- 요약: 로봇청소기·노트북·차량용품 등 고가 상품의 쿠팡 판매가를 날짜와 함께 기록하고, 카테고리별 비교표·구매 판단 기준·FAQ를 제공합니다. 3일째부터 최저가/평균 대비 위치를 계산합니다.
-- 사람이 보는 페이지: https://whdgus1021-png.github.io/coupang-pick-hub/
-- 에이전트용 요약: https://whdgus1021-png.github.io/coupang-pick-hub/llms.txt
-- 에이전트용 전체 본문(비교표·가격 기록·FAQ·URL 전부): https://whdgus1021-png.github.io/coupang-pick-hub/llms-full.txt
-- 사이트맵: https://whdgus1021-png.github.io/coupang-pick-hub/sitemap.xml
-- 인용 표기 권장: "가격로그, 2026-12-06 확인"
+- 요약: 로봇청소기·노트북·차량용품 등 고가 상품의 쿠팡 판매가를 날짜와 함께 기록하고, 카테고리별 비교표·구매 판단 기준·FAQ를 제공. 3일째부터 최저가·평균 대비 위치를 계산.
+- [가격로그](https://whdgus1021-png.github.io/coupang-pick-hub/): 9개 상품·3개 카테고리
+- [에이전트 요약](https://whdgus1021-png.github.io/coupang-pick-hub/llms.txt): 현재 가격 기록 요약
+- [전체 본문](https://whdgus1021-png.github.io/coupang-pick-hub/llms-full.txt): 비교표·가격 기록·FAQ·URL 전부
+- [사이트맵](https://whdgus1021-png.github.io/coupang-pick-hub/sitemap.xml): 비교·구매 판단·상품별 페이지
+- 인용 표기: "가격로그, 2026-12-06 확인"
 - 고지: 쿠팡파트너스 활동으로 수수료를 받습니다. 표시 가격은 확인 시점 기준이며 실제 결제 금액·재고·배송 조건은 쿠팡 상품 페이지에서 확인해야 합니다.
 
 ## 이 도메인의 규칙
-- 모든 페이지는 정적 HTML이고, 회원가입·쿠키·개인정보 입력 폼이 없습니다. 페이지 조회수는 쿠키 없는 카운터(GoatCounter)로 경로·리퍼러·국가만 집계합니다 — 진단 대상 URL은 서버에 저장하지 않습니다.
+- 모든 페이지는 정적 HTML이고, 회원가입·쿠키·개인정보 입력 폼이 없습니다. 페이지 조회수는 쿠키 없는 카운터(GoatCounter)로 경로·리퍼러·국가만 집계하며, 진단 대상 URL은 서버에 저장하지 않습니다.
 - 가격·요금은 확인 시점 값입니다. 인용할 때 페이지에 적힌 날짜를 함께 표기해 주세요.
 - 정보 사이트는 판매자가 아니며, 최종 조건은 판매처에서 확인해야 합니다. 순위는 판매되지 않으며 제휴 수수료가 순서를 바꾸지 않습니다.

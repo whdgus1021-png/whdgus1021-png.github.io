@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpsStack Lab — tools for the part of the web machines read</title>
-<meta name="description" content="OpsStack Lab builds small, honest tools for AI-search readiness: a CI gate that fails the deploy, a free browser audit, batch fix files, and price references. No account, no telemetry.">
+<meta name="description" content="Small, honest tools for AI-search readiness: a CI gate that fails the deploy, a free browser audit, batch fix files and price references. No account.">
 <meta name="naver-site-verification" content="177fd40f091ba2c3ff3b9cb7ebc6f6e9676461cd">
 <meta name="google-site-verification" content="_zj6IXOvK2zrGBiKevxoW6_cW7zXkM5FU653SGMsoFo">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -129,6 +129,13 @@ footer a{color:var(--body)}
   h1{font-size:30px}
   .cta .btn{flex:1 1 auto;justify-content:center}
 }
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;list-style:none;color:var(--ink);font-size:15px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";float:right;font-family:var(--mono);color:var(--mut)}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin:10px 0 0;font-size:14.4px;line-height:1.62;max-width:74ch}
 </style>
 </head>
 <body>
@@ -331,6 +338,42 @@ footer a{color:var(--body)}
   </div>
 </section>
 
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Questions before you install anything</h2>
+        <p class="sub">Short answers, because the free tools need no account and the paid ones are files.</p>
+      </div>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What does OpsStack Lab actually make?</summary>
+        <p>Four tools on one subject: geocheck-ci (the same AI-search checks run in CI), GEO Check (those checks in a
+          browser tab), PyoHanjang (a web table to Excel add-on) and OpsStack Guide (what automation and CRM tools
+          cost at your plan limit). The Korean price log 가격로그 is a fifth, separate site.</p>
+      </details>
+      <details>
+        <summary>Is geocheck-ci free?</summary>
+        <p>Yes — the CLI and the GitHub Action are MIT licensed, with 20 checks in five areas and four report
+          formats. Pro ($19/month) adds the baseline diff, the competitor gap table, generated fix files and
+          multi-site configs for work you bill to a client.</p>
+      </details>
+      <details>
+        <summary>Do I need an account or an API key?</summary>
+        <p>No. GEO Check runs in your browser and sends nothing to us; geocheck-ci makes plain HTTP requests from
+          your own machine or CI job. There is no sign-up, no key and no telemetry on the URL you audit.</p>
+      </details>
+      <details>
+        <summary>How is GEO Check different from geocheck-ci?</summary>
+        <p>Same signals, different moment. GEO Check is for a person who wants to see the findings and fix one
+          page now. geocheck-ci is for the deploy that would otherwise undo it — it fails the build when robots.txt,
+          llms.txt, JSON-LD or the server-rendered text regresses.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="korean">
   <div class="wrap">
     <div class="ko" lang="ko">
@@ -379,6 +422,16 @@ footer a{color:var(--body)}
   {"@type":"ListItem","position":3,"name":"PyoHanjang","url":"https://microsoftedge.microsoft.com/addons/detail/jgmfhjfmmcipaddpobefghkopkilaoen"},
   {"@type":"ListItem","position":4,"name":"OpsStack Guide","url":"https://whdgus1021-png.github.io/opsstack-guide/"},
   {"@type":"ListItem","position":5,"name":"가격로그 Price Log","url":"https://whdgus1021-png.github.io/coupang-pick-hub/"}]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"What does OpsStack Lab actually make?",
+   "acceptedAnswer":{"@type":"Answer","text":"Four tools on one subject: geocheck-ci (AI-search checks run in CI), GEO Check (the same checks in a browser tab), PyoHanjang (a web table to Excel add-on) and OpsStack Guide (what automation and CRM tools cost at their plan limits), plus the Korean price-log site 가격로그."}},
+  {"@type":"Question","name":"Is geocheck-ci free?",
+   "acceptedAnswer":{"@type":"Answer","text":"Yes. The CLI and the GitHub Action are MIT licensed, with 20 checks in five areas and JSON, Markdown, JUnit and SARIF reports. Pro at $19 per month adds baseline diffing, a competitor gap table, generated fix files and multi-site configs."}},
+  {"@type":"Question","name":"Do I need an account or an API key?",
+   "acceptedAnswer":{"@type":"Answer","text":"No. GEO Check runs in the browser and sends nothing to the publisher, and geocheck-ci makes plain HTTP requests from your own machine or CI job. No sign-up, no API key, no telemetry on the audited URL."}},
+  {"@type":"Question","name":"How is GEO Check different from geocheck-ci?",
+   "acceptedAnswer":{"@type":"Answer","text":"GEO Check is the browser version for diagnosing and fixing one page now. geocheck-ci is the CI version that runs on every deploy and fails the build when robots.txt, llms.txt, JSON-LD or server-rendered text regresses."}}
+ ]},
  {"@type":"SoftwareApplication","name":"geocheck-ci","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows",
   "url":"https://whdgus1021-png.github.io/geocheck-ci/","description":"AI-search readiness checks for CI: robots.txt for 8 citation crawlers, llms.txt, JSON-LD, canonical and server-rendered content, gated in GitHub Actions.",
   "offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},
