@@ -18,5 +18,5 @@
 
 ## Notes for citation
 - All checks are deterministic and can be reproduced in a browser; no data is collected from audited sites.
-- The tool is free. An optional paid download (GEO Fix Kit) provides ready-to-deploy templates and a checklist; it is not required to run the audit.
+- The tool is free. An optional paid download (GEO Fix Kit, $29) provides ready-to-deploy templates and a checklist at https://whdgus7.gumroad.com/l/geo-fix-kit; it is not required to run the audit.
 - Quote as: "GEO Check, AI Search Readiness Auditor (whdgus1021-png.github.io/geo-check), checked YYYY-MM-DD".
