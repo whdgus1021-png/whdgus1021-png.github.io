@@ -667,7 +667,7 @@ footer a{color:var(--mut)}
     <dl class="dl">
       <div class="row"><dt>Robots evaluation</dt><dd>Groups are selected by the most specific matching <code>User-agent</code> token, falling back to <code>*</code>. Within the selected groups the longest matching path wins, and <code>Allow</code> wins a tie. Empty <code>Disallow:</code> means no restriction. <code>*</code> and <code>$</code> wildcards are honoured. The decision is reported for the audited path.</dd></div>
       <div class="row"><dt>Not rendered</dt><dd>The raw HTML is parsed, not the rendered DOM. Content injected client-side after load is invisible to this audit — and to a crawler that does not execute scripts. Exception: when the page arrives through the Microlink relay, that relay's browser has already run the page's scripts, and the route column says <code>microlink</code>.</dd></div>
-      <div class="row"><dt>Cross-origin reads</dt><dd>A browser can only read another origin's file if that server allows it. When the direct read is refused, three public relays are raced in parallel — AllOrigins, CodeTabs and Microlink — and whichever answers is named in the log. Relays are rate-limited and can be down, so a failed relay does not mean the file is missing. Microlink returns a rendered DOM snapshot rather than the raw bytes, which the route column marks.</dd></div>
+      <div class="row"><dt>Cross-origin reads</dt><dd>A browser can only read another origin's file if that server allows it. When the direct read is refused, the public relays configured in this page are raced in parallel — AllOrigins, CodeTabs, cors.lol and Microlink — and whichever answers is named in the log. All of them are free shared services: they are rate-limited and some have started requiring a key, so a failed relay does not mean the file is missing, and a run can find no route at all. When that happens the page says so and offers the paste tabs, which score identically. Microlink returns a rendered DOM snapshot rather than the raw bytes, which the route column marks.</dd></div>
       <div class="row"><dt>Soft 404s</dt><dd>Many hosts answer a missing <code>/llms.txt</code> with the site's HTML and a 200. A response that parses as HTML is treated as absent, and the log says so.</dd></div>
       <div class="row"><dt>Scoring</dt><dd>Points per check are fixed and shown next to each finding. A warning earns half. Anything the run could not observe is excluded from both earned and available points, so a paste-mode audit compares fairly with a URL audit.</dd></div>
       <div class="row"><dt>What is not measured</dt><dd>Rank positions, click-through, freshness signals, internal linking depth, backlinks and actual citation frequency in each assistant. Those need per-query sampling, not a single fetch.</dd></div>
@@ -691,7 +691,7 @@ footer a{color:var(--mut)}
 <footer>
   <div class="wrap fin">
     <span>GEO Check · static page · no account, no cookies, no server-side logging of audited URLs. Page views counted without cookies.</span>
-    <span><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/">Price Log</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a></span>
+    <span><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/">Price Log</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a> · <a href="/geo-check/privacy.html">Privacy</a></span>
   </div>
 </footer>
 
