@@ -644,6 +644,7 @@ footer a{color:var(--mut)}
     <details class="faq"><summary>How does the competitor comparison work?</summary><p>Paste a second URL and both pages are read with the same rules, weights and parser, seconds apart, then compared on 17 signals: allowed crawlers, robots.txt, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph and canonical. Both pages are public and nothing is stored. The gap shows what a competitor does structurally that you do not — it is not a traffic or ranking estimate.</p></details>
     <details class="faq"><summary>Can any tool tell me whether ChatGPT will cite me?</summary><p>Not from outside. Citations depend on the question, the engine and the competing sources. What can be checked is whether the page is reachable, readable, quotable and attributable — the four steps the citation simulation walks for each engine, marking the first one the page fails.</p></details>
     <details class="faq"><summary>Is the audit free?</summary><p>Yes — score, findings and fix snippets need no account and no payment. The GEO Fix Kit is a paid download of the finished files the audit points to, for people who would rather not build them by hand.</p></details>
+    <details class="faq"><summary>Can I run these checks in CI instead of by hand?</summary><p>Yes — <a href="/geocheck-ci/">geocheck-ci</a> is the same class of checks as a command-line tool and a GitHub Action: it audits a URL on every deploy, writes Markdown, JUnit and SARIF, and fails the build when robots.txt, llms.txt, JSON-LD or the server-rendered text regress. The CLI is free and MIT licensed.</p></details>
     <details class="faq"><summary>How is the score calculated?</summary><p>25 points for crawler access, 20 for llms.txt and llms-full.txt, 30 for JSON-LD structured data and 25 for citation-ready structure. A warning earns half its weight; a check that could not be evaluated is removed from both sides of the fraction.</p></details>
   </section>
 </main>
@@ -651,7 +652,7 @@ footer a{color:var(--mut)}
 <footer>
   <div class="wrap fin">
     <span>GEO Check · static page · no account, no cookies, no server-side logging of audited URLs.</span>
-    <span><a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/">Price Log</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a></span>
+    <span><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/">Price Log</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a></span>
   </div>
 </footer>
 
