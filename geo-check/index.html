@@ -1030,10 +1030,13 @@ function buildChecks(){
       title:p.canonical?"Canonical set":"No canonical",
       detail:p.canonical?("<code>"+esc(p.canonical)+"</code>"):"Parameter and tracking URLs can split the same page across several addresses.",
       fix:p.canonical?"":"Add <code>&lt;link rel=\"canonical\"&gt;</code> with the preferred absolute URL."}));
-    var ogCount=[p.ogTitle,p.ogDesc,p.ogImage].filter(Boolean).length;
+    var ogFields=[["og:title",p.ogTitle],["og:description",p.ogDesc],["og:image",p.ogImage]];
+    var ogCount=ogFields.filter(function(f){return f[1];}).length;
+    var ogMissing=ogFields.filter(function(f){return !f[1];}).map(function(f){return f[0];});
     out.push(check({cat:"content",w:4,sev:ogCount>=2?"pass":"warn",
       title:"Open Graph: "+ogCount+"/3",
-      detail:ogCount>=2?"Title, description and image are present.":"Open Graph tags are incomplete, so link previews and agent summaries lose context.",
+      detail:ogCount===3?"Title, description and image are all set."
+        :(ogCount>=2?("Two of three set — "+esc(ogMissing.join(", "))+" is missing."):"Open Graph tags are incomplete ("+esc(ogMissing.join(", "))+"), so link previews and agent summaries lose context."),
       fix:ogCount>=2?"":"Set og:title, og:description and og:image (1200×630)."}));
     out.push(check({cat:"content",w:4,sev:p.h1s.length===1?"pass":(p.h1s.length?"warn":"fail"),
       title:p.h1s.length+" H1 heading"+(p.h1s.length===1?"":"s"),
