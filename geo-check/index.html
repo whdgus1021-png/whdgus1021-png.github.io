@@ -2039,7 +2039,9 @@ function auditUrlInto(url,tag){
       if(label) line.querySelector(".u").textContent=label;
     }
 
-    var sideOpts={rendered:(page.route!=="direct")};
+    /* Side files are fetched as files. A rendered-DOM relay answers any path with the
+       page HTML, which would turn a missing robots.txt into a fake soft 404. */
+    var sideOpts={rendered:false};
     return Promise.all([
       probe(u.origin+"/robots.txt",10000,sideOpts),
       probeFirst(llmsCands,10000,sideOpts),
@@ -2110,7 +2112,9 @@ function runUrl(){
       render();
       return true;
     },function(err){
-      primary.compareError=(err&&err.message)?err.message:"unknown error";
+      var msg=(err&&err.message)?err.message:"unknown error";
+      if(msg.indexOf("Paste HTML")!==-1) msg="The competitor page refused the cross-origin read and the public relays did not answer. Paste its source in the box below — the same parser and weights apply.";
+      primary.compareError=msg;
       primary.comparePending="";
       S=primary;
       render();
