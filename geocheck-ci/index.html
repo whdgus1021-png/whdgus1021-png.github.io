@@ -91,7 +91,12 @@ code.inline{font:12.5px/1 var(--mono);background:var(--panel);border:1px solid v
 footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
 .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media (max-width:900px){
-  h1{font-size:34px}
+  .wrap{padding:0 18px}
+  .brand span{display:none}
+  nav{gap:15px;font-size:13px}
+  h1{font-size:32px}
+  pre.term{white-space:pre;overflow-x:auto;font-size:10px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
   .hero{padding:48px 0}
   .hero-grid,.two{grid-template-columns:1fr;gap:32px}
   .cols,.price-grid{grid-template-columns:1fr}
