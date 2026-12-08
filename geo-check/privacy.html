@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEOCheck Inspector — privacy policy</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://whdgus1021-png.github.io/geo-check/privacy.html">
+<style>
+body{margin:0;background:#fbfbfa;color:#0e1116;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 22px 64px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+p.sub{color:#657079;margin:0 0 28px;font-size:13.5px}
+h2{font-size:17px;margin:28px 0 6px}
+p,li{color:#2c343b;font-size:14.5px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#f1f3f4;border:1px solid #eceff1;border-radius:3px;padding:1px 4px}
+ul{padding-left:20px}
+footer{margin-top:36px;border-top:1px solid #e2e5e8;padding-top:14px;font-size:12.5px;color:#8b949c}
+</style>
+</head>
+<body>
+<main>
+  <h1>GEOCheck Inspector — privacy policy</h1>
+  <p class="sub">Last updated 2026-12-08 · applies to the browser extension “GEOCheck Inspector — AI search readiness” (Edge Add-ons and Firefox Add-ons).</p>
+
+  <h2>What the extension reads</h2>
+  <p>When you click the toolbar icon, the extension reads, inside your own browser:</p>
+  <ul>
+    <li>the HTML of the tab that is currently active;</li>
+    <li>that site’s <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code>, requested from the same origin as the page.</li>
+  </ul>
+  <p>It uses these to compute the score, the crawler rules and the fix list you see in the popup. Reading happens only when you open the popup; nothing runs in the background and no page you visit is audited automatically.</p>
+
+  <h2>What leaves your browser</h2>
+  <p>Nothing. The extension has no server, no analytics, no account and no identifier. It does not send the page, the files, the score or the URL anywhere. The only network requests it makes are the two file requests to the site you are already on.</p>
+
+  <h2>What is stored</h2>
+  <p>Nothing is stored. The result exists only while the popup is open. There are no cookies, no local storage entries and no browsing history.</p>
+
+  <h2>Permissions, and why each is needed</h2>
+  <ul>
+    <li><code>activeTab</code> — access to the current tab, granted only when you click the icon, and revoked when you leave the page.</li>
+    <li><code>scripting</code> — to run the two small readers described above inside that tab.</li>
+  </ul>
+  <p>The extension asks for no host permissions, so it cannot read any other site or any other tab.</p>
+
+  <h2>Remote code</h2>
+  <p>None. All code ships inside the package; nothing is downloaded or evaluated at runtime.</p>
+
+  <h2>Links you can choose to open</h2>
+  <p>The popup links to a full web report and to a paid file kit. Those are ordinary pages you open deliberately, and they have their own behaviour: the web report fetches the audited URL’s four public files in your browser and states so on its page.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: reply to any receipt from the store listing’s support address, or open an issue at <a href="https://github.com/whdgus1021-png/whdgus1021-png.github.io/issues">the project’s issue tracker</a>.</p>
+
+  <footer>GEOCheck Inspector is published by OpsStack Lab. This page is static and collects nothing.</footer>
+</main>
+</body>
+</html>

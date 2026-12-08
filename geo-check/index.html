@@ -2257,9 +2257,11 @@ $("copySummary").addEventListener("click",function(){
 try{
   var qp=new URLSearchParams(location.search);
   var pre=qp.get("url");
+  var prec=qp.get("cmp");
   if(pre){
     var norm=normUrl(pre)||pre;
     $("url").value=norm;
+    if(prec){ var normc=normUrl(prec)||prec; $("cmp").value=normc; }
     setTimeout(function(){ runUrl(); },200);
   }
 }catch(e){}
