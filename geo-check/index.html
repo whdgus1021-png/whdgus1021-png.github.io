@@ -787,7 +787,9 @@ function render(){
 
 function buildMarkdown(res, g){
   var lines = [];
-  lines.push("# AI Search Readiness Report — " + (state.host || "pasted source"));
+  var label = (state.base && state.base.replace(/^https?:\/\//,"")) || state.host || "pasted source";
+  var dec = function(s){ return String(s).replace(/<[^>]+>/g,"").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&"); };
+  lines.push("# AI Search Readiness Report — " + label);
   lines.push("");
   lines.push("- Score: **" + res.pct + "/100** (grade " + g.g + ")");
   lines.push("- Points: " + res.earned + " of " + res.possible);
@@ -798,8 +800,8 @@ function buildMarkdown(res, g){
     lines.push("## " + CAT_META[k].label + " — " + Math.round(c.earned) + "/" + Math.round(c.possible));
     state.checks.filter(function(x){ return x.cat === k; }).forEach(function(x){
       var mark = x.sev === "pass" ? "[x]" : x.sev === "warn" ? "[~]" : x.sev === "fail" ? "[ ]" : "[-]";
-      var detail = x.detail.replace(/<[^>]+>/g, "");
-      var fix = x.fix ? " → " + x.fix.replace(/<[^>]+>/g, "") : "";
+      var detail = dec(x.detail);
+      var fix = (x.fix && x.sev !== "pass") ? " → " + dec(x.fix) : "";
       lines.push("- " + mark + " " + x.title + ": " + detail + fix);
     });
     lines.push("");
