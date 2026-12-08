@@ -48,6 +48,7 @@ h1{font-size:46px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;margin
 .note{font-size:13px;color:var(--muted)}
 pre{margin:0;background:var(--code);color:#e8e8e4;border-radius:6px;padding:18px 20px;
   font:12.5px/1.62 var(--mono);overflow-x:auto}
+pre.term{font-size:10.5px;line-height:1.55;padding:16px 16px}
 pre .p{color:#7fb08a}pre .w{color:#d3b25f}pre .f{color:#e07a72}pre .d{color:#8b8f97}
 .term-caption{font:12px/1 var(--mono);color:var(--muted);margin:0 0 8px}
 section{padding:64px 0;border-bottom:1px solid var(--line)}
@@ -116,10 +117,10 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">CI check · AI search readiness</p>
-      <h1>Your next deploy can block PerplexityBot. Know before it ships.</h1>
-      <p class="lede">geocheck-ci audits the files and markup that decide whether an answer engine can
-        read and cite a page — robots.txt, llms.txt, JSON-LD, canonical, server-rendered text — scores
-        it out of 100, and fails the build when the score drops.</p>
+      <h1>AI search readiness, checked on every deploy.</h1>
+      <p class="lede">It audits the files and markup that decide whether an answer engine can read a
+        page — robots.txt, llms.txt, JSON-LD, canonical, server-rendered text — scores it out of 100,
+        and fails the build when the score regresses.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/whdgus1021-png/geocheck-ci">Add to your workflow</a>
         <a class="btn ghost" href="#install">Run it once</a>
@@ -128,25 +129,36 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
     </div>
     <div>
       <p class="term-caption">$ geocheck-ci audit https://example.com/pricing</p>
-      <pre><span class="d"> https://example.com/pricing
- ────────────────────────────────────────────────────────</span>
- score  <b>72</b> / 100   grade C   (72 of 100 points)
- <span class="d">────────────────────────────────────────────────────────</span>
- AI crawler access        <span class="f">###############</span><span class="d">#########</span>  63
- Discovery files          <span class="w">################</span><span class="d">....</span>  80
- Structured data          <span class="f">########</span><span class="d">................</span>  34
- Page metadata             <span class="p">####################</span><span class="d">....</span>  83
- Content extractability    <span class="p">##################</span><span class="d">......</span>  75
- <span class="d">────────────────────────────────────────────────────────</span>
- 12 pass   4 warn   3 fail   0 skip
+      <pre class="term"> https://example.com/pricing
+<span class="d"> --------------------------------------------------------------------------</span>
+ score   53 / 100   grade D   (51.1 of 96 points)
+<span class="d"> --------------------------------------------------------------------------</span>
+ AI crawler access        ###############.........  62
+ Discovery files          #####...................  19
+ Structured data          ############............  48
+ Page metadata            #####################...  86
+ Content extractability   ##########..............  42
+<span class="d"> --------------------------------------------------------------------------</span>
+ 10 pass   8 warn   7 fail   0 skip
 
  what to fix, in order
   <span class="f">[FAIL]</span> 3 of 8 answer-engine crawlers are blocked
-         PerplexityBot, ClaudeBot, Applebot-Extended: BLOCKED
+         Allow the crawlers that cite pages (OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended, Bingbot, Applebot-Extended) and block only training agents you actually want to exclude.
+  <span class="f">[FAIL]</span> Applebot-Extended is blocked on /pricing
+         Remove the Disallow rule that matches /pricing for Applebot-Extended.
+  <span class="f">[FAIL]</span> ClaudeBot is blocked on /pricing
+         Remove the Disallow rule that matches /pricing for ClaudeBot.
+  <span class="f">[FAIL]</span> PerplexityBot is blocked on /pricing
+         Remove the Disallow rule that matches /pricing for PerplexityBot.
+  <span class="f">[FAIL]</span> No llms.txt
+         Publish /llms.txt: H1, one-line blockquote summary, then ## sections of `- [Title](url): note` links.
+  <span class="w">[WARN]</span> 2 URLs in sitemap.xml, this page missing
+         Add this URL to the sitemap generator&#x27;s route list.
+  <span class="w">[WARN]</span> No llms-full.txt
+         Generate /llms-full.txt from the pages in llms.txt (title, URL, body) and regenerate on deploy.
   <span class="f">[FAIL]</span> 1 of 2 JSON-LD block(s) do not parse
-         block 2: Expecting property name (line 14)
-  <span class="w">[WARN]</span> Client-rendered shell: 84 words in server HTML
-         The browser renders content that the fetched HTML does not contain.</pre>
+         A single trailing comma makes the whole block invisible to crawlers. Validate with a JSON parser in CI.
+  ... 7 more (see the report files)</pre>
     </div>
   </div>
 </div>
