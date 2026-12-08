@@ -1191,7 +1191,7 @@ function render(){
     var list=S.checks.filter(function(c){ return c.cat===cat; });
     if(!list.length) return;
     var grp=document.createElement("div"); grp.className="fgroup";
-    var hits=list.filter(function(c){ return !c.skip && c.sev!=="pass"; }).length;
+    var hits=list.filter(function(c){ return !c.skip && (c.sev==="fail"||c.sev==="warn"); }).length;
     grp.innerHTML='<div class="gh"><span>'+esc(CATS[cat].label)+'</span><span>'+hits+' item'+(hits===1?"":"s")+' to act on</span></div>';
     list.forEach(function(c){
       var Sevs=c.skip?"info":c.sev;
@@ -1264,7 +1264,9 @@ function buildMarkdown(){
   L.push("");
   L.push("- URL: "+((S.mode==="url")?S.target:"(pasted source)"));
   L.push("- Checked: "+S.stamp);
-  L.push("- Score: **"+res.pct+"/100** (grade "+g.g+", "+res.earned+" of "+res.possible+" points)");
+  L.push(res.possible===100
+    ? "- Score: **"+res.pct+"/100** (grade "+g.g+", "+res.earned+" of "+res.possible+" points)"
+    : "- Score: **"+res.pct+"%** of the "+res.possible+" points observable in this mode — "+res.earned+" earned, "+(100-res.possible)+" excluded (grade "+g.g+")");
   L.push("- Tool: https://whdgus1021-png.github.io/geo-check/");
   L.push("");
   L.push("## Score");
