@@ -525,7 +525,7 @@ footer a{color:var(--mut)}
           <p class="k">free · GitHub Action</p>
           <h4>geocheck-ci — the same checks on every deploy</h4>
           <p>The next template change can undo everything above without anyone noticing. This runs the
-            same audit in the workflow and fails the build when the score regresses — 20 checks, 8 citation
+            same audit in the workflow and fails the build when the score regresses — 23 checks, 8 citation
             crawlers, SARIF for code scanning. Free and MIT; Pro adds the baseline diff.</p>
           <a class="go" href="/geocheck-ci/">Add the workflow →</a>
         </div>
@@ -633,7 +633,7 @@ footer a{color:var(--mut)}
     <div class="cov">
       <div class="covrow"><div class="ck">25 pts<span>access</span></div><div class="ct"><b>Crawler permission.</b> <code>robots.txt</code> is parsed with group selection and longest-match precedence, then the decision for each of the six citation-path agents is reported with the directive and line number that produced it. A blocked agent removes the page from that assistant's answer pool, and that block is invisible in every rank tracker.</div></div>
       <div class="covrow"><div class="ck">20 pts<span>llms</span></div><div class="ct"><b>Machine-readable map.</b> Presence of <code>llms.txt</code> and <code>llms-full.txt</code>, then structure: an H1, a one-line blockquote summary, and at least two canonical links. Size, estimated tokens and link count are reported so an empty or oversized file is visible rather than merely present.</div></div>
-      <div class="covrow"><div class="ck">30 pts<span>schema</span></div><div class="ct"><b>Structured facts.</b> Every <code>application/ld+json</code> block is parsed on its own; failures are listed with their index and error instead of being silently dropped. Detected types are inventoried, then weighed: Organization identity, a Product/Service/Article entity, FAQPage, article typing and WebSite/BreadcrumbList.</div></div>
+      <div class="covrow"><div class="ck">30 pts<span>schema</span></div><div class="ct"><b>Structured facts.</b> Every <code>application/ld+json</code> block is parsed on its own; failures are listed with their index and error instead of being silently dropped. Detected types are inventoried, then weighed: Organization identity, a page-level type (WebPage, Product, Service, Article), FAQPage, Article typing where it is an article, and WebSite/BreadcrumbList.</div></div>
       <div class="covrow"><div class="ck">25 pts<span>content</span></div><div class="ct"><b>Extractable answers.</b> Title and description length, canonical, Open Graph coverage, exactly one H1, and H2s phrased as the question a reader would type — the signals that mark a passage as an answer rather than a wall of prose.</div></div>
     </div>
   </section>
@@ -1192,11 +1192,14 @@ function buildChecks(){
       title:"FAQ / Q&A markup",
       detail:faqPass?"Question-answer pairs are machine readable — the highest-yield shape for quotation.":"No FAQPage or QAPage markup.",
       fix:faqPass?"":"Wrap the questions the page already answers in prose with FAQPage."}));
+    var pagePass=p.hasType(["article","newsarticle","blogposting","techarticle","report","howto","product","softwareapplication","softwaresourcecode","webpage","faqpage","course","book","review","collectionpage","itemlist","dataset"]);
     var artPass=p.hasType(["article","blogposting","newsarticle","techarticle"]);
-    out.push(check({cat:"schema",w:4,sev:artPass?"pass":"warn",
-      title:"Article typing and dates",
-      detail:artPass?"Article markup present; author and dates can attach to it.":"No Article or BlogPosting type, so publication date and author are untyped.",
-      fix:artPass?"":"For editorial pages add Article with headline, datePublished, dateModified and author."}));
+    out.push(check({cat:"schema",w:4,sev:pagePass?"pass":"warn",
+      title:pagePass?(artPass?"Article typing and dates":"Page-level type declared"):"No page-level entity type",
+      detail:pagePass
+        ?(artPass?"Article markup present; author and dates can attach to it.":"WebPage or another page-level type tells engines what this page is. Article markup is only needed on editorial pages.")
+        :"No Article, Product, WebPage or similar type, so the engine has to infer what the page is from the prose.",
+      fix:pagePass?"":"Add WebPage at minimum (Article, Product or SoftwareApplication where they fit) with headline, datePublished, dateModified and author."}));
     var miscPass=p.hasType(["website","breadcrumblist","itemlist","webpage"]);
     out.push(check({cat:"schema",w:2,sev:miscPass?"pass":"info",
       title:"Site and navigation types",

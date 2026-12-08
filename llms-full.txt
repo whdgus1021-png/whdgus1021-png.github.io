@@ -16,7 +16,7 @@
 
 무엇을 하는가: 배포할 때마다 AI 답변 엔진이 페이지를 읽고 인용할 수 있는 상태인지 검사하는 CLI·GitHub Action입니다. 한 번의 감사(audit)는 페이지 HTML·robots.txt·sitemap.xml·llms.txt·llms-full.txt 등 6개 요청만 보내고 재귀 크롤링을 하지 않습니다.
 
-채점(100점, 20개 검사, 5개 영역):
+채점(100점, 23개 검사, 5개 영역):
 - AI 크롤러 접근 25점 — 인용 경로 크롤러 8종(OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ClaudeBot, Claude-User, Google-Extended, Applebot-Extended)을 robots.txt 최장 일치 규칙·Allow 우선·`*`/`$` 와일드카드로 판정. 학습 전용 에이전트는 보고만 하고 채점하지 않음.
 - 발견 파일 20점 — llms.txt(H1·요약 blockquote·섹션·절대 링크), llms-full.txt, sitemap.xml 포함 여부. 상태 코드가 200이어도 본문이 HTML이면 soft 404로 처리.
 - 구조화 데이터 25점 — JSON-LD 블록을 각각 따로 파싱해 실패 블록을 지목하고, Organization/WebSite 엔티티·페이지 유형·FAQ·가격/재고 필드를 평가.

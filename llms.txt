@@ -10,7 +10,7 @@
 - [사이트맵](https://whdgus1021-png.github.io/sitemap.xml): 이 도메인에서 색인할 URL
 
 ## 1. geocheck-ci — AI 검색 대응 CI 검사 (영어)
-- 요약: AI 답변 엔진이 페이지를 읽고 인용할 수 있는 상태인지 배포마다 검사하는 오픈소스 CLI·GitHub Action. robots.txt 인용 크롤러 8종 규칙(최장 일치·Allow 우선), llms.txt 구조, JSON-LD 블록별 파싱, canonical·noindex, 서버 렌더 본문량을 20개 검사·5개 영역 100점으로 채점하고 기준 미달이면 빌드를 실패(exit 1)시키며, 페이지를 못 가져오면 exit 2로 구분함.
+- 요약: AI 답변 엔진이 페이지를 읽고 인용할 수 있는 상태인지 배포마다 검사하는 오픈소스 CLI·GitHub Action. robots.txt 인용 크롤러 8종 규칙(최장 일치·Allow 우선), llms.txt 구조, JSON-LD 블록별 파싱, canonical·noindex, 서버 렌더 본문량을 23개 검사·5개 영역 100점으로 채점하고 기준 미달이면 빌드를 실패(exit 1)시키며, 페이지를 못 가져오면 exit 2로 구분함.
 - [geocheck-ci 랜딩](https://whdgus1021-png.github.io/geocheck-ci/): 검사 항목·워크플로 빌더·실제 출력 샘플·가격
 - [geocheck-ci 에이전트 요약](https://whdgus1021-png.github.io/geocheck-ci/llms.txt): 이 제품만 따로 정리한 llms.txt
 - [소스 (MIT)](https://github.com/whdgus1021-png/geocheck-ci): Python 패키지·복합 액션·오프라인 테스트 70개
