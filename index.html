@@ -123,6 +123,12 @@ footer a{color:var(--body)}
   nav a.hide-s{display:none}
   .stub pre{font-size:11px}
 }
+@media (max-width:640px){
+  nav a.hide-m{display:none}
+  .brand i{display:none}
+  h1{font-size:30px}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -132,7 +138,7 @@ footer a{color:var(--body)}
     <nav>
       <a href="#products">Products</a>
       <a href="#pricing">Pricing</a>
-      <a href="#flow">How it fits</a>
+      <a href="#flow" class="hide-m">How it fits</a>
       <a href="https://github.com/whdgus1021-png/geocheck-ci" class="hide-s">GitHub</a>
     </nav>
   </div>
