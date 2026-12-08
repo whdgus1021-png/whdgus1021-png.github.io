@@ -518,7 +518,7 @@ function buildChecks(){
 
   /* --- 1. crawler permission (25) --- */
   if(state.robotsState === "unknown"){
-    out.push(C("access", 5, "info", "robots.txt could not be read", "The file was not reachable from this browser (network block or missing). Crawler rules were skipped, so this category is scored on the other signals only.", "Open <code>/robots.txt</code> directly and paste it in the “Paste robots.txt” tab for a full permission check."));
+    out.push(C("access", 5, "info", "robots.txt not provided", state.mode === "paste" ? "No robots.txt was pasted, so crawler access was left out of the score." : "The file could not be read from this browser, so crawler rules were skipped.", "Paste the file in the “Paste robots.txt” tab to include this category."));
   } else if(state.robotsState === "missing"){
     out.push(C("access", 5, "pass", "No robots.txt — all crawlers allowed", "No robots.txt was found. With no rules, every crawler including AI agents is allowed by default.", "Nothing urgent. Consider publishing a robots.txt with explicit AI allow rules so a later template change cannot silently block them."));
   } else {
@@ -629,10 +629,11 @@ function buildChecks(){
       p.h1s.length + " H1 heading" + (p.h1s.length === 1 ? "" : "s"),
       p.h1s.length ? ("“" + esc(p.h1s[0].slice(0,90)) + "”") : "No H1 found.",
       p.h1s.length === 1 ? "" : "Use exactly one H1 that states the page's subject."));
-    out.push(C("content", 5, (p.h2s.length >= 2 && p.questionH2.length >= 1) ? "pass" : (p.h2s.length >= 2 ? "warn" : "fail"),
+    var qSev = p.questionH2.length === 0 ? "fail" : (p.h2s.length >= 2 ? "pass" : "warn");
+    out.push(C("content", 5, qSev,
       "Question-form structure: " + p.questionH2.length + " of " + p.h2s.length + " H2s",
       p.questionH2.length ? ("e.g. “" + esc(p.questionH2[0].slice(0,90)) + "”") : "No H2 is phrased as a question, so answer-shaped passages are harder for engines to detect.",
-      (p.h2s.length >= 2 && p.questionH2.length >= 1) ? "" : "Turn at least one H2 into the question a reader would type, and answer it in the first two sentences."));
+      qSev === "pass" ? "" : "Turn at least one H2 into the question a reader would type, and answer it in the first two sentences."));
   }
 
   return out;
@@ -650,9 +651,8 @@ function scoreAll(checks){
   Object.keys(CAT_META).forEach(function(k){ cats[k] = {earned:0, possible:0}; });
   checks.forEach(function(c){
     if(c.w <= 0) return;
-    if(c.sev === "info" && c.cat && cats[c.cat] && (c.title.indexOf("not verified") !== -1 || c.title.indexOf("could not be read") !== -1 || c.title.indexOf("not evaluated") !== -1)){
-      cats[c.cat].possible += c.w;
-      return;
+    if(c.sev === "info" && c.cat && cats[c.cat] && (c.title.indexOf("not verified") !== -1 || c.title.indexOf("not provided") !== -1 || c.title.indexOf("not evaluated") !== -1)){
+      return; /* excluded from both the score and the category denominator */
     }
     cats[c.cat].possible += c.w;
     if(c.sev === "pass"){ cats[c.cat].earned += c.w; earned += c.w; }
@@ -703,7 +703,7 @@ function render(){
     var pct = c.possible ? Math.round(c.earned / c.possible * 100) : 0;
     var d = document.createElement("div");
     d.className = "cat";
-    d.innerHTML = '<div class="h"><span>' + meta.label + '</span><b>' + Math.round(c.earned) + "/" + Math.round(c.possible) + '</b></div>' +
+    d.innerHTML = '<div class="h"><span>' + meta.label + '</span><b>' + (c.possible ? (Math.round(c.earned) + "/" + Math.round(c.possible)) : "not scored") + '</b></div>' +
       '<div class="track"><i style="width:' + pct + '%;background:' + meta.color + '"></i></div>';
     cats.appendChild(d);
   });
