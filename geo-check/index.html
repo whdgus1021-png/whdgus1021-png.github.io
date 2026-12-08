@@ -863,10 +863,14 @@ document.querySelectorAll(".tab").forEach(function(tab){
     document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", "false"); });
     tab.setAttribute("aria-selected", "true");
     state.mode = tab.dataset.mode;
-    $("pane-url").classList.toggle("field", state.mode !== "url");
-    $("pane-url").style.display = state.mode === "url" ? "" : "none";
-    $("pane-html").style.display = state.mode === "html" ? "" : "none";
-    $("pane-robots").style.display = state.mode === "robots" ? "" : "none";
+    var map = {url:"pane-url", html:"pane-html", robots:"pane-robots"};
+    Object.keys(map).forEach(function(k){
+      var el = $(map[k]);
+      el.classList.remove("field");
+      el.style.display = (k === state.mode) ? "" : "none";
+    });
+    var first = $(map[state.mode]).querySelector("textarea") || $(map[state.mode]).querySelector("input");
+    if(first) setTimeout(function(){ first.focus(); }, 30);
   });
 });
 $("run").addEventListener("click", runUrl);
