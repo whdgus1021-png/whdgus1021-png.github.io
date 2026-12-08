@@ -38,7 +38,8 @@ h1{font-size:46px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;margin
 .lede{font-size:18px;line-height:1.6;color:#3c4046;max-width:60ch;margin:0 0 26px}
 .eyebrow{font:600 12px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
 .hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:start}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr);gap:56px;align-items:start}
+.hero-grid>div{min-width:0}
 .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid var(--ink);
   border-radius:4px;font-size:14px;font-weight:500;background:var(--ink);color:#fff}
@@ -64,7 +65,8 @@ th{text-align:left;font:600 11px/1.4 var(--mono);letter-spacing:0.06em;text-tran
   color:var(--muted);padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
 td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td.n{text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.two>div{min-width:0}
 ul.plain{list-style:none;padding:0;margin:0}
 ul.plain li{position:relative;padding-left:20px;margin-bottom:8px;font-size:14.5px;color:#33373d}
 ul.plain li:before{content:"—";position:absolute;left:0;color:var(--muted)}
@@ -167,8 +169,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
   <div class="wrap">
     <h2>What it catches that a Lighthouse audit does not</h2>
     <p class="sub">Lighthouse measures the page you see in a browser. Answer engines read the HTTP
-      response and the files beside it. These are the four failures we see most often, and each one
-      scores zero on this audit while the site looks perfect to a person.</p>
+      response and the files beside it. These three show up most often, and each one costs points while the
+      site looks perfectly fine to a person.</p>
     <div class="cols">
       <div class="card">
         <p class="k">01 / robots</p>
