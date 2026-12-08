@@ -30,6 +30,14 @@
 - 인용 표기 권장: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-08 확인"
 - 고지: 진단은 무료이고 회원가입이 없습니다. 진단 결과를 실제 파일로 만들어 주는 유료 템플릿 묶음(GEO Fix Kit)을 Gumroad에서 별도 판매합니다 — https://whdgus7.gumroad.com/l/geo-fix-kit
 
+## geocheck-ci — AI 검색 대응 CI 검사 (영어)
+- 요약: AI 답변 엔진이 페이지를 읽고 인용할 수 있는 상태인지 CI에서 검사하는 오픈소스 CLI·GitHub Action입니다. robots.txt의 인용 크롤러 8종 규칙, llms.txt 구조, JSON-LD 블록별 파싱, canonical·noindex, 서버 렌더 HTML 본문량을 100점으로 채점하고 기준 미달이면 빌드를 실패시킵니다.
+- 사람이 보는 페이지: https://whdgus1021-png.github.io/geocheck-ci/
+- 에이전트용 요약: https://whdgus1021-png.github.io/geocheck-ci/llms.txt
+- 소스: https://github.com/whdgus1021-png/geocheck-ci
+- 인용 표기 권장: "geocheck-ci (OpsStack Lab), 2026-12-08 확인"
+- 고지: CLI와 액션은 무료(MIT)이고, 기준선 비교·경쟁사 격차·수정 파일 생성은 Gumroad에서 별도 판매합니다 — https://whdgus7.gumroad.com/l/geocheck-ci-pro
+
 ## 이 도메인의 규칙
 - 모든 페이지는 정적 HTML이며 회원가입·쿠키·추적 스크립트가 없습니다.
 - 가격·요금은 확인 시점 값입니다. 인용 시 페이지에 적힌 날짜를 함께 표기해 주세요.

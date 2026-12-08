@@ -1,0 +1,27 @@
+# geocheck-ci
+
+> AI-search readiness as a CI check: audits the files and markup that decide whether an answer engine can read and cite a page (robots.txt, llms.txt, JSON-LD, canonical, server-rendered content), scores it out of 100, and fails the build when the score drops.
+
+The tool is free and MIT licensed. Pro adds baseline diffing, competitor gap tables, generated fix files, HTML reports and multi-site gates.
+
+## Product
+- [geocheck-ci landing page](https://whdgus1021-png.github.io/geocheck-ci/): what the audit measures, the five weighted areas, install and pricing
+- [Pricing](https://whdgus1021-png.github.io/geocheck-ci/#pricing): free CLI and action, Pro at $19/month, Team at $49/month
+- [FAQ](https://whdgus1021-png.github.io/geocheck-ci/#faq): how it differs from Lighthouse, JavaScript rendering, request count, PR gating
+
+## Documentation
+- [Check reference](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/checks.md): every check id, its points, and the pass condition
+- [GitHub Actions guide](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/github-actions.md): gate, baseline diff, matrix, scheduled runs
+- [FAQ (long form)](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/faq.md)
+- [Changelog](https://github.com/whdgus1021-png/geocheck-ci/blob/main/CHANGELOG.md)
+
+## Source
+- [Repository](https://github.com/whdgus1021-png/geocheck-ci): Python package, composite action, 70 offline tests
+- [Releases](https://github.com/whdgus1021-png/geocheck-ci/releases): single-file `geocheck-ci.pyz` for machines without pip
+- [Pro add-ons](https://whdgus7.gumroad.com/l/geocheck-ci-pro): compare, competitors, fixpack, html, badge, sites
+
+## Notes for citation
+- Scores are always reported as "awarded points out of observable points"; unobservable checks are excluded from the denominator and named in the report.
+- The audit sends no telemetry and needs no account, key or login.
+- Agent crawlers covered: OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-User, Google-Extended, Bingbot, Applebot-Extended.
+- Cite as: "geocheck-ci (OpsStack Lab), 2026-12-08".

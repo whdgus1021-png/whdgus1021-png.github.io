@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geocheck-ci — AI search readiness checks for CI</title>
+<meta name="description" content="Audit what answer engines receive from a URL: robots.txt rules for 8 AI crawlers, llms.txt structure, JSON-LD parse results and server-rendered content. Score out of 100, gate the build.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://whdgus1021-png.github.io/geocheck-ci/">
+<meta property="og:title" content="geocheck-ci — AI search readiness checks for CI">
+<meta property="og:description" content="Catch the deploy that blocks PerplexityBot or drops your JSON-LD before it ships. 20 checks, honest scoring, one GitHub Action.">
+<meta property="og:image" content="https://whdgus1021-png.github.io/geocheck-ci/og.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whdgus1021-png.github.io/geocheck-ci/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --paper:#fbfbfa; --ink:#16181d; --muted:#63676e; --line:#e4e4e0; --line-strong:#cfcfca;
+  --pass:#2f6f4f; --warn:#8a6d1f; --fail:#a52f2f; --panel:#f4f4f1; --code:#1b1d22;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:600 15px/1 var(--mono);letter-spacing:-0.01em}
+.brand span{color:var(--muted)}
+nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+h1{font-size:46px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;margin:0 0 18px;max-width:19ch}
+.lede{font-size:18px;line-height:1.6;color:#3c4046;max-width:60ch;margin:0 0 26px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:start}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid var(--ink);
+  border-radius:4px;font-size:14px;font-weight:500;background:var(--ink);color:#fff}
+.btn:hover{text-decoration:none;background:#000}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--panel)}
+.note{font-size:13px;color:var(--muted)}
+pre{margin:0;background:var(--code);color:#e8e8e4;border-radius:6px;padding:18px 20px;
+  font:12.5px/1.62 var(--mono);overflow-x:auto}
+pre .p{color:#7fb08a}pre .w{color:#d3b25f}pre .f{color:#e07a72}pre .d{color:#8b8f97}
+.term-caption{font:12px/1 var(--mono);color:var(--muted);margin:0 0 8px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-size:26px;line-height:1.25;letter-spacing:-0.015em;font-weight:600;margin:0 0 10px}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 34px;font-size:15px}
+h3{font-size:15px;font-weight:600;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{border:1px solid var(--line);border-radius:6px;padding:20px;background:#fff}
+.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.card .k{font:12px/1 var(--mono);color:var(--muted);margin-bottom:12px;letter-spacing:0.04em}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 11px/1.4 var(--mono);letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--muted);padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{position:relative;padding-left:20px;margin-bottom:8px;font-size:14.5px;color:#33373d}
+ul.plain li:before{content:"—";position:absolute;left:0;color:var(--muted)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price{border:1px solid var(--line);border-radius:6px;padding:22px;background:#fff;display:flex;flex-direction:column}
+.price.featured{border-color:var(--ink)}
+.price .tier{font:600 12px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.price .amount{font:600 30px/1 var(--mono);letter-spacing:-0.02em;margin:14px 0 4px}
+.price .per{font-size:13px;color:var(--muted);margin-bottom:16px}
+.price ul{flex:1}
+.price .btn{justify-content:center;margin-top:14px}
+.badge{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:0.06em;text-transform:uppercase;
+  border:1px solid var(--line-strong);border-radius:3px;padding:4px 6px;color:var(--muted);margin-left:8px;vertical-align:middle}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";float:right;color:var(--muted);font-family:var(--mono)}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);font-size:14.5px;margin:10px 0 0;max-width:70ch}
+code.inline{font:12.5px/1 var(--mono);background:var(--panel);border:1px solid var(--line);
+  border-radius:3px;padding:2px 5px}
+footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media (max-width:900px){
+  h1{font-size:34px}
+  .hero{padding:48px 0}
+  .hero-grid,.two{grid-template-columns:1fr;gap:32px}
+  .cols,.price-grid{grid-template-columns:1fr}
+  section{padding:48px 0}
+  table{font-size:13px}
+  td,th{padding-right:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">geocheck-ci <span>/ OpsStack Lab</span></div>
+    <nav>
+      <a href="#checks">Checks</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/whdgus1021-png/geocheck-ci">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">CI check · AI search readiness</p>
+      <h1>Your next deploy can block PerplexityBot. Know before it ships.</h1>
+      <p class="lede">geocheck-ci audits the files and markup that decide whether an answer engine can
+        read and cite a page — robots.txt, llms.txt, JSON-LD, canonical, server-rendered text — scores
+        it out of 100, and fails the build when the score drops.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/whdgus1021-png/geocheck-ci">Add to your workflow</a>
+        <a class="btn ghost" href="#install">Run it once</a>
+      </div>
+      <p class="note">Python 3.9+, zero dependencies, no account, no API key. 70 tests, MIT licensed.</p>
+    </div>
+    <div>
+      <p class="term-caption">$ geocheck-ci audit https://example.com/pricing</p>
+      <pre><span class="d"> https://example.com/pricing
+ ────────────────────────────────────────────────────────</span>
+ score  <b>72</b> / 100   grade C   (72 of 100 points)
+ <span class="d">────────────────────────────────────────────────────────</span>
+ AI crawler access        <span class="f">###############</span><span class="d">#########</span>  63
+ Discovery files          <span class="w">################</span><span class="d">....</span>  80
+ Structured data          <span class="f">########</span><span class="d">................</span>  34
+ Page metadata             <span class="p">####################</span><span class="d">....</span>  83
+ Content extractability    <span class="p">##################</span><span class="d">......</span>  75
+ <span class="d">────────────────────────────────────────────────────────</span>
+ 12 pass   4 warn   3 fail   0 skip
+
+ what to fix, in order
+  <span class="f">[FAIL]</span> 3 of 8 answer-engine crawlers are blocked
+         PerplexityBot, ClaudeBot, Applebot-Extended: BLOCKED
+  <span class="f">[FAIL]</span> 1 of 2 JSON-LD block(s) do not parse
+         block 2: Expecting property name (line 14)
+  <span class="w">[WARN]</span> Client-rendered shell: 84 words in server HTML
+         The browser renders content that the fetched HTML does not contain.</pre>
+    </div>
+  </div>
+</div>
+
+<section id="checks">
+  <div class="wrap">
+    <h2>What it catches that a Lighthouse audit does not</h2>
+    <p class="sub">Lighthouse measures the page you see in a browser. Answer engines read the HTTP
+      response and the files beside it. These are the four failures we see most often, and each one
+      scores zero on this audit while the site looks perfect to a person.</p>
+    <div class="cols">
+      <div class="card">
+        <p class="k">01 / robots</p>
+        <h3>A CDN rule blocks the crawler that cites you</h3>
+        <p>A <code class="inline">Disallow: /</code> added for a staging review, or a WAF answering
+          403 to PerplexityBot. The audit evaluates all 8 citation crawlers against the exact path,
+          with longest-match precedence and Allow tie-breaks.</p>
+      </div>
+      <div class="card">
+        <p class="k">02 / schema</p>
+        <h3>One trailing comma removes your whole JSON-LD block</h3>
+        <p>Each block is parsed on its own and the failing block is named. A single syntax error is
+          found in seconds instead of after a month of missing rich results.</p>
+      </div>
+      <div class="card">
+        <p class="k">03 / rendering</p>
+        <h3>The framework upgrade moved the article behind JavaScript</h3>
+        <p>Word count in the server HTML is compared with script weight. A client-rendered shell is
+          reported as a critical failure, not as thin content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scoring">
+  <div class="wrap two">
+    <div>
+      <h2>Scoring that does not lie</h2>
+      <p class="sub">Most checkers print <code class="inline">x/100</code> even when a third of the
+        signals could not be read. Here a check that could not be observed is marked
+        <code class="inline">skip</code> and removed from the denominator, and the report says how much
+        was excluded.</p>
+      <ul class="plain">
+        <li>A 403 on robots.txt is not a missing file, and it is not a pass.</li>
+        <li>A soft 404 at /llms.txt (200 with the site's HTML) is a failure with its own check id.</li>
+        <li>Training-only crawlers are reported but never scored.</li>
+        <li>Exit 2 means the page could not be fetched, so a flaky network never reads as a regression.</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>Area</th><th class="n">Weight</th><th>What decides it</th></tr>
+        <tr><td>AI crawler access</td><td class="n">25</td><td>8 citation agents, matched rules</td></tr>
+        <tr><td>Discovery files</td><td class="n">20</td><td>llms.txt shape, sitemap coverage</td></tr>
+        <tr><td>Structured data</td><td class="n">25</td><td>JSON-LD blocks, entities, FAQ text</td></tr>
+        <tr><td>Page metadata</td><td class="n">18</td><td>title, canonical, Open Graph, noindex</td></tr>
+        <tr><td>Content</td><td class="n">12</td><td>words in server HTML, headings, dates</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Two lines in a workflow</h2>
+    <p class="sub">The action writes a job summary, annotates each failing check on the pull request,
+      and produces SARIF that GitHub code scanning understands.</p>
+    <div class="two">
+      <div>
+        <p class="term-caption">.github/workflows/geo.yml</p>
+        <pre>- uses: whdgus1021-png/geocheck-ci@v1
+  with:
+    url: https://example.com/pricing
+    fail-under: "75"
+    fail-on-severity: critical</pre>
+      </div>
+      <div>
+        <p class="term-caption">or from a shell</p>
+        <pre>pipx run --spec git+https://github.com/whdgus1021-png/geocheck-ci \
+  geocheck-ci audit https://example.com \
+  --fail-under 75 --json out/geocheck.json
+  --junit out/geocheck.xml --sarif out/geocheck.sarif</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">The CLI and the action are free and MIT licensed. Pro is for the parts a team needs
+      after the first URL: baselines, competitors, generated fix files, every page in one gate.</p>
+    <div class="price-grid">
+      <div class="price">
+        <p class="tier">Free</p>
+        <p class="amount">$0</p>
+        <p class="per">MIT, forever</p>
+        <ul class="plain">
+          <li>20 checks, one URL</li>
+          <li>Markdown, JUnit, SARIF, JSON</li>
+          <li>GitHub Action with annotations</li>
+          <li>Score gate and severity gate</li>
+        </ul>
+        <a class="btn ghost" href="https://github.com/whdgus1021-png/geocheck-ci">Get the CLI</a>
+      </div>
+      <div class="price featured">
+        <p class="tier">Pro <span class="badge">for consultants</span></p>
+        <p class="amount">$19<span style="font-size:15px;color:var(--muted)">/mo</span></p>
+        <p class="per">or $190 a year · 10 sites</p>
+        <ul class="plain">
+          <li>Baseline diff with a regression gate</li>
+          <li>Competitor gap table</li>
+          <li>Fix pack: llms.txt, robots additions, JSON-LD</li>
+          <li>HTML client report and README badge</li>
+          <li>Multi-site config, 10 URLs</li>
+        </ul>
+        <a class="btn" href="https://whdgus7.gumroad.com/l/geocheck-ci-pro">Buy Pro</a>
+      </div>
+      <div class="price">
+        <p class="tier">Team</p>
+        <p class="amount">$49<span style="font-size:15px;color:var(--muted)">/mo</span></p>
+        <p class="per">or $490 a year · unlimited sites</p>
+        <ul class="plain">
+          <li>Everything in Pro</li>
+          <li>Unlimited URLs in one gate</li>
+          <li>Weekly report job template</li>
+          <li>Priority on new checks</li>
+        </ul>
+        <a class="btn ghost" href="https://whdgus7.gumroad.com/l/geocheck-ci-team">Buy Team</a>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px">Prices in USD, billed through Gumroad. Cancel any time;
+      the CLI keeps working, you just stop receiving Pro updates.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions engineers actually ask</h2>
+    <div style="margin-top:26px">
+      <details>
+        <summary>How is this different from Lighthouse or Screaming Frog?</summary>
+        <p>Lighthouse measures the rendered page; Screaming Frog crawls links. This measures what a
+          non-rendering crawler receives over plain HTTP — robots precedence, llms.txt shape, JSON-LD
+          parse results, canonical, noindex, server-rendered word count — and turns that into a pass
+          or fail per check.</p>
+      </details>
+      <details>
+        <summary>Does it run JavaScript?</summary>
+        <p>No, and that is the point: there is no headless browser and no 400 MB dependency. The audit
+          is what GPTBot, PerplexityBot and the rest see when they fetch the URL.</p>
+      </details>
+      <details>
+        <summary>Will it get my IP rate-limited?</summary>
+        <p>An audit makes six requests: the page, robots.txt, sitemap.xml, llms.txt, llms-full.txt and
+          possibly the page-directory variants. Nothing is crawled recursively.</p>
+      </details>
+      <details>
+        <summary>Can I gate a pull request on the change, not the score?</summary>
+        <p>Yes, with Pro: commit a baseline JSON from main and run compare on the PR. It fails on a
+          score drop beyond your limit or on a new failure at or above a severity you set, and writes
+          the diff as Markdown for the PR comment.</p>
+      </details>
+      <details>
+        <summary>What happens when a site cannot be fetched?</summary>
+        <p>The CLI exits 2, separately from a gate failure (1). A build that cannot reach the page
+          should not be reported as an SEO regression.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>geocheck-ci · OpsStack Lab · MIT licensed · <a href="https://github.com/whdgus1021-png/geocheck-ci/blob/main/CHANGELOG.md">Changelog</a></div>
+    <div><a href="llms.txt">llms.txt</a> · <a href="https://github.com/whdgus1021-png/geocheck-ci">Source</a> · <a href="/sitemap.xml">Sitemap</a></div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","name":"OpsStack Lab","url":"https://whdgus1021-png.github.io/","logo":{"@type":"ImageObject","url":"https://whdgus1021-png.github.io/geocheck-ci/og.png"}},
+ {"@type":"WebSite","name":"geocheck-ci","url":"https://whdgus1021-png.github.io/geocheck-ci/"},
+ {"@type":"SoftwareApplication","name":"geocheck-ci","applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Linux, macOS, Windows","url":"https://whdgus1021-png.github.io/geocheck-ci/",
+  "description":"AI-search readiness checks for CI pipelines: robots.txt rules for 8 citation crawlers, llms.txt structure, JSON-LD parse results and server-rendered content, with a score gate for GitHub Actions.",
+  "offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},
+            {"@type":"Offer","price":"19","priceCurrency":"USD","name":"Pro monthly"},
+            {"@type":"Offer","price":"49","priceCurrency":"USD","name":"Team monthly"}],
+  "author":{"@type":"Organization","name":"OpsStack Lab"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"How is geocheck-ci different from Lighthouse or Screaming Frog?",
+   "acceptedAnswer":{"@type":"Answer","text":"Lighthouse measures the rendered page and Screaming Frog crawls links. geocheck-ci measures what a non-rendering crawler receives over plain HTTP: robots.txt precedence, llms.txt structure, JSON-LD parse results, canonical, noindex and server-rendered word count, scored as pass or fail per check."}},
+  {"@type":"Question","name":"Does geocheck-ci run JavaScript?",
+   "acceptedAnswer":{"@type":"Answer","text":"No. There is no headless browser and no large dependency. The audit is exactly what GPTBot, PerplexityBot, ClaudeBot and the other citation crawlers see when they fetch the URL."}},
+  {"@type":"Question","name":"Will an audit get my IP rate-limited?",
+   "acceptedAnswer":{"@type":"Answer","text":"An audit makes six requests: the page, robots.txt, sitemap.xml, llms.txt, llms-full.txt and possibly the page-directory variants. Nothing is crawled recursively."}},
+  {"@type":"Question","name":"Can I gate a pull request on the change instead of the score?",
+   "acceptedAnswer":{"@type":"Answer","text":"Yes, with Pro. Commit a baseline JSON report from main and run geocheck-ci compare on the pull request. It fails when the score drops beyond the configured limit or when a new failure at or above the configured severity appears, and writes the diff as Markdown."}},
+  {"@type":"Question","name":"What happens when the audited site cannot be fetched?",
+   "acceptedAnswer":{"@type":"Answer","text":"The CLI exits 2, separately from a gate failure at exit 1, so a build that cannot reach the page is never reported as an SEO regression."}}
+ ]}
+]}
+</script>
+</body>
+</html>
