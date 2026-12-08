@@ -89,12 +89,46 @@ details[open] summary:after{content:"–"}
 details p{color:var(--muted);font-size:14.5px;margin:10px 0 0;max-width:70ch}
 code.inline{font:12.5px/1 var(--mono);background:var(--panel);border:1px solid var(--line);
   border-radius:3px;padding:2px 5px}
+.builder{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.builder>*{min-width:0}
+.bform{border:1px solid var(--line);border-radius:6px;background:#fff;padding:18px}
+.bform .f{margin-bottom:14px}
+.bform .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bform label{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+.bform input[type=text],.bform select{width:100%;height:36px;border:1px solid var(--line-strong);border-radius:4px;
+  background:#fff;color:var(--ink);font:13.5px/1 var(--mono);padding:0 9px}
+.bform input[type=text]:focus,.bform select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.bform .chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#33373d;margin:11px 0;cursor:pointer}
+.bform .chk input{margin:2px 0 0;width:15px;height:15px;accent-color:#16181d;flex:none}
+.bform .hint{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+.bout{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--code)}
+.bh,.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#14161a;
+  border-bottom:1px solid #26292e;padding:9px 12px;font:11.5px/1 var(--mono);color:#9aa0a8}
+.bh button,.sh button,.tabs button{font:600 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  color:#c9ced4;background:transparent;border:1px solid #35393f;border-radius:3px;padding:6px 9px;cursor:pointer}
+.bh button:hover,.sh button:hover{background:#22252a;color:#fff}
+.bout pre{border-radius:0;padding:16px 16px;font-size:12px;min-height:var(--bh,300px)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);background:var(--panel);padding:0 8px;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);
+  background:transparent;padding:11px 10px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);background:#fff}
+.tabs button:hover{background:#fff;color:var(--ink)}
+.samples{margin-top:30px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.samples .sh{background:var(--panel);border-bottom:1px solid var(--line);color:var(--muted)}
+.samples .sh button{color:var(--ink);border-color:var(--line-strong);background:#fff}
+.samples .tabs{border-bottom:0;background:transparent;padding:0;gap:4px}
+.samples pre{border-radius:0;padding:18px;font-size:12px;max-height:430px}
 footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
 .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media (max-width:900px){
   .wrap{padding:0 18px}
   .brand span{display:none}
   nav{gap:15px;font-size:13px}
+  nav a.hide-s{display:none}
+  .builder{grid-template-columns:minmax(0,1fr);gap:18px}
+  .bform .f2{grid-template-columns:1fr}
+  .samples pre{font-size:11px;max-height:none}
   h1{font-size:32px}
   pre.term{white-space:pre;overflow-x:auto;font-size:10px}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
@@ -113,9 +147,10 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
     <div class="brand">geocheck-ci <span>/ OpsStack Lab</span></div>
     <nav>
       <a href="#checks">Checks</a>
+      <a href="#install">Install</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/whdgus1021-png/geocheck-ci">GitHub</a>
+      <a href="https://github.com/whdgus1021-png/geocheck-ci" class="hide-s">GitHub</a>
     </nav>
   </div>
 </header>
@@ -225,25 +260,149 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
 
 <section id="install">
   <div class="wrap">
-    <h2>Two lines in a workflow</h2>
-    <p class="sub">The action writes a job summary, annotates each failing check on the pull request,
-      and produces SARIF that GitHub code scanning understands.</p>
-    <div class="two">
-      <div>
-        <p class="term-caption">.github/workflows/geo.yml</p>
-        <pre>- uses: whdgus1021-png/geocheck-ci@v1
-  with:
-    url: https://example.com/pricing
-    fail-under: "75"
-    fail-on-severity: critical</pre>
+    <h2>Build the gate you need</h2>
+    <p class="sub">Four required lines in a workflow. Set the URL and the threshold below and the file
+      is written for you — the rest of the block only adds the optional reporting steps. No account, no
+      token, no service to keep running.</p>
+
+    <div class="builder">
+      <form class="bform" id="yb" autocomplete="off" onsubmit="return false">
+        <div class="f">
+          <label for="ybUrl">URL to audit</label>
+          <input id="ybUrl" type="text" value="https://example.com/pricing" spellcheck="false" inputmode="url">
+        </div>
+        <div class="f2">
+          <div class="f">
+            <label for="ybGate">Fail under</label>
+            <select id="ybGate">
+              <option value="60">60</option>
+              <option value="70">70 — action default</option>
+              <option value="75" selected>75 — recommended</option>
+              <option value="80">80</option>
+              <option value="90">90</option>
+              <option value="">No score gate</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="ybSev">Fail on severity</label>
+            <select id="ybSev">
+              <option value="critical" selected>critical</option>
+              <option value="major">major</option>
+              <option value="minor">minor</option>
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="ybSarif" checked>
+          <span>SARIF + code-scanning upload</span></label>
+        <label class="chk"><input type="checkbox" id="ybPr">
+          <span>Post the report as a pull-request comment</span></label>
+        <p class="hint" id="ybNote"></p>
+      </form>
+
+      <div class="bout">
+        <div class="bh"><span>.github/workflows/geo.yml</span><button id="ybCopy" type="button">Copy YAML</button></div>
+        <pre id="ybOut"></pre>
       </div>
-      <div>
-        <p class="term-caption">or from a shell</p>
-        <pre>pipx run --spec git+https://github.com/whdgus1021-png/geocheck-ci \
-  geocheck-ci audit https://example.com \
-  --fail-under 75 --json out/geocheck.json
-  --junit out/geocheck.xml --sarif out/geocheck.sarif</pre>
+    </div>
+
+    <div class="samples">
+      <div class="sh">
+        <div class="tabs" role="tablist" aria-label="Report formats">
+          <button role="tab" aria-selected="true" data-pane="cli" id="st-cli" aria-controls="sampleBody">Console</button>
+          <button role="tab" aria-selected="false" data-pane="md" id="st-md" aria-controls="sampleBody">Markdown</button>
+          <button role="tab" aria-selected="false" data-pane="sarif" id="st-sarif" aria-controls="sampleBody">SARIF</button>
+        </div>
+        <button id="stCopy" type="button">Copy</button>
       </div>
+      <pre id="sampleBody" data-pane="cli">$ geocheck-ci audit https://example.com --fail-under 75
+
+ https://example.com
+<span class="d"> --------------------------------------------------------------------------</span>
+ score   <span class="f">38 / 100</span>   grade F   (32 of 84 points)
+<span class="d"> --------------------------------------------------------------------------</span>
+ AI crawler access        ######################## 100
+ Discovery files          ........................   0
+ Structured data          ........................   0
+ Page metadata            #########...............  39
+ Content extractability   ........................   0
+<span class="d"> --------------------------------------------------------------------------</span>
+ 4 pass   6 warn   <span class="f">8 fail</span>   3 skip   12 points excluded
+
+ what to fix, in order
+  <span class="f">[FAIL]</span> No llms.txt
+         Publish /llms.txt: H1, one-line blockquote summary, then ## sections of links.
+  <span class="f">[FAIL]</span> No sitemap.xml (HTTP 404)
+         Publish /sitemap.xml and reference it from robots.txt.
+  <span class="f">[FAIL]</span> No canonical URL
+         Emit &lt;link rel="canonical" href="https://..."&gt; with the https URL you want cited.
+  <span class="d">... 12 more (see the report files)</span>
+
+ exit 1 — the gate failed</pre>
+      <pre id="sampleMd" data-pane="md" hidden># AI-search readiness: https://example.com
+
+**Score** 38/100 (F) | **Audited** 2026-12-08T14:17:36+00:00 | `geocheck-ci` 1.0.0
+
+&gt; 12 of 100 points were excluded because the corresponding resource could not be
+&gt; observed, so the score is a ratio over 84 observable points.
+
+| Area | Score | Weight |
+| --- | ---: | ---: |
+| AI crawler access | 100 | 25 |
+| Discovery files | 0 | 16 |
+| Structured data | 0 | 25 |
+| Page metadata | 39 | 18 |
+| Content extractability | 0 | 12 |
+
+4 pass · 6 warn · 8 fail · 3 skip
+
+## What to fix
+
+1. **No llms.txt** · `llms.missing` (major)
+   https://example.com/llms.txt is a 404. Answer engines have no curated entry point.
+   *Fix:* Publish /llms.txt: H1, one-line blockquote summary, then sections of links.
+2. **No sitemap.xml (HTTP 404)** · `sitemap.missing` (major)
+   Discovery depends on your internal links alone.
+   *Fix:* Publish /sitemap.xml and reference it from robots.txt.
+3. **No structured data** · `schema.jsonld` (major)
+   No JSON-LD block and no microdata.
+   *Fix:* Add one JSON-LD graph with Organization/WebSite plus the page's primary type.
+
+## All checks
+
+| Status | Check | Points | Result |
+| --- | --- | ---: | --- |
+| pass | `robots.citation_agents` | 25/25 | No robots.txt - every AI crawler is allowed |
+| fail | `llms.missing` | 0/8 | No llms.txt |
+| fail | `schema.jsonld` | 0/8 | No structured data |
+| skip | `schema.primary_type` | 0/5 | Primary entity not evaluated |</pre>
+      <pre id="sampleSarif" data-pane="sarif" hidden>{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [{
+    "tool": { "driver": {
+      "name": "geocheck-ci", "version": "1.0.0",
+      "informationUri": "https://whdgus1021-png.github.io/geocheck-ci/",
+      "rules": [{
+        "id": "llms.missing", "name": "MissingLlmsTxt",
+        "shortDescription": { "text": "No llms.txt" },
+        "help": { "text": "Publish /llms.txt with an H1, a summary and absolute links." },
+        "defaultConfiguration": { "level": "error" }
+      }]
+    }},
+    "results": [{
+      "ruleId": "llms.missing", "level": "error",
+      "message": { "text": "No llms.txt  Publish /llms.txt: H1, one-line blockquote summary..." },
+      "properties": { "severity": "major", "points": 0, "maxPoints": 8 },
+      "locations": [{ "physicalLocation": {
+        "artifactLocation": { "uri": "https://example.com" } } }]
+    }],
+    "properties": { "score": 38, "grade": "F" }
+  }]
+}</pre>
+      <p class="note" style="padding:12px 18px 14px;margin:0;background:var(--panel);border-top:1px solid var(--line)">Real output from a real run
+        (<code class="inline">example.com</code>, 2026-12-08), trimmed to fit the page. This site is audited
+        by the same action in its own workflow.</p>
     </div>
   </div>
 </section>
@@ -390,6 +549,109 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
    "acceptedAnswer":{"@type":"Answer","text":"The CLI exits 2, separately from a gate failure at exit 1, so a build that cannot reach the page is never reported as an SEO regression."}}
  ]}
 ]}
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var url=$('ybUrl'), gate=$('ybGate'), sev=$('ybSev'), sarif=$('ybSarif'), pr=$('ybPr'),
+      out=$('ybOut'), note=$('ybNote');
+
+  function clean(v){
+    v=String(v||'').replace(/[\s"'<>]/g,'');
+    if(!v) return '';
+    if(!/^https?:\/\//i.test(v)) v='https://'+v;
+    return v;
+  }
+
+  function build(){
+    var target=clean(url.value)||'https://example.com';
+    var g=gate.value, s=sev.value, isSarif=sarif.checked, isPr=pr.checked;
+    var L=[];
+    L.push('name: geo');
+    L.push('on:');
+    L.push('  pull_request:');
+    L.push('  push:');
+    L.push('    branches: [main]');
+    L.push('');
+    L.push('permissions:');
+    L.push('  contents: read');
+    if(isSarif) L.push('  security-events: write');
+    if(isPr) L.push('  pull-requests: write');
+    L.push('');
+    L.push('jobs:');
+    L.push('  geocheck:');
+    L.push('    runs-on: ubuntu-latest');
+    L.push('    steps:');
+    L.push('      - uses: whdgus1021-png/geocheck-ci@v1');
+    L.push('        with:');
+    L.push('          url: '+target);
+    if(g) L.push('          fail-under: "'+g+'"');
+    if(s) L.push('          fail-on-severity: '+s);
+    if(!isSarif) L.push('          sarif: "false"');
+    if(isSarif){
+      L.push('      - uses: github/codeql-action/upload-sarif@v3');
+      L.push('        if: always()');
+      L.push('        with:');
+      L.push('          sarif_file: ${{ runner.temp }}/geocheck-ci/geocheck.sarif');
+    }
+    if(isPr){
+      L.push('      - uses: marocchino/sticky-pull-request-comment@v2');
+      L.push("        if: always() && github.event_name == 'pull_request'");
+      L.push('        with:');
+      L.push('          path: ${{ runner.temp }}/geocheck-ci/geocheck.md');
+    }
+    out.textContent=L.join('\n');
+
+    var parts=[];
+    parts.push(g ? 'The job fails below '+g+'/100' : 'No score gate: the job reports and never fails on score');
+    if(s) parts.push('and on any '+s+' failure');
+    if(isSarif) parts.push('SARIF goes to code scanning');
+    if(isPr) parts.push('the Markdown report is posted on the pull request');
+    note.textContent=parts.join(', ')+'.';
+  }
+
+  function flash(btn,label){
+    var old=btn.getAttribute('data-label')||btn.textContent;
+    btn.setAttribute('data-label',old);
+    btn.textContent=label;
+    setTimeout(function(){btn.textContent=old;},1400);
+  }
+  function fallbackCopy(text,btn){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      flash(btn,'Copied');
+    }catch(e){ flash(btn,'Select & copy'); }
+  }
+  function copy(text,btn){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){flash(btn,'Copied');},function(){fallbackCopy(text,btn);});
+    } else { fallbackCopy(text,btn); }
+  }
+
+  [url,gate,sev].forEach(function(el){ el.addEventListener('input',build); el.addEventListener('change',build); });
+  [sarif,pr].forEach(function(el){ el.addEventListener('change',build); });
+  build();
+
+  $('ybCopy').addEventListener('click',function(){ copy(out.textContent,this); });
+
+  var tabs=[].slice.call(document.querySelectorAll('.samples [role="tab"]'));
+  var panes=[].slice.call(document.querySelectorAll('.samples pre[id^="sample"]'));
+  function show(name){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-pane')===name?'true':'false'); });
+    panes.forEach(function(p){ p.hidden = p.getAttribute('data-pane')!==name; });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){ show(t.getAttribute('data-pane')); });
+  });
+  $('stCopy').addEventListener('click',function(){
+    var visible=panes.filter(function(p){return !p.hidden;})[0];
+    if(visible) copy(visible.textContent,this);
+  });
+})();
 </script>
 </body>
 </html>

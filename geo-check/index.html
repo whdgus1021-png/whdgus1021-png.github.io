@@ -324,9 +324,17 @@ pre.diff .ctx{display:block;color:var(--dim)}
 .artnote .chip{margin-left:auto}
 
 /* next step */
-.next{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.next p{margin:0;font-size:12.5px;color:var(--mut)}
+.next{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.next p{margin:0;font-size:12.5px;color:var(--mut)}
 .next a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+.nxt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 4px}
+.nxt-c{border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:16px 16px 14px}
+.nxt-c .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.nxt-c h4{font-size:14.5px;line-height:1.35;margin:0 0 7px;color:var(--ink);letter-spacing:-.01em}
+.nxt-c p{font-size:13px;line-height:1.55;color:var(--ink2);margin:0 0 12px}
+.nxt-c a.go{display:inline-block;font-size:13px;font-weight:500;color:var(--paper);background:var(--ink);
+  border-radius:4px;padding:7px 11px;text-decoration:none}
+.nxt-c a.go.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (max-width:760px){.nxt{grid-template-columns:1fr}}
 @media print{
   .hdr,.panel,.next,.buy,footer,#toast{display:none!important}
   body{background:#fff}
@@ -394,6 +402,7 @@ footer a{color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:#fff;font-size:12.5px;padding:9px 14px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;z-index:50;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
+<script data-goatcounter="https://opsstackguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="hdr">
@@ -498,6 +507,27 @@ footer a{color:var(--mut)}
       <div class="road" id="road"></div>
       <p class="cap">Impact is the points the check is worth in this rubric, half weight for a warning. Effort is an estimate of the hands-on time to make the change, not calendar time. Order is impact first, then effort.</p>
       <div class="next"><p id="nextLine"></p><a href="#kit">Files for the rest of the list</a></div>
+    </div>
+
+    <div class="block" id="nextSteps">
+      <h3><span class="bt">After the fixes: keep them, then do the rest of the site</span><span class="bs">two ways</span></h3>
+      <div class="nxt">
+        <div class="nxt-c">
+          <p class="k">free · GitHub Action</p>
+          <h4>geocheck-ci — the same checks on every deploy</h4>
+          <p>The next template change can undo everything above without anyone noticing. This runs the
+            same audit in the workflow and fails the build when the score regresses — 20 checks, 8 citation
+            crawlers, SARIF for code scanning. Free and MIT; Pro adds the baseline diff.</p>
+          <a class="go" href="/geocheck-ci/">Add the workflow →</a>
+        </div>
+        <div class="nxt-c">
+          <p class="k">$29 · one-time files</p>
+          <h4>GEO Fix Kit — the pages you have not opened</h4>
+          <p>One URL is fixed. This generates llms.txt, robots additions and JSON-LD for a whole sitemap
+            offline, with a checklist and a verifier for after the deploy. Solo $29, team $49.</p>
+          <a class="go line" href="#kit">What is in the kit →</a>
+        </div>
+      </div>
     </div>
 
     <div class="block">
@@ -651,7 +681,7 @@ footer a{color:var(--mut)}
 
 <footer>
   <div class="wrap fin">
-    <span>GEO Check · static page · no account, no cookies, no server-side logging of audited URLs.</span>
+    <span>GEO Check · static page · no account, no cookies, no server-side logging of audited URLs. Page views counted without cookies.</span>
     <span><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/">Price Log</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a></span>
   </div>
 </footer>
