@@ -389,7 +389,7 @@ footer a{color:var(--mut)}
         <thead><tr><th>Resource</th><th>URL</th><th class="m">Status</th><th class="m num">Bytes</th><th class="m num">Time</th><th>Route</th></tr></thead>
         <tbody></tbody>
       </table></div>
-      <p class="cap">Sizes are the decoded text length of what the browser received, not <code>Content-Length</code>. A relay route means the site refused a cross-origin read and a public proxy fetched the file instead; <code>microlink</code> returns a rendered snapshot, so its size and DOM can differ slightly from the raw response.</p>
+      <p class="cap">Sizes are the decoded text length of what the browser received, not <code>Content-Length</code>. <span class="mono">relay</span> in the status column means a public proxy answered and its status is the proxy's, not the site's — so a relayed file is never scored as absent. <code>microlink</code> returns a rendered DOM snapshot, so its size and DOM can differ from the raw response.</p>
     </div>
 
     <div class="block">
@@ -504,7 +504,7 @@ footer a{color:var(--mut)}
     <h2>Method and limits</h2>
     <dl class="dl">
       <div class="row"><dt>Robots evaluation</dt><dd>Groups are selected by the most specific matching <code>User-agent</code> token, falling back to <code>*</code>. Within the selected groups the longest matching path wins, and <code>Allow</code> wins a tie. Empty <code>Disallow:</code> means no restriction. <code>*</code> and <code>$</code> wildcards are honoured. The decision is reported for the audited path.</dd></div>
-      <div class="row"><dt>Not rendered</dt><dd>The raw HTML is parsed, not the rendered DOM. Content injected client-side after load is invisible to this audit — and to a crawler that does not execute scripts.</dd></div>
+      <div class="row"><dt>Not rendered</dt><dd>The raw HTML is parsed, not the rendered DOM. Content injected client-side after load is invisible to this audit — and to a crawler that does not execute scripts. Exception: when the page arrives through the Microlink relay, that relay's browser has already run the page's scripts, and the route column says <code>microlink</code>.</dd></div>
       <div class="row"><dt>Cross-origin reads</dt><dd>A browser can only read another origin's file if that server allows it. When the direct read is refused, three public relays are raced in parallel — AllOrigins, CodeTabs and Microlink — and whichever answers is named in the log. Relays are rate-limited and can be down, so a failed relay does not mean the file is missing. Microlink returns a rendered DOM snapshot rather than the raw bytes, which the route column marks.</dd></div>
       <div class="row"><dt>Soft 404s</dt><dd>Many hosts answer a missing <code>/llms.txt</code> with the site's HTML and a 200. A response that parses as HTML is treated as absent, and the log says so.</dd></div>
       <div class="row"><dt>Scoring</dt><dd>Points per check are fixed and shown next to each finding. A warning earns half. Anything the run could not observe is excluded from both earned and available points, so a paste-mode audit compares fairly with a URL audit.</dd></div>
@@ -557,7 +557,8 @@ var TRAINING = [
 var PROXIES = [
   {name:"allorigins", kind:"raw",  fn:function(u){ return "https://api.allorigins.win/raw?url="+encodeURIComponent(u); }},
   {name:"codetabs",   kind:"raw",  fn:function(u){ return "https://api.codetabs.com/v1/proxy/?quest="+encodeURIComponent(u); }},
-  {name:"microlink",  kind:"json", fn:function(u){ return "https://api.microlink.io/?url="+encodeURIComponent(u)+"&data.h.selector=html&data.h.attr=outerHTML&data.t.selector=body&data.t.type=text"; }}
+  {name:"cors.lol",   kind:"raw",  fn:function(u){ return "https://api.cors.lol/?url="+encodeURIComponent(u); }},
+  {name:"microlink",  kind:"json", rendered:true, fn:function(u){ return "https://api.microlink.io/?url="+encodeURIComponent(u)+"&data.h.selector=html&data.h.attr=outerHTML&data.t.selector=body&data.t.type=text"; }}
 ];
 var CATS = {
   access:  {label:"AI crawler access", max:25},
@@ -671,15 +672,17 @@ function attempt(target,route,timeoutMs,proxy){
 }
 /* direct first; on refusal, the relays race in parallel and the first success wins.
    Worst case is bounded, so a CORS-blocked host cannot hang the audit. */
-function probe(url,timeoutMs){
+function probe(url,timeoutMs,opts){
   timeoutMs=timeoutMs||12000;
+  opts=opts||{};
+  var relays=PROXIES.filter(function(p){ return opts.rendered || !p.rendered; });
   return attempt(url,"direct",Math.min(timeoutMs,10000),null).then(function(direct){
     direct.url=url;
     if(direct.ok || direct.status===404) return direct;
     return new Promise(function(resolve){
-      var done=false, pending=PROXIES.length;
+      var done=false, pending=relays.length;
       var guard=setTimeout(function(){ if(!done){ done=true; direct.route="none"; resolve(direct); } },18000);
-      PROXIES.forEach(function(p){
+      relays.forEach(function(p){
         attempt(p.fn(url),p.name,timeoutMs,p).then(function(r){
           pending--;
           if(r.ok && !done){ done=true; clearTimeout(guard); r.url=url; resolve(r); return; }
@@ -689,12 +692,12 @@ function probe(url,timeoutMs){
     });
   });
 }
-function probeFirst(urls,timeoutMs){
+function probeFirst(urls,timeoutMs,opts){
   var i=0;
   function next(){
     if(i>=urls.length) return Promise.resolve({ok:false,status:0,text:"",route:"none",ms:0,bytes:0,url:urls[urls.length-1]||""});
     var u=urls[i++];
-    return probe(u,timeoutMs).then(function(r){
+    return probe(u,timeoutMs,opts).then(function(r){
       if(r.ok) return r;
       if(r.status===0) return r;   /* host refuses every route: a sibling path will too */
       return next();
@@ -916,8 +919,10 @@ function buildChecks(){
   /* 2 — llms.txt (20) */
   if(S.llms.state==="unknown"){
     out.push(check({cat:"llms",w:20,sev:"info",skip:true,title:"llms.txt not evaluated",
-      detail:"Not observable in this mode, so it neither adds nor removes points.",
-      fix:"Run the URL audit, or open <code>/llms.txt</code> and confirm it by hand."}));
+      detail:(S.mode==="url"
+        ? "The file could not be read from this browser (cross-origin refusal, or the relays did not answer), so it is left out of both earned and available points instead of being counted as absent."
+        : "Not observable in this mode, so it neither adds nor removes points."),
+      fix:"Open <code>/llms.txt</code> in a tab, or paste the page source, and confirm by hand."}));
   } else {
     var found=S.llms.state==="found" && !!(S.llms.text||"").trim();
     var txt=found?S.llms.text:"";
@@ -951,7 +956,12 @@ function buildChecks(){
       fix:!found?"":"List 5–15 key pages, most important first, with a one-line description each."}));
 
     var fullFound=S.llmsFull.state==="found" && !!(S.llmsFull.text||"").trim();
-    out.push(check({cat:"llms",w:4,sev:fullFound?"pass":"fail",
+    if(S.llmsFull.state==="unknown"){
+      out.push(check({cat:"llms",w:4,sev:"info",skip:true,
+        title:"llms-full.txt not evaluated",
+        detail:"The file could not be read from this browser, so it is left out of both earned and available points rather than counted as absent.",
+        fix:"Open <code>/llms-full.txt</code> in a tab to confirm whether it exists."}));
+    } else out.push(check({cat:"llms",w:4,sev:fullFound?"pass":"fail",
       title:fullFound?"llms-full.txt present":"No llms-full.txt",
       detail:fullFound
         ? kb(S.llmsFull.text.length)+" · ~"+Math.round(S.llmsFull.text.length/4)+" tokens. Agents that support the full-text companion can read whole pages without fetching each URL."
@@ -1110,11 +1120,15 @@ function render(){
     ft.innerHTML='<tr><td colspan="6" style="color:var(--dim)">No network requests — paste mode.</td></tr>';
   } else {
     S.fetchLog.forEach(function(f){
-      var cls=f.status===200||f.status==="200"?"pass":(f.status===404?"warn":"fail");
+      var cls,statLabel;
+      if(f.route!=="direct"){ cls="info"; statLabel="relay"; }
+      else if(f.status===200||f.status==="200"){ cls="pass"; statLabel="200"; }
+      else if(f.status===404){ cls="warn"; statLabel="404"; }
+      else { cls="fail"; statLabel=String(f.status); }
       var tr=document.createElement("tr");
       tr.innerHTML='<td class="m" data-label="Resource">'+esc(f.id)+'</td>'+
         '<td class="m" data-label="URL" style="word-break:break-all;max-width:280px">'+esc(String(f.url).replace(/^https?:\/\//,""))+'</td>'+
-        '<td data-label="Status"><span class="chip '+cls+'">'+esc(String(f.status))+'</span></td>'+
+        '<td data-label="Status"><span class="chip '+cls+'">'+esc(statLabel)+'</span></td>'+
         '<td class="m num" data-label="Bytes">'+(f.bytes?kb(f.bytes):"—")+'</td>'+
         '<td class="m num" data-label="Time">'+(f.ms?f.ms+" ms":"—")+'</td>'+
         '<td class="m" data-label="Route">'+esc(f.route)+(f.note?'<span class="sub">'+esc(f.note)+'</span>':"")+'</td>';
@@ -1360,8 +1374,8 @@ function runUrl(){
   var pageLine=document.querySelectorAll("#runlog .lg");
   pageLine=pageLine[pageLine.length-1];
 
-  probe(url,14000).then(function(page){
-    pushLog("page",page);
+  probe(url,14000,{rendered:true}).then(function(page){
+    pushLog("page",page,page.route!=="direct"?(page.route==="microlink"?"rendered DOM":"relayed"):"");
     if(pageLine){
       var r=pageLine.querySelector(".r");
       r.className="r "+(page.ok?"ok":"bad");
@@ -1427,13 +1441,16 @@ function runUrl(){
           return {text:res.text,state:"found",url:res.url||cands[0]};
         }
         if(res.ok && looksHtml(res.text)) return {text:"",state:"missing",url:res.url||""};
+        if(!res.ok && res.status===404) return {text:"",state:"missing",url:""};
+        if(!res.ok) return {text:"",state:"unknown",url:""};   /* blocked, not absent */
         return {text:"",state:"missing",url:""};
       }
       S.llms=classifyLlms(llms,llmsCands);
       S.llmsFull=classifyLlms(full,fullCands);
 
-      var note=page.status===200?"HTTP 200":("HTTP "+page.status);
-      S.statusNote={label:note,cls:"pass"};
+      S.statusNote = (page.route==="direct")
+        ? {label:"HTTP "+page.status,cls:"pass"}
+        : {label:"via "+page.route,cls:"info"};
       finishRun();
       return true;
     });
