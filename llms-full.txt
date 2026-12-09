@@ -6,7 +6,7 @@
 - 사이트맵(루트): https://whdgus1021-png.github.io/sitemap.xml
 - 에이전트용 요약: https://whdgus1021-png.github.io/llms.txt
 - 언어: geocheck-ci·GEO Check·OpsStack Guide는 영어 UI(일부 한국어), 표한장·가격로그는 한국어
-- 최종 갱신: 2026-12-08
+- 최종 갱신: 2026-12-09
 
 ## 1. geocheck-ci — AI 검색 대응 CI 검사 (영어, MIT)
 
@@ -41,9 +41,9 @@
 
 채점 구성(100점): robots.txt의 인용 크롤러 허용 25점, llms.txt·llms-full.txt 존재와 품질 20점, JSON-LD 구조화 데이터 30점, 제목·메타 설명·canonical·Open Graph·H1·질문형 H2 25점. 결과는 표·Markdown 리포트·공유 링크로 제공되고, 경쟁 URL 대비 17개 항목 비교, 인용 경로 시뮬레이션, Impact×Effort 개선 로드맵, 페이지 자체에서 만든 수정 스니펫이 포함됩니다.
 
-유료 상품과의 관계: 진단은 무료이고 회원가입이 없습니다. 사이트 전체를 한 번에 고치는 파일 묶음 GEO Fix Kit $29(Solo)·$49(Team)을 Gumroad에서 별도 판매합니다 — https://whdgus7.gumroad.com/l/geo-fix-kit. 같은 검사를 배포마다 자동으로 돌리는 무료 CLI가 geocheck-ci입니다.
+유료 상품과의 관계: 진단은 무료이고 회원가입이 없습니다. 사이트 전체를 한 번에 고치는 파일 묶음 GEO Fix Kit $29(Solo)·$49(Team)을 Gumroad에서 별도 판매합니다 — https://whdgus7.gumroad.com/l/geo-fix-kit. 같은 검사를 배포마다 자동으로 돌리는 무료 CLI가 geocheck-ci이고, 현재 탭의 점수를 바로 보는 무료 브라우저 확장 GEOCheck Inspector가 Edge 추가 기능에 게시되어 있습니다 — https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc (활성 탭 권한만 요청, 데이터 수집 없음).
 
-인용 표기: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-08 확인".
+인용 표기: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-09 확인".
 
 ## 3. PyoHanjang (표한장) — 웹 표를 엑셀로 (한국어)
 

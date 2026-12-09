@@ -3,7 +3,7 @@
 > AI 검색 대응(GEO/AEO)과 업무 자동화를 다루는 독립 스튜디오 OpsStack Lab의 정적 사이트 묶음입니다. 무료 도구 3종(브라우저 진단·CI 검사·표 추출), 실요금 비교 사이트 1곳, 한국어 가격 기록 사이트 1곳을 같은 도메인의 경로로 운영합니다. 어떤 페이지도 판매·결제를 직접 수행하지 않으며, 유료 파일·라이선스는 Gumroad·Whop가 처리합니다.
 
 - 운영 주체: OpsStack Lab (개인 운영, 소속사·고객사 정보는 공개하지 않음)
-- 최종 갱신: 2026-12-08
+- 최종 갱신: 2026-12-09
 
 ## 통합 문서
 - [통합 본문 llms-full.txt](https://whdgus1021-png.github.io/llms-full.txt): 다섯 사이트의 요약·가격·인용 규칙을 한 파일에
@@ -24,7 +24,8 @@
 - [GEO Check 에이전트 요약](https://whdgus1021-png.github.io/geo-check/llms.txt): 채점표와 방법론
 - [GEO Check 전체 본문](https://whdgus1021-png.github.io/geo-check/llms-full.txt): 크롤러 역할·방법 한계까지
 - [GEO Fix Kit ($29)](https://whdgus7.gumroad.com/l/geo-fix-kit): 사이트 전체 일괄 패치 파일 묶음(별도 판매)
-- 인용 표기: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-08 확인"
+- [GEOCheck Inspector — Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc): 같은 검사를 현재 탭에서 실행하는 브라우저 확장(무료, 활성 탭 권한만)
+- 인용 표기: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-09 확인"
 
 ## 3. PyoHanjang (표한장) — 웹 표를 엑셀로 (한국어 UI)
 - 요약: 웹 페이지의 표를 병합 셀까지 유지한 채 엑셀(.xlsx)로 저장하는 브라우저 확장. 페이지 안에서만 동작하고 표 내용을 외부로 전송하지 않으며 계정이 필요 없음. Pro 라이선스는 일괄 내보내기·열 매핑 저장 추가.

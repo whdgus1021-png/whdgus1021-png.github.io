@@ -212,14 +212,16 @@ footer a{color:var(--body)}
           <h3>GEO Check <span class="tag">browser audit</span></h3>
           <p>The same signals scored in one tab, with nothing installed. Paste a URL or the page source,
             get 100 points, the crawler decision matrix, the JSON-LD that failed to parse, a competitor
-            head-to-head and four copy-ready fix files generated from your own page.</p>
+            head-to-head and four copy-ready fix files generated from your own page. It also ships as a
+            browser add-on that scores the tab you are on.</p>
           <div class="links">
             <a class="primary" href="/geo-check/">Open the audit →</a>
+            <a href="https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc">GEOCheck Inspector on Edge</a>
             <a href="https://whdgus7.gumroad.com/l/geo-fix-kit">GEO Fix Kit $29</a>
           </div>
         </div>
         <div class="side">
-          <div class="price"><span class="free">Free · no account</span>Fix Kit $29 solo<span>Team $49 · one-time</span></div>
+          <div class="price"><span class="free">Free · no account</span>Fix Kit $29 solo<span>Team $49 · one-time</span><span>Add-on free on Edge</span></div>
         </div>
       </article>
 
@@ -414,7 +416,7 @@ footer a{color:var(--body)}
  {"@type":"WebSite","@id":"https://whdgus1021-png.github.io/#site","url":"https://whdgus1021-png.github.io/","name":"OpsStack Lab",
   "publisher":{"@id":"https://whdgus1021-png.github.io/#org"},"inLanguage":["en","ko"]},
  {"@type":"WebPage","@id":"https://whdgus1021-png.github.io/#page","url":"https://whdgus1021-png.github.io/",
-  "name":"OpsStack Lab — tools for the part of the web machines read","datePublished":"2026-11-20","dateModified":"2026-12-08",
+  "name":"OpsStack Lab — tools for the part of the web machines read","datePublished":"2026-11-20","dateModified":"2026-12-09",
   "isPartOf":{"@id":"https://whdgus1021-png.github.io/#site"},"inLanguage":"en"},
  {"@type":"ItemList","name":"OpsStack Lab tools","itemListElement":[
   {"@type":"ListItem","position":1,"name":"geocheck-ci","url":"https://whdgus1021-png.github.io/geocheck-ci/"},
@@ -432,6 +434,11 @@ footer a{color:var(--body)}
   {"@type":"Question","name":"How is GEO Check different from geocheck-ci?",
    "acceptedAnswer":{"@type":"Answer","text":"GEO Check is the browser version for diagnosing and fixing one page now. geocheck-ci is the CI version that runs on every deploy and fails the build when robots.txt, llms.txt, JSON-LD or server-rendered text regresses."}}
  ]},
+ {"@type":"SoftwareApplication","name":"GEOCheck Inspector","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS",
+  "url":"https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc","downloadUrl":"https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc",
+  "description":"Browser add-on that scores the page you are on for AI-search readiness: citation-crawler permissions in robots.txt, llms.txt, parsed JSON-LD and extractable page structure, out of 100 points. No account, no data collection.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},
+  "author":{"@id":"https://whdgus1021-png.github.io/#org"}},
  {"@type":"SoftwareApplication","name":"geocheck-ci","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows",
   "url":"https://whdgus1021-png.github.io/geocheck-ci/","description":"AI-search readiness checks for CI: robots.txt for 8 citation crawlers, llms.txt, JSON-LD, canonical and server-rendered content, gated in GitHub Actions.",
   "offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},
