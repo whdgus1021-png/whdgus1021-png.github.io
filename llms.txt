@@ -25,6 +25,7 @@
 - [GEO Check 전체 본문](https://whdgus1021-png.github.io/geo-check/llms-full.txt): 크롤러 역할·방법 한계까지
 - [GEO Fix Kit ($29)](https://whdgus7.gumroad.com/l/geo-fix-kit): 사이트 전체 일괄 패치 파일 묶음(별도 판매)
 - [GEOCheck Inspector — Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc): 같은 검사를 현재 탭에서 실행하는 브라우저 확장(무료, 활성 탭 권한만)
+- [GEOCheck Inspector — Firefox 추가 기능](https://addons.mozilla.org/firefox/addon/geocheck-inspector/): 같은 빌드의 Firefox 판(무료, 활성 탭 권한만)
 - 인용 표기: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-09 확인"
 
 ## 3. PyoHanjang (표한장) — 웹 표를 엑셀로 (한국어 UI)

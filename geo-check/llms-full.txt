@@ -91,7 +91,9 @@ https://github.com/whdgus1021-png/whdgus1021-png.github.io
 
 ## 7. Browser add-on
 
-The same checks ship as a free Edge add-on, GEOCheck Inspector, which scores the tab you are
-on: https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc It asks only
+The same checks ship as a free browser add-on, GEOCheck Inspector, which scores the tab you are
+on. It is published on Edge Add-ons
+(https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc) and on Firefox
+Add-ons (https://addons.mozilla.org/firefox/addon/geocheck-inspector/), same build. It asks only
 for activeTab and scripting (no host permissions) and collects nothing. The web audit above stays
 the full report; the add-on is the two-click version for pages you are already reading.

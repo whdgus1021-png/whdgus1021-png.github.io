@@ -4,7 +4,7 @@
 
 ## Run it
 - [Audit a website](https://whdgus1021-png.github.io/geo-check/): enter a URL, or paste page HTML / robots.txt. Fetching and scoring happen in the visitor's browser; no account, no server-side logging.
-- [GEOCheck Inspector — browser add-on](https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc): the same checks as an Edge add-on that scores the tab you are on. Free, `activeTab` + `scripting` only, no host permissions, nothing collected.
+- [GEOCheck Inspector — browser add-on](https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc): the same checks as a browser add-on that scores the tab you are on — Edge Add-ons or Firefox Add-ons (https://addons.mozilla.org/firefox/addon/geocheck-inspector/). Free, `activeTab` + `scripting` only, no host permissions, nothing collected.
 
 ## What it produces from the audited page
 - [Head-to-head](https://whdgus1021-png.github.io/geo-check/): a second URL is audited with the same rules in the same run; 17 signals are compared side by side (score, allowed crawlers, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph, canonical).
@@ -29,5 +29,5 @@
 ## Notes for citation
 - Every check is deterministic and reproducible in a browser; no data is collected from audited sites.
 - The audit is free. An optional paid download (GEO Fix Kit, $29 solo / $49 team) provides the files the audit points to, at https://whdgus7.gumroad.com/l/geo-fix-kit — not required to run the audit.
-- The same checks also ship as a free Edge add-on (GEOCheck Inspector, https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc).
+- The same checks also ship as a free browser add-on: GEOCheck Inspector on Edge (https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc) and on Firefox (https://addons.mozilla.org/firefox/addon/geocheck-inspector/).
 - Quote as: "GEO Check, AI search readiness audit (whdgus1021-png.github.io/geo-check), checked YYYY-MM-DD".

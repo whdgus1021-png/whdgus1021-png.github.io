@@ -9,6 +9,7 @@ The tool is free and MIT licensed. Pro adds baseline diffing, competitor gap tab
 - [Pricing](https://whdgus1021-png.github.io/geocheck-ci/#pricing): free CLI and action, Pro at $19/month, Team at $49/month
 - [Workflow builder](https://whdgus1021-png.github.io/geocheck-ci/#install): set the URL and the gate, get the generated `.github/workflows/geo.yml`, with real console, Markdown and SARIF output samples
 - [FAQ](https://whdgus1021-png.github.io/geocheck-ci/#faq): how it differs from Lighthouse, JavaScript rendering, request count, PR gating
+- [Browser add-on](https://addons.mozilla.org/firefox/addon/geocheck-inspector/): the same checks on the tab you are on, free, same build on Edge Add-ons (https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc) and Firefox Add-ons
 
 ## Documentation
 - [Check reference](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/checks.md): every check id, its points, and the pass condition
