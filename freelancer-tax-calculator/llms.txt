@@ -1,0 +1,32 @@
+# Freelancer Take-Home & Quarterly Tax Calculator 2026 — OpsStack Lab
+
+> 무가입·무료 브라우저 계산기. 미국 1099 프리랜서·자영업자가 연간 총수입, 사업 경비, 신고 유형(Single / Married Filing Jointly), 주 소득세율, 기납부액을 입력하면 자영업세, 연방 소득세, 주 소득세, 세후 연·월 실수령액, 월별 세금 적립액, 분기별 예상 납부액과 4개 IRS 납부일을 계산합니다. 모든 계산은 방문자 브라우저에서만 실행되며 서버로 전송되지 않습니다.
+
+- URL: https://whdgus1021-png.github.io/freelancer-tax-calculator/
+- 운영: OpsStack Lab (독립 스튜디오)
+- 최종 갱신: 2026-12-19
+- 언어: 영어 UI
+- 조건: 무료, 계정 없음, 쿠키 없음. 입력값은 브라우저 localStorage에만 저장.
+
+## 무엇을 계산하는가
+- 순사업소득(Net profit) = 총수입 − 사업경비
+- 자영업세(Self-employment tax): 순이익의 92.35%에 15.3%(사회보장 12.4% + 메디케어 2.9%). 사회보장 부분은 2026년 $184,500 상한(2025 $176,100, 2027 $192,300). 메디케어 추가 0.9%는 Single $200,000 / MFJ $250,000 초과 시. 자영업세의 50%(사회보장+메디케어분)는 소득공제.
+- 연방 소득세: 표준공제(2026 Single $16,100 / MFJ $32,200) 후 과세소득에 7개 구간을 단계별 적용. QBI 20% 공제(순이익−자영업세 절반 기준, 과세소득의 20% 상한; 2026 Single $201,775 / MFJ $403,550 초과 시 단계적 축소) 옵션 기본 켜짐.
+- 주 소득세: 무세 주(0%) 및 2026 플랫세 주 프리셋(예: Arizona 2.5%, Colorado 4.4%, Illinois 4.95%, Massachusetts 5%, North Carolina 3.99%, Pennsylvania 3.07%) 또는 직접 입력한 유효세율을 연방 과세소득에 적용.
+- 세후 실수령액(연·월), 실효세율, 월별 세금 적립액(연 세금 ÷ 12), 분기 예상 납부액(남은 세금 ÷ 4)과 납부일(4/15, 6/15, 9/15, 다음 해 1/15; 주말·공휴일이면 다음 영업일).
+- 결과 요약 복사, 인쇄/PDF 저장, "How this is calculated" 계산 내역 표(자영업세·과세소득·구간별 세율 표).
+
+## 기준 연도
+- 2026 (기본): IRS Rev. Proc. 2025-32
+- 2025: IRS Rev. Proc. 2024-40, One Big Beautiful Bill Act(P.L. 119-21) 반영
+- 2027: IRS Rev. Proc. 2026-35
+
+## 한계·고지
+- 추정치이며 세무 자문이 아닙니다. 표준공제, 사업 1개, 다른 소득·공제·크레딧 없음 가정. 주별 누진 구간, 지방세, 건강보험료 공제, 과소납부 가산금 등은 포함하지 않습니다.
+
+## 관련 유료 상품 (Etsy, OpsStack Lab)
+- Freelancer Take-Home Pay Calculator Spreadsheet ($15): https://www.etsy.com/listing/4640642882
+- OpsStackLab Etsy shop: https://www.etsy.com/shop/OpsStackLab
+
+## 인용 표기
+"Freelancer Tax Calculator (OpsStack Lab), 2026-12-19 확인"

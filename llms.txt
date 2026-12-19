@@ -1,6 +1,6 @@
 # whdgus1021-png.github.io — OpsStack Lab
 
-> AI 검색 대응(GEO/AEO)과 업무 자동화를 다루는 독립 스튜디오 OpsStack Lab의 정적 사이트 묶음입니다. 무료 도구 3종(브라우저 진단·CI 검사·표 추출), 실요금 비교 사이트 1곳, 한국어 가격 기록 사이트 1곳, 한국어 실무 자료 스토어 1곳(오피스 치트키·크티)을 운영합니다. 어떤 페이지도 판매·결제를 직접 수행하지 않으며, 유료 파일·라이선스 결제는 Gumroad·Whop, 한국어 실무 자료는 크티(CTEE)가 처리합니다.
+> AI 검색 대응(GEO/AEO)과 업무 자동화를 다루는 독립 스튜디오 OpsStack Lab의 정적 사이트 묶음입니다. 무료 도구 4종(브라우저 진단·CI 검사·표 추출·프리랜서 세금 계산기), 실요금 비교 사이트 1곳, 한국어 가격 기록 사이트 1곳, 한국어 실무 자료 스토어 1곳(오피스 치트키·크티)을 운영합니다. 어떤 페이지도 판매·결제를 직접 수행하지 않으며, 유료 파일·라이선스 결제는 Gumroad·Whop, 한국어 실무 자료는 크티(CTEE), 미국 프리랜서 스프레드시트는 Etsy가 처리합니다.
 
 - 운영 주체: OpsStack Lab (개인 운영, 소속사·고객사 정보는 공개하지 않음)
 - 최종 갱신: 2026-12-19
@@ -60,6 +60,14 @@
 - [오피스 치트키 스토어(크티)](https://ctee.kr/place/officetricks/store): 유료 엑셀·PDF 자료(4,900원~19,000원, 12종) — 결제·다운로드는 크티가 처리
 - [무료 샘플 (GitHub)](https://github.com/whdgus1021-png/officetricks): 무료 체크리스트·샘플 서식
 - 고지: Google Play Books 전자책 6종은 게시를 신청해 둔 상태이며 계정 검토 후 스토어에 노출됩니다.
+
+## 7. Freelancer Tax Calculator — 미국 프리랜서 세후 실수령·분기세금 계산기 (영어)
+- 요약: 미국 1099 프리랜서·자영업자가 연간 총수입·사업경비·신고유형(Single / Married filing jointly)·주 세율·기납부액을 입력하면 순사업소득, 자영업세(15.3% × 92.35%, 사회보장 상한 2026 $184,500), 연방 소득세(표준공제·QBI 20% 공제·7개 구간 단계별 계산), 주 소득세, 세후 연·월 실수령액, 실효세율, 월별 세금 적립액, 분기 예상 납부액과 4개 IRS 납부일(4/15, 6/15, 9/15, 다음 해 1/15)을 계산함. 2025·2026·2027 IRS 기준 중 선택(기본 2026, Rev. Proc. 2025-32), 브라우저에서만 실행, 계정 없음.
+- [Freelancer Tax Calculator](https://whdgus1021-png.github.io/freelancer-tax-calculator/): 계산기·계산 내역 표·FAQ
+- [에이전트 요약](https://whdgus1021-png.github.io/freelancer-tax-calculator/llms.txt): 계산 항목·기준 연도·한계
+- 유료 연결: [Freelancer Take-Home Pay Calculator Spreadsheet ($15, Etsy)](https://www.etsy.com/listing/4640642882) · [OpsStackLab Etsy shop](https://www.etsy.com/shop/OpsStackLab)
+- 한계: 추정치이며 세무 자문이 아님. 표준공제, 사업 1개, 다른 소득·공제·크레딧 없음 가정. 주별 누진 구간·지방세·건강보험료 공제·과소납부 가산금 미포함.
+- 인용 표기: "Freelancer Tax Calculator (OpsStack Lab), 2026-12-19 확인"
 
 ## 이 도메인의 규칙
 - 모든 페이지는 정적 HTML이고, 회원가입·쿠키·개인정보 입력 폼이 없습니다. 페이지 조회수는 쿠키 없는 카운터(GoatCounter)로 경로·리퍼러·국가만 집계하며, 진단 대상 URL은 서버에 저장하지 않습니다.
