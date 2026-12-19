@@ -14,6 +14,7 @@
 - [geocheck-ci 랜딩](https://whdgus1021-png.github.io/geocheck-ci/): 검사 항목·워크플로 빌더·실제 출력 샘플·가격
 - [geocheck-ci 에이전트 요약](https://whdgus1021-png.github.io/geocheck-ci/llms.txt): 이 제품만 따로 정리한 llms.txt
 - [소스 (MIT)](https://github.com/whdgus1021-png/geocheck-ci): Python 패키지·복합 액션·오프라인 테스트 70개
+- [GitHub Marketplace 목록](https://github.com/marketplace/actions/geocheck-ci): GitHub Actions 마켓플레이스에 등재된 GEOCheck CI (무료·MIT)
 - [검사 레퍼런스](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/checks.md): 검사 ID별 배점과 통과 조건
 - 가격: CLI·Action 무료(MIT). Pro $19/월($190/년)·Team $49/월($490/년)은 기준선 회귀 차단·경쟁사 격차표·수정 파일 생성·다중 사이트를 추가.
 - 인용 표기: "geocheck-ci (OpsStack Lab), 2026-12-08 확인"

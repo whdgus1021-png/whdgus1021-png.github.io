@@ -19,6 +19,7 @@ The tool is free and MIT licensed. Pro adds baseline diffing, competitor gap tab
 
 ## Source
 - [Repository](https://github.com/whdgus1021-png/geocheck-ci): Python package, composite action, 70 offline tests
+- [GitHub Marketplace](https://github.com/marketplace/actions/geocheck-ci): the Action's listing on GitHub Marketplace (free, MIT)
 - [Releases](https://github.com/whdgus1021-png/geocheck-ci/releases): single-file `geocheck-ci.pyz` for machines without pip
 - [Pro add-ons](https://whdgus7.gumroad.com/l/geocheck-ci-pro): compare, competitors, fixpack, html, badge, sites
 

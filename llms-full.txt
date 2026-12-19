@@ -12,6 +12,7 @@
 
 - URL: https://whdgus1021-png.github.io/geocheck-ci/
 - 소스: https://github.com/whdgus1021-png/geocheck-ci
+- GitHub Marketplace: https://github.com/marketplace/actions/geocheck-ci
 - 에이전트용 요약: https://whdgus1021-png.github.io/geocheck-ci/llms.txt
 
 무엇을 하는가: 배포할 때마다 AI 답변 엔진이 페이지를 읽고 인용할 수 있는 상태인지 검사하는 CLI·GitHub Action입니다. 한 번의 감사(audit)는 페이지 HTML·robots.txt·sitemap.xml·llms.txt·llms-full.txt 등 6개 요청만 보내고 재귀 크롤링을 하지 않습니다.
