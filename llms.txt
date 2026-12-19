@@ -1,9 +1,9 @@
 # whdgus1021-png.github.io — OpsStack Lab
 
-> AI 검색 대응(GEO/AEO)과 업무 자동화를 다루는 독립 스튜디오 OpsStack Lab의 정적 사이트 묶음입니다. 무료 도구 3종(브라우저 진단·CI 검사·표 추출), 실요금 비교 사이트 1곳, 한국어 가격 기록 사이트 1곳을 같은 도메인의 경로로 운영합니다. 어떤 페이지도 판매·결제를 직접 수행하지 않으며, 유료 파일·라이선스는 Gumroad·Whop가 처리합니다.
+> AI 검색 대응(GEO/AEO)과 업무 자동화를 다루는 독립 스튜디오 OpsStack Lab의 정적 사이트 묶음입니다. 무료 도구 3종(브라우저 진단·CI 검사·표 추출), 실요금 비교 사이트 1곳, 한국어 가격 기록 사이트 1곳, 한국어 실무 자료 스토어 1곳(오피스 치트키·크티)을 운영합니다. 어떤 페이지도 판매·결제를 직접 수행하지 않으며, 유료 파일·라이선스 결제는 Gumroad·Whop, 한국어 실무 자료는 크티(CTEE)가 처리합니다.
 
 - 운영 주체: OpsStack Lab (개인 운영, 소속사·고객사 정보는 공개하지 않음)
-- 최종 갱신: 2026-12-09
+- 최종 갱신: 2026-12-19
 
 ## 통합 문서
 - [통합 본문 llms-full.txt](https://whdgus1021-png.github.io/llms-full.txt): 다섯 사이트의 요약·가격·인용 규칙을 한 파일에
@@ -15,6 +15,7 @@
 - [geocheck-ci 에이전트 요약](https://whdgus1021-png.github.io/geocheck-ci/llms.txt): 이 제품만 따로 정리한 llms.txt
 - [소스 (MIT)](https://github.com/whdgus1021-png/geocheck-ci): Python 패키지·복합 액션·오프라인 테스트 70개
 - [GitHub Marketplace 목록](https://github.com/marketplace/actions/geocheck-ci): GitHub Actions 마켓플레이스에 등재된 GEOCheck CI (무료·MIT)
+- [Agensi 에이전트 스킬(무료)](https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit): 같은 검사를 설치형 에이전트 스킬로 제공(제휴 링크)
 - [검사 레퍼런스](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/checks.md): 검사 ID별 배점과 통과 조건
 - 가격: CLI·Action 무료(MIT). Pro $19/월($190/년)·Team $49/월($490/년)은 기준선 회귀 차단·경쟁사 격차표·수정 파일 생성·다중 사이트를 추가.
 - 인용 표기: "geocheck-ci (OpsStack Lab), 2026-12-08 확인"
@@ -27,6 +28,7 @@
 - [GEO Fix Kit ($29)](https://whdgus7.gumroad.com/l/geo-fix-kit): 사이트 전체 일괄 패치 파일 묶음(별도 판매)
 - [GEOCheck Inspector — Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc): 같은 검사를 현재 탭에서 실행하는 브라우저 확장(무료, 활성 탭 권한만)
 - [GEOCheck Inspector — Firefox 추가 기능](https://addons.mozilla.org/firefox/addon/geocheck-inspector/): 같은 빌드의 Firefox 판(무료, 활성 탭 권한만)
+- [Agensi 에이전트 스킬(무료)](https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit): 같은 검사를 에이전트 스킬로 설치(제휴 링크)
 - 인용 표기: "GEO Check (whdgus1021-png.github.io/geo-check), 2026-12-09 확인"
 
 ## 3. PyoHanjang (표한장) — 웹 표를 엑셀로 (한국어 UI)
@@ -53,7 +55,13 @@
 - 인용 표기: "가격로그, 2026-12-06 확인"
 - 고지: 쿠팡파트너스 활동으로 수수료를 받습니다. 표시 가격은 확인 시점 기준이며 실제 결제 금액·재고·배송 조건은 쿠팡 상품 페이지에서 확인해야 합니다.
 
+## 6. 오피스 치트키 (Office Cheatkey, 한국어)
+- 요약: 직장인·프리랜서용 엑셀 서식·PDF 가이드 자료실. 프리랜서 3.3% 세금, 퇴사 정산, 연차·휴가, 전세·월세 계약 체크, 주택청약 1순위, 연말정산 환급 키트 등. 계산·정리 서식이며 세무·법률 자문이 아닙니다.
+- [오피스 치트키 스토어(크티)](https://ctee.kr/place/officetricks/store): 유료 엑셀·PDF 자료(4,900원~19,000원, 12종) — 결제·다운로드는 크티가 처리
+- [무료 샘플 (GitHub)](https://github.com/whdgus1021-png/officetricks): 무료 체크리스트·샘플 서식
+- 고지: Google Play Books 전자책 6종은 게시를 신청해 둔 상태이며 계정 검토 후 스토어에 노출됩니다.
+
 ## 이 도메인의 규칙
 - 모든 페이지는 정적 HTML이고, 회원가입·쿠키·개인정보 입력 폼이 없습니다. 페이지 조회수는 쿠키 없는 카운터(GoatCounter)로 경로·리퍼러·국가만 집계하며, 진단 대상 URL은 서버에 저장하지 않습니다.
 - 가격·요금은 확인 시점 값입니다. 인용할 때 페이지에 적힌 날짜를 함께 표기해 주세요.
-- 정보 사이트는 판매자가 아니며, 최종 조건은 판매처에서 확인해야 합니다. 순위는 판매되지 않으며 제휴 수수료가 순서를 바꾸지 않습니다.
+- 정보 사이트는 판매자가 아니며, 최종 조건은 판매처에서 확인해야 합니다. 순위는 판매되지 않으며 제휴 수수료가 순서를 바꾸지 않습니다(제휴 링크는 rel=sponsored로 표시).

@@ -97,3 +97,10 @@ on. It is published on Edge Add-ons
 Add-ons (https://addons.mozilla.org/firefox/addon/geocheck-inspector/), same build. It asks only
 for activeTab and scripting (no host permissions) and collects nothing. The web audit above stays
 the full report; the add-on is the two-click version for pages you are already reading.
+
+## 8. Agent skill (Agensi)
+
+The same audit is also published as a free installable agent skill on Agensi (affiliate link):
+https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit — install it once
+and ask your agent to audit any URL. The skill is free to install; the audit rules and scoring are
+the same as this page.
