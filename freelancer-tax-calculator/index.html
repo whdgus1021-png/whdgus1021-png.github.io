@@ -113,7 +113,7 @@
         {
           "@type": "Question",
           "name": "Is my data saved or sent anywhere?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Your entries are not sent anywhere. The calculation runs entirely in your browser, and your numbers are saved only in this browser's localStorage (key opsstack-freelancer-tax-calc-v1) so the page reopens with them; Reset to default clears it. The page's only outgoing request of its own is a cookie-free page-view count to GoatCounter, which receives the page path, title and referrer — not your inputs. It is not tax advice — check IRS Publication 505 or the Form 1040-ES instructions, or ask a licensed tax professional, before filing." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Your entries are not sent anywhere. The calculation runs entirely in your browser, and your numbers are saved only in this browser's localStorage (key opsstack-freelancer-tax-calc-v1) so the page reopens with them; Reset to default clears it. The page's only outgoing analytics request is a cookie-free page-view count to GoatCounter (gc.zgo.at/count.js), which receives the page path, page title, referral source, screen width and a random cache-buster — never the values you type. It is not tax advice — check IRS Publication 505 or the Form 1040-ES instructions, or ask a licensed tax professional, before filing." }
         },
         {
           "@type": "Question",
@@ -640,7 +640,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
       </details>
       <details>
         <summary>Is my data saved or sent anywhere?</summary>
-        <p>Your entries are not sent anywhere. The calculation runs entirely in your browser, and your numbers are saved only in this browser's localStorage (key opsstack-freelancer-tax-calc-v1) so the page reopens with them; Reset to default clears it. The page's only outgoing request of its own is a cookie-free page-view count to GoatCounter, which receives the page path, title and referrer — not your inputs. It is not tax advice — check IRS Publication 505 or the Form 1040-ES instructions, or ask a licensed tax professional, before filing.</p>
+        <p>Your entries are not sent anywhere. The calculation runs entirely in your browser, and your numbers are saved only in this browser's localStorage (key opsstack-freelancer-tax-calc-v1) so the page reopens with them; Reset to default clears it. The page's only outgoing analytics request is a cookie-free page-view count to GoatCounter (gc.zgo.at/count.js), which receives the page path, page title, referral source, screen width and a random cache-buster — never the values you type. It is not tax advice — check IRS Publication 505 or the Form 1040-ES instructions, or ask a licensed tax professional, before filing.</p>
       </details>
       <details>
         <summary>Why is my take-home less than a salaried job paying the same?</summary>
@@ -653,7 +653,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
 
 <footer>
   <div class="wrap fin">
-    <span>Freelancer Tax Calculator · static page · no account, no cookies. Your entries stay in this browser's localStorage and are never sent; only a cookie-free page-view count (GoatCounter) leaves the page.</span>
+    <span>Freelancer Tax Calculator · static page · no account, no cookies. Your entries stay in this browser's localStorage and are never sent; only a cookie-free page-view count (GoatCounter: page path, title, referral source, screen width) leaves the page.</span>
     <span><a href="/">OpsStack Lab</a> · <a href="/geo-check/">GEO Check</a> · <a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/coupang-pick-hub/">Price Log</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="/freelancer-tax-calculator/llms.txt">llms.txt</a></span>
   </div>
 </footer>
