@@ -44,7 +44,7 @@
       "name": "Freelancer Take-Home & Quarterly Tax Calculator 2026",
       "description": "Free browser calculator for US freelancers and 1099 contractors: estimates self-employment tax, federal and state income tax, take-home pay and quarterly estimated payments.",
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "isPartOf": { "@id": "https://whdgus1021-png.github.io/#site" },
       "inLanguage": "en"
     },
@@ -93,12 +93,12 @@
         {
           "@type": "Question",
           "name": "How is self-employment tax calculated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Self-employment tax is 15.3% of 92.35% of your net profit: 12.4% for Social Security, which in 2026 applies up to the first $184,500 of net earnings, and 2.9% for Medicare, which has no cap. An additional 0.9% Medicare tax applies above $200,000 of net earnings for a single filer or $250,000 for a married couple filing jointly. Half of the Social Security and Medicare tax is deductible from your income on Form 1040." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Self-employment tax is 15.3% of 92.35% of your net profit: 12.4% for Social Security, which in 2026 applies up to the first $184,500 of net earnings, and 2.9% for Medicare, which has no cap. No self-employment tax is due when net earnings — 92.35% of net profit — are under $400, which is about $433 of net profit; church employee income and the optional methods in Part II of Schedule SE follow separate rules. An additional 0.9% Medicare tax applies above $200,000 of net earnings for a single filer or $250,000 for a married couple filing jointly. Half of the Social Security and Medicare tax is deductible from your income on Form 1040." }
         },
         {
           "@type": "Question",
           "name": "Does the calculator include the QBI deduction?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, unless you turn it off. It applies the 20% qualified business income deduction to net profit minus half of self-employment tax, capped at 20% of taxable income before the deduction. For 2026 the full deduction is available up to $201,775 of taxable income for single filers and $403,550 for married filing jointly; above that it phases out ($208,300 and $416,600 for 2027). This estimate assumes a service business with no W-2 employees, which is where most solo freelancers land." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, unless you turn it off. It applies the 20% qualified business income deduction to net profit minus half of self-employment tax, capped at 20% of taxable income before the deduction. For 2026 the full deduction is available up to $201,750 of taxable income for single filers and $403,500 for married filing jointly, and it phases out completely at $276,750 and $553,500 (for 2027, $208,300 to $283,300 and $416,600 to $566,600). This estimate assumes a service business (a specified service trade or business) with no W-2 employees, which is where most solo freelancers land: inside the phase-out range the deduction shrinks toward zero, and once it is fully phased out the minimum deduction ($400 in 2026 with at least $1,000 of active QBI; $415 and $1,030 for 2027) does not apply to a service business." }
         },
         {
           "@type": "Question",
@@ -113,7 +113,7 @@
         {
           "@type": "Question",
           "name": "Is my data saved or sent anywhere?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The calculation runs entirely in your browser. Nothing you type is sent to a server; your entries are kept only in this browser's local storage so the page reopens with your numbers. Page views are counted with a cookie-free counter. It is not tax advice — check IRS Publication 505 or the Form 1040-ES instructions, or ask a licensed tax professional, before filing." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Your entries are not sent anywhere. The calculation runs entirely in your browser, and your numbers are saved only in this browser's localStorage (key opsstack-freelancer-tax-calc-v1) so the page reopens with them; Reset to default clears it. The page's only outgoing request of its own is a cookie-free page-view count to GoatCounter, which receives the page path, title and referrer — not your inputs. It is not tax advice — check IRS Publication 505 or the Form 1040-ES instructions, or ask a licensed tax professional, before filing." }
         },
         {
           "@type": "Question",
@@ -222,6 +222,10 @@ select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(14,17,22,.07)}
 .check-body small{display:block;font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:3px}
 .inline-warn{display:none;margin:-8px 0 13px;font-size:11.5px;color:var(--amber);line-height:1.45}
 .inline-warn.on{display:block}
+.field-err{display:none;margin:6px 0 0;font-size:11.5px;color:var(--fail);line-height:1.45}
+.field-err.on{display:block}
+.money.invalid,.pct.invalid{border-color:var(--fail);box-shadow:0 0 0 3px rgba(180,35,24,.09)}
+.money.invalid>span{color:var(--fail)}
 details.more{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 details.more summary{font-size:12.5px;font-weight:600;color:var(--ink2)}
 details.more[open] summary{margin-bottom:12px}
@@ -436,7 +440,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
     <p class="lede">Enter your expected 1099 income, business expenses and filing status to estimate self-employment tax, federal income tax, state tax, annual and monthly take-home pay, and the quarterly payments due to the IRS.</p>
     <ul class="hero-meta">
       <li>IRS 2026 figures (Rev. Proc. 2025-32); 2025 and 2027 also selectable</li>
-      <li>Runs in your browser — no sign-up, nothing sent to a server</li>
+      <li>Runs in your browser — no sign-up, your entries are never sent</li>
       <li>Estimated figures, not tax advice</li>
     </ul>
   </div>
@@ -468,16 +472,18 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
 
     <div class="field">
       <label for="gross">Gross 1099 income</label>
-      <div class="money"><span aria-hidden="true">$</span><input id="gross" name="gross" type="text" inputmode="numeric" value="85,000" aria-describedby="grossHint"></div>
+      <div class="money"><span aria-hidden="true">$</span><input id="gross" name="gross" type="text" inputmode="numeric" value="85,000" aria-describedby="grossHint grossErr"></div>
       <p class="hint" id="grossHint">Before business expenses, for the whole tax year.</p>
+      <p class="field-err" id="grossErr" role="status"></p>
     </div>
 
     <div class="field">
       <label for="expenses">Business expenses</label>
-      <div class="money"><span aria-hidden="true">$</span><input id="expenses" name="expenses" type="text" inputmode="numeric" value="12,000" aria-describedby="expHint"></div>
+      <div class="money"><span aria-hidden="true">$</span><input id="expenses" name="expenses" type="text" inputmode="numeric" value="12,000" aria-describedby="expHint expErr"></div>
       <p class="hint" id="expHint">Software, equipment, home office, mileage, contractor payments, advertising.</p>
+      <p class="field-err" id="expErr" role="status"></p>
     </div>
-    <p class="inline-warn" id="expWarn" role="status">Expenses are higher than gross income — net profit is treated as $0.</p>
+    <p class="inline-warn" id="expWarn" role="status">Expenses are higher than gross income — net profit is treated as $0. A net loss that could offset other income or carry forward to another year is not calculated here.</p>
 
     <label class="check" for="qbi">
       <input type="checkbox" id="qbi" checked>
@@ -514,24 +520,27 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
       </div>
       <div class="field">
         <label for="stateRate">State rate</label>
-        <div class="pct"><input id="stateRate" name="stateRate" type="number" min="0" max="20" step="0.01" value="0" inputmode="decimal" aria-label="State income tax rate in percent"><span aria-hidden="true">%</span></div>
+        <div class="pct"><input id="stateRate" name="stateRate" type="number" min="0" max="20" step="0.01" value="0" inputmode="decimal" aria-label="State income tax rate in percent" aria-describedby="stateErr"><span aria-hidden="true">%</span></div>
       </div>
     </div>
+    <p class="field-err" id="stateErr" role="status"></p>
     <p class="hint">Presets are 2026 flat rates. Graduated states (CA, NY, NJ and others) need an effective rate — the share of taxable income you expect to owe, not the top marginal rate. Applied to federal taxable income; local taxes are not included.</p>
     <div style="height:15px"></div>
 
     <div class="field">
       <label for="paid">Payments already made <span class="opt">optional</span></label>
-      <div class="money sm"><span aria-hidden="true">$</span><input id="paid" name="paid" type="text" inputmode="numeric" value="0" aria-describedby="paidHint"></div>
+      <div class="money sm"><span aria-hidden="true">$</span><input id="paid" name="paid" type="text" inputmode="numeric" value="0" aria-describedby="paidHint paidErr"></div>
       <p class="hint" id="paidHint">Estimated tax payments or tax withheld so far for this tax year.</p>
+      <p class="field-err" id="paidErr" role="status"></p>
     </div>
 
     <details class="more" id="moreOpts">
       <summary>More options</summary>
       <div class="field">
         <label for="retire">Pre-tax retirement contributions <span class="opt">optional</span></label>
-        <div class="money sm"><span aria-hidden="true">$</span><input id="retire" name="retire" type="text" inputmode="numeric" value="0" aria-describedby="retireHint"></div>
+        <div class="money sm"><span aria-hidden="true">$</span><input id="retire" name="retire" type="text" inputmode="numeric" value="0" aria-describedby="retireHint retireErr"></div>
         <p class="hint" id="retireHint">SEP-IRA or Solo 401(k). Lowers income tax and QBI; does not reduce self-employment tax.</p>
+        <p class="field-err" id="retireErr" role="status"></p>
       </div>
     </details>
   </form>
@@ -588,9 +597,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
     <div class="cta-box">
       <p class="cta-k">After the estimate</p>
       <h3>One-time calculation done. Track every invoice, expense &amp; quarterly tax payment all year in one sheet →</h3>
-      <p>The <strong>Freelancer Take-Home Pay Calculator Spreadsheet</strong> on Etsy ($15) puts withholding, deductible expenses and the annual rollup into one Excel file, using the same line items as this page — so the estimate can live in your own workbook all year.</p>
+      <p>The <strong>Freelancer Take-Home Pay Calculator Spreadsheet</strong> on Etsy puts withholding, deductible expenses and the annual rollup into one Excel file, using the same line items as this page — so the estimate can live in your own workbook all year. The Etsy listing shows the current price for your region, including any VAT or sales tax at checkout.</p>
       <div class="cta-actions">
-        <a class="btn solid" href="https://www.etsy.com/listing/4640642882" target="_blank" rel="noopener">View the spreadsheet on Etsy →</a>
+        <a class="btn solid" href="https://www.etsy.com/listing/4640642882" target="_blank" rel="noopener">Open on Etsy →</a>
         <a class="btn" href="https://www.etsy.com/shop/OpsStackLab" target="_blank" rel="noopener">More freelance spreadsheets</a>
       </div>
       <p class="cta-alt">In the same shop: Etsy Seller Profit Tracker, Freelance Client &amp; Project Tracker and the rest of <a href="https://www.etsy.com/shop/OpsStackLab" target="_blank" rel="noopener">OpsStackLab on Etsy</a> · Instant download · Excel file · Not tax advice.</p>
@@ -615,11 +624,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
       </details>
       <details>
         <summary>How is self-employment tax calculated?</summary>
-        <p>Self-employment tax is 15.3% of 92.35% of your net profit: 12.4% for Social Security, which in 2026 applies up to the first $184,500 of net earnings, and 2.9% for Medicare, which has no cap. An additional 0.9% Medicare tax applies above $200,000 of net earnings for a single filer or $250,000 for a married couple filing jointly. Half of the Social Security and Medicare tax is deductible from your income on Form 1040.</p>
+        <p>Self-employment tax is 15.3% of 92.35% of your net profit: 12.4% for Social Security, which in 2026 applies up to the first $184,500 of net earnings, and 2.9% for Medicare, which has no cap. No self-employment tax is due when net earnings — 92.35% of net profit — are under $400, which is about $433 of net profit; church employee income and the optional methods in Part II of Schedule SE follow separate rules. An additional 0.9% Medicare tax applies above $200,000 of net earnings for a single filer or $250,000 for a married couple filing jointly. Half of the Social Security and Medicare tax is deductible from your income on Form 1040.</p>
       </details>
       <details>
         <summary>Does the calculator include the QBI deduction?</summary>
-        <p>Yes, unless you turn it off. It applies the 20% qualified business income deduction to net profit minus half of self-employment tax, capped at 20% of taxable income before the deduction. For 2026 the full deduction is available up to $201,775 of taxable income for single filers and $403,550 for married filing jointly; above that it phases out ($208,300 and $416,600 for 2027). This estimate assumes a service business with no W-2 employees, which is where most solo freelancers land.</p>
+        <p>Yes, unless you turn it off. It applies the 20% qualified business income deduction to net profit minus half of self-employment tax, capped at 20% of taxable income before the deduction. For 2026 the full deduction is available up to $201,750 of taxable income for single filers and $403,500 for married filing jointly, and it phases out completely at $276,750 and $553,500 (for 2027, $208,300 to $283,300 and $416,600 to $566,600). This estimate assumes a service business (a specified service trade or business) with no W-2 employees, which is where most solo freelancers land: inside the phase-out range the deduction shrinks toward zero, and once it is fully phased out the minimum deduction ($400 in 2026 with at least $1,000 of active QBI; $415 and $1,030 for 2027) does not apply to a service business.</p>
       </details>
       <details>
         <summary>Which tax years and figures are used?</summary>
@@ -631,7 +640,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
       </details>
       <details>
         <summary>Is my data saved or sent anywhere?</summary>
-        <p>No. The calculation runs entirely in your browser. Nothing you type is sent to a server; your entries are kept only in this browser's local storage so the page reopens with your numbers. Page views are counted with a cookie-free counter. It is not tax advice — check IRS Publication 505 or the Form 1040-ES instructions, or ask a licensed tax professional, before filing.</p>
+        <p>Your entries are not sent anywhere. The calculation runs entirely in your browser, and your numbers are saved only in this browser's localStorage (key opsstack-freelancer-tax-calc-v1) so the page reopens with them; Reset to default clears it. The page's only outgoing request of its own is a cookie-free page-view count to GoatCounter, which receives the page path, title and referrer — not your inputs. It is not tax advice — check IRS Publication 505 or the Form 1040-ES instructions, or ask a licensed tax professional, before filing.</p>
       </details>
       <details>
         <summary>Why is my take-home less than a salaried job paying the same?</summary>
@@ -644,7 +653,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
 
 <footer>
   <div class="wrap fin">
-    <span>Freelancer Tax Calculator · static page · no account, no cookies, no server-side logging of your entries. Page views counted without cookies.</span>
+    <span>Freelancer Tax Calculator · static page · no account, no cookies. Your entries stay in this browser's localStorage and are never sent; only a cookie-free page-view count (GoatCounter) leaves the page.</span>
     <span><a href="/">OpsStack Lab</a> · <a href="/geo-check/">GEO Check</a> · <a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/coupang-pick-hub/">Price Log</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="/freelancer-tax-calculator/llms.txt">llms.txt</a></span>
   </div>
 </footer>
@@ -672,7 +681,7 @@ var CFG = {
     ssBase: 176100,
     qbiThreshold: { single: 197300, married: 394600 },
     qbiPhaseIn:   { single: 50000,  married: 100000 },
-    qbiMin: { ded: 400, qbi: 1000 },
+    qbiMin: null, /* Section 199A(i) minimum deduction starts with tax year 2026 (OBBBA sec. 70105) */
     addlThreshold: { single: 200000, married: 250000 },
     due: ["2025-04-15","2025-06-16","2025-09-15","2026-01-15"]
   },
@@ -684,7 +693,7 @@ var CFG = {
     },
     std: { single: 16100, married: 32200 },
     ssBase: 184500,
-    qbiThreshold: { single: 201775, married: 403550 },
+    qbiThreshold: { single: 201750, married: 403500 }, /* Rev. Proc. 2025-32 sec. 4.26 (all other returns / MFJ) */
     qbiPhaseIn:   { single: 75000,  married: 150000 },
     qbiMin: { ded: 400, qbi: 1000 },
     addlThreshold: { single: 200000, married: 250000 },
@@ -717,15 +726,24 @@ var fmt2 = function(n){ return "$" + n.toLocaleString("en-US", { minimumFraction
 var pct1 = function(n){ return (Math.round(n * 10) / 10).toFixed(1) + "%"; };
 var pct0 = function(n){ return (Math.round(n * 100) / 100).toString().replace(/\.0+$/, "") + "%"; };
 
+function hasMinus(v){ return /[-\u2212]/.test(String(v == null ? "" : v)); }
 function parseMoney(v){
-  var s = String(v == null ? "" : v).replace(/[^\d.]/g, "");
+  var str = String(v == null ? "" : v).trim();
+  var neg = /^[-\u2212]/.test(str);
+  var s = str.replace(/[^\d.]/g, "");
   var n = parseFloat(s);
-  return isFinite(n) ? n : 0;
+  if (!isFinite(n)) return 0;
+  return neg ? -n : n;
 }
+/* Keep a typed minus sign visible instead of silently turning -100 into 100.
+   The field is flagged invalid (inline error, treated as $0) until it is fixed. */
 function formatMoneyInput(input){
-  var raw = input.value.replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "");
+  var rawStr = String(input.value);
+  var neg = hasMinus(rawStr);
+  var raw = rawStr.replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "");
   if (raw.length > 9) raw = raw.slice(0, 9);
-  input.value = raw ? Number(raw).toLocaleString("en-US") : "";
+  if (neg) input.value = "\u2212" + (raw ? Number(raw).toLocaleString("en-US") : "");
+  else input.value = raw ? Number(raw).toLocaleString("en-US") : "";
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
 
@@ -743,7 +761,9 @@ function calculate(inp){
   // Self-employment tax (Schedule SE)
   var seBaseRaw = net * 0.9235;
   var ss = 0, medicare = 0, addl = 0, seTax = 0, halfSE = 0;
-  if (net >= 400) {
+  /* IRS Schedule SE: SE tax applies when net earnings (net profit x 92.35%) are $400 or more.
+     92.35% of $433 is $399.88 (no tax); 92.35% of $434 is $400.80 (taxable). */
+  if (seBaseRaw >= 400) {
     ss = r0(Math.min(seBaseRaw, cfg.ssBase) * 0.124);
     medicare = r0(seBaseRaw * 0.029);
     addl = r0(Math.max(0, seBaseRaw - cfg.addlThreshold[fs]) * 0.009);
@@ -757,22 +777,34 @@ function calculate(inp){
   var taxableBeforeQbi = Math.max(0, agi - std);
   var qbiProfit = Math.max(0, net - halfSE - retire);
 
-  // QBI deduction (IRC 199A)
-  var qbiDed = 0, qbiMode = "off", qbiRaw = 0, qbiCap = 0, qbiPhase = 1;
+  // QBI deduction (IRC 199A) — simplified for the assumed taxpayer:
+  // a specified service trade or business (SSTB) with no W-2 employees or qualified property.
+  var qbiDed = 0, qbiMode = "off", qbiRaw = 0, qbiCap = 0, qbiPhase = 1, qbiMinApplied = false, qbiActive = 0;
+  var qbiTop = cfg.qbiThreshold[fs] + cfg.qbiPhaseIn[fs];
   if (inp.qbi && qbiProfit > 0 && taxableBeforeQbi > 0) {
     qbiRaw = qbiProfit * 0.20;
     qbiCap = taxableBeforeQbi * 0.20;
-    qbiDed = Math.min(qbiRaw, qbiCap);
+    var fullDed = Math.min(qbiRaw, qbiCap);
     var th = cfg.qbiThreshold[fs], ph = cfg.qbiPhaseIn[fs];
-    if (taxableBeforeQbi > th) {
-      if (taxableBeforeQbi >= th + ph) { qbiDed = 0; qbiPhase = 0; qbiMode = "phased"; }
-      else { qbiPhase = (th + ph - taxableBeforeQbi) / ph; qbiDed = qbiDed * qbiPhase; qbiMode = "partial"; }
+    if (taxableBeforeQbi <= th) {
+      qbiDed = fullDed; qbiPhase = 1; qbiMode = "full"; qbiActive = qbiProfit;
+    } else if (taxableBeforeQbi < qbiTop) {
+      // Applicable percentage = (top - taxable) / range. Inside the range an SSTB counts only that
+      // share of its QBI, and the wage-limit phase-in (0 W-2 wages here) scales the rest down by the
+      // same ratio, so the deduction is fullDed x applicable% x applicable%.
+      qbiPhase = (qbiTop - taxableBeforeQbi) / ph;
+      qbiDed = Math.min(fullDed * qbiPhase * qbiPhase, qbiCap);
+      qbiMode = "partial";
+      qbiActive = qbiProfit * qbiPhase;
     } else {
-      qbiMode = "full";
+      qbiDed = 0; qbiPhase = 0; qbiMode = "phased"; qbiActive = 0;
     }
-    if (cfg.qbiMin && qbiProfit >= cfg.qbiMin.qbi) {
+    // Section 199A(i) minimum deduction (2026+): greater of the regular deduction or the floor when
+    // active QBI reaches the threshold. Once an SSTB is fully phased out it is not a qualified trade
+    // or business, so the minimum does not apply there.
+    if (cfg.qbiMin && qbiMode !== "phased" && qbiActive >= cfg.qbiMin.qbi) {
       var floorDed = Math.min(cfg.qbiMin.ded, taxableBeforeQbi);
-      if (floorDed > qbiDed) { qbiDed = floorDed; if (qbiMode === "off") qbiMode = "full"; }
+      if (floorDed > qbiDed) { qbiDed = floorDed; qbiMinApplied = true; }
     }
     qbiDed = Math.min(qbiDed, taxableBeforeQbi);
   }
@@ -802,6 +834,7 @@ function calculate(inp){
   var effRate = net > 0 ? (totalTax / net) * 100 : 0;
   var paid = Math.max(0, r0(inp.paid));
   var balance = Math.max(0, totalTax - paid);
+  var overpaid = Math.max(0, paid - totalTax);
   var monthlyReserve = r0(totalTax / 12);
   var quarterly = [];
   if (balance >= 1000) {
@@ -816,8 +849,9 @@ function calculate(inp){
     qbiDed: qbiDed, qbiRaw: qbiRaw, qbiCap: qbiCap, qbiPhase: qbiPhase, qbiMode: qbiMode,
     taxable: taxable, rows: rows, fed: fed, marginal: marginal,
     stateRate: stateRate, stateTax: stateTax, totalTax: totalTax, takeHome: takeHome, monthly: monthly,
-    effRate: effRate, paid: paid, balance: balance, monthlyReserve: monthlyReserve, quarterly: quarterly,
-    qbiOn: !!inp.qbi, qbiThreshold: cfg.qbiThreshold[fs]
+    effRate: effRate, paid: paid, balance: balance, overpaid: overpaid, monthlyReserve: monthlyReserve, quarterly: quarterly,
+    qbiOn: !!inp.qbi, qbiThreshold: cfg.qbiThreshold[fs], qbiTop: qbiTop,
+    qbiMinApplied: qbiMinApplied, qbiActive: qbiActive
   };
 }
 
@@ -834,7 +868,12 @@ function renderLedger(r){
   html += '<div class="lrow"><span class="l">Business expenses</span><span class="v">' + (r.expenses ? fmtNeg(-r.expenses) : "$0") + '</span></div>';
   html += '<div class="lrow net"><span class="l">Net profit</span><span class="v">' + fmt(r.net) + '</span></div>';
 
-  var seNote = "15.3% on 92.35% of net profit. Social Security portion capped at " + fmt(r.cfg.ssBase) + "; " + (r.addl > 0 ? "additional 0.9% Medicare applied above " + fmt(r.cfg.addlThreshold[r.fs]) + "." : "half of the tax (" + fmt(r.halfSE) + ") is deductible on Form 1040.");
+  var seNote;
+  if (r.seTax === 0) {
+    seNote = r.net > 0 ? "No self-employment tax: net earnings (92.35% of net profit) are " + fmt2(r.seBaseRaw) + ", under the $400 threshold." : "No self-employment tax at $0 net profit.";
+  } else {
+    seNote = "15.3% on 92.35% of net profit. Social Security portion capped at " + fmt(r.cfg.ssBase) + "; " + (r.addl > 0 ? "additional 0.9% Medicare applied above " + fmt(r.cfg.addlThreshold[r.fs]) + "." : "half of the tax (" + fmt(r.halfSE) + ") is deductible on Form 1040.");
+  }
   html += '<div class="lrow"><span class="l">Self-employment tax<small>' + seNote + '</small></span><span class="v">' + (r.seTax ? fmtNeg(-r.seTax) : "$0") + '</span></div>';
 
   var fedNote;
@@ -851,6 +890,9 @@ function renderLedger(r){
   if (r.paid > 0) {
     html += '<div class="lrow"><span class="l">Payments already made</span><span class="v">' + fmtNeg(-r.paid) + '</span></div>';
     html += '<div class="lrow"><span class="l">Remaining balance</span><span class="v">' + fmt(r.balance) + '</span></div>';
+    if (r.overpaid > 0) {
+      html += '<div class="lrow mut"><span class="l">Overpayment (estimate)<small>Payments exceed the estimated tax by ' + fmt(r.overpaid) + '. This may be refunded or credited when you file, but it is not a confirmed refund — it depends on your actual return, credits and other income.</small></span><span class="v">+' + fmt(r.overpaid) + '</span></div>';
+    }
   }
   html += '<div class="lrow home"><span class="l">Annual take-home</span><span class="v">' + fmt(r.takeHome) + '</span></div>';
   html += '<div class="lrow"><span class="l">Monthly take-home</span><span class="v">' + fmt(r.monthly) + '</span></div>';
@@ -895,14 +937,22 @@ function renderQuarterly(r){
   var body = "";
   var total = r.totalTax;
   var payNote = "";
-  if (r.paid > 0) {
+  if (r.paid > 0 && r.paid < total) {
     payNote = " Payments of " + fmt(r.paid) + " already made are subtracted: " + fmt(total) + " \u2212 " + fmt(r.paid) + " = " + fmt(r.balance) + " left.";
   }
 
   if (total <= 0) {
-    body += '<p class="qsub">No tax is due at these numbers, so no estimated payments are required.</p>';
+    if (r.paid > 0) {
+      body += '<p class="qsub">No tax is due at these numbers, so no estimated payments are required. The ' + fmt(r.paid) + ' you already paid is above the estimate and may be refunded or credited when you file — a possibility, not a confirmed refund.</p>';
+    } else {
+      body += '<p class="qsub">No tax is due at these numbers, so no estimated payments are required.</p>';
+    }
   } else if (r.balance <= 0) {
-    body += '<p class="qsub">Your payments already made cover the estimated tax of ' + fmt(total) + '. No quarterly payment is left for this tax year.</p>';
+    if (r.overpaid > 0) {
+      body += '<p class="qsub">Your payments already made (' + fmt(r.paid) + ') cover the estimated tax of ' + fmt(total) + ' — ' + fmt(r.overpaid) + ' more than the estimate. That overpayment may come back as a refund or a credit when you file, but it is not a confirmed refund: the actual result depends on your return, credits and other income. No quarterly payment is left for this tax year.</p>';
+    } else {
+      body += '<p class="qsub">Your payments already made cover the estimated tax of ' + fmt(total) + ' exactly. No quarterly payment is left for this tax year.</p>';
+    }
   } else if (r.balance < 1000) {
     body += '<p class="qsub">Remaining balance after payments: <strong>' + fmt(r.balance) + '</strong>. That is under $1,000, so the IRS generally does not require estimated tax payments for the year.' + payNote + '</p>';
   } else {
@@ -932,7 +982,11 @@ function renderQuarterly(r){
 
   body += '<div class="reserve">';
   body += '<div class="rbox"><span class="rl">Set aside for tax each month</span><span class="rv">' + fmt(r.monthlyReserve) + '</span><span class="rs">Annual tax ' + fmt(r.totalTax) + ' \u00f7 12</span></div>';
-  body += '<div class="rbox"><span class="rl">' + (r.balance >= 1000 ? 'Quarterly payment' : 'Remaining balance') + '</span><span class="rv">' + fmt(r.balance >= 1000 ? r.quarterly[0] : r.balance) + '</span><span class="rs">' + (r.balance >= 1000 ? 'Four payments sum to ' + fmt(r.balance) : 'After payments already made') + '</span></div>';
+  if (r.overpaid > 0) {
+    body += '<div class="rbox"><span class="rl">Overpayment (estimate)</span><span class="rv">' + fmt(r.overpaid) + '</span><span class="rs">Not a confirmed refund</span></div>';
+  } else {
+    body += '<div class="rbox"><span class="rl">' + (r.balance >= 1000 ? 'Quarterly payment' : 'Remaining balance') + '</span><span class="rv">' + fmt(r.balance >= 1000 ? r.quarterly[0] : r.balance) + '</span><span class="rs">' + (r.balance >= 1000 ? 'Four payments sum to ' + fmt(r.balance) : 'After payments already made') + '</span></div>';
+  }
   body += '</div>';
 
   $("quarterlyBody").innerHTML = body;
@@ -955,7 +1009,7 @@ function renderBreakdown(r){
   h += '<tr class="sum"><td>Self-employment tax</td><td>' + fmt(r.seTax) + '</td></tr>';
   h += '<tr class="mut"><td>Deductible half of SE tax (above-the-line)</td><td>' + (r.halfSE ? fmtNeg(-r.halfSE) : "$0") + '</td></tr>';
   h += '</tbody></table>';
-  h += '<p class="bd-note">' + (r.net < 400 ? "Net profit is under $400, so no self-employment tax applies." : "Self-employment tax is charged when net profit is $400 or more. The 92.35% adjustment nets out the employer-equivalent half of payroll tax, so 15.3% of 92.35% is about 14.13% of net profit below the Social Security cap.") + '</p></div>';
+  h += '<p class="bd-note">' + (r.seBaseRaw < 400 ? (r.net > 0 ? "Net earnings are " + fmt2(r.seBaseRaw) + " (92.35% of " + fmt(r.net) + " net profit) — under $400, so no self-employment tax applies. The $400 threshold is reached at about $433 of net profit." : "No self-employment tax at $0 net profit.") : "Self-employment tax is charged when net earnings (92.35% of net profit) are $400 or more. The 92.35% adjustment nets out the employer-equivalent half of payroll tax, so 15.3% of 92.35% is about 14.13% of net profit below the Social Security cap.") + '</p></div>';
 
   /* Column 2 — income tax */
   h += '<div class="bd"><h4>Federal income tax — Form 1040</h4><table><tbody>';
@@ -969,16 +1023,19 @@ function renderBreakdown(r){
     h += '<tr><td>QBI deduction (turned off)</td><td>$0</td></tr>';
   } else if (r.qbiDed > 0) {
     var qNote;
-    if (r.qbiMode === "partial") qNote = "QBI deduction — 20% of " + fmt(r.qbiProfit) + ", phased down to " + Math.round(r.qbiPhase * 100) + "% above the " + fmt(r.qbiThreshold) + " threshold";
-    else if (r.qbiMode === "phased") qNote = "QBI deduction — fully phased out above " + fmt(r.qbiThreshold + cfg.qbiPhaseIn[r.fs]);
+    if (r.qbiMinApplied) qNote = "QBI deduction — minimum deduction for active QBI of at least " + fmt(cfg.qbiMin.qbi) + " (greater of the calculated deduction or " + fmt(cfg.qbiMin.ded) + ")";
+    else if (r.qbiMode === "partial") qNote = "QBI deduction — 20% of " + fmt(r.qbiProfit) + " x " + Math.round(r.qbiPhase * 100) + "% applicable percentage squared (service business, no W-2 employees), above the " + fmt(r.qbiThreshold) + " threshold";
+    else if (r.qbiMode === "phased") qNote = "QBI deduction — fully phased out above " + fmt(r.qbiTop);
     else qNote = "QBI deduction — 20% of " + fmt(r.qbiProfit) + ", capped at 20% of taxable income";
     h += '<tr><td>' + qNote + '</td><td>' + fmtNeg(-r.qbiDed) + '</td></tr>';
   } else {
-    h += '<tr><td>QBI deduction</td><td>$0</td></tr>';
+    var zeroQNote = (r.qbiOn && r.qbiMode === "phased") ? "QBI deduction — fully phased out (service business above " + fmt(r.qbiTop) + ")" : "QBI deduction";
+    h += '<tr><td>' + zeroQNote + '</td><td>$0</td></tr>';
   }
   h += '<tr class="sum"><td>Taxable income</td><td>' + fmt(r.taxable) + '</td></tr>';
   h += '</tbody></table>';
-  h += '<p class="bd-note">State income tax: ' + pct0(r.stateRate) + ' \u00d7 ' + fmt(r.taxable) + ' federal taxable income = ' + fmt(r.stateTax) + '. ' + (r.stateRate > 0 ? 'This is a flat-rate approximation; state brackets, standard deductions and local income taxes are not modeled.' : 'No state income tax was applied. Pick a state preset or enter a rate if your state taxes income.') + '</p></div>';
+  var qbiAssump = " QBI is modeled for a specified service trade or business (for example consulting or design) with no W-2 employees or qualified property: the deduction phases down above " + fmt(r.qbiThreshold) + " and reaches $0 at " + fmt(r.qbiTop) + " of taxable income before QBI." + (cfg.qbiMin ? " The " + r.year + " minimum deduction (" + fmt(cfg.qbiMin.ded) + " with at least " + fmt(cfg.qbiMin.qbi) + " of active QBI) is a floor, and it does not apply once a service business is fully phased out." : " No minimum QBI deduction applies to tax years before 2026.");
+  h += '<p class="bd-note">State income tax: ' + pct0(r.stateRate) + ' \u00d7 ' + fmt(r.taxable) + ' federal taxable income = ' + fmt(r.stateTax) + '. ' + (r.stateRate > 0 ? 'This is a flat-rate approximation; state brackets, standard deductions and local income taxes are not modeled.' : 'No state income tax was applied. Pick a state preset or enter a rate if your state taxes income.') + qbiAssump + '</p></div>';
 
   h += '</div>';
 
@@ -1007,16 +1064,51 @@ var lastInput = null;
 
 function readInput(){
   var filingEl = document.querySelector('input[name="filing"]:checked');
+  var srVal = parseFloat($("stateRate").value);
   return {
     year: $("taxYear").value,
     filing: filingEl ? filingEl.value : "single",
     gross: parseMoney($("gross").value),
     expenses: parseMoney($("expenses").value),
     qbi: $("qbi").checked,
-    stateRate: parseFloat($("stateRate").value) || 0,
+    stateRate: srVal || 0,
     paid: parseMoney($("paid").value),
-    retire: parseMoney($("retire").value)
+    retire: parseMoney($("retire").value),
+    invalid: {
+      gross: hasMinus($("gross").value),
+      expenses: hasMinus($("expenses").value),
+      paid: hasMinus($("paid").value),
+      retire: hasMinus($("retire").value),
+      stateRate: isFinite(srVal) && srVal < 0,
+      stateRateHigh: isFinite(srVal) && srVal > 20
+    }
   };
+}
+
+var MONEY_FIELDS = [
+  { id: "gross", err: "grossErr", label: "Gross 1099 income" },
+  { id: "expenses", err: "expErr", label: "Business expenses" },
+  { id: "paid", err: "paidErr", label: "Payments already made" },
+  { id: "retire", err: "retireErr", label: "Pre-tax retirement contributions" }
+];
+function setFieldError(el, errEl, boxSel, bad, msg){
+  errEl.textContent = bad ? msg : "";
+  errEl.classList.toggle("on", bad);
+  if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+  var box = el.closest ? el.closest(boxSel) : null;
+  if (box) box.classList.toggle("invalid", bad);
+}
+function renderValidation(inp){
+  for (var i = 0; i < MONEY_FIELDS.length; i++) {
+    var f = MONEY_FIELDS[i];
+    var bad = !!(inp.invalid && inp.invalid[f.id]);
+    setFieldError($(f.id), $(f.err), ".money", bad,
+      f.label + " can't be negative. Enter $0 or more — the result treats this field as $0 until it is fixed.");
+  }
+  var sBadNeg = !!(inp.invalid && inp.invalid.stateRate);
+  var sBadHigh = !!(inp.invalid && inp.invalid.stateRateHigh);
+  setFieldError($("stateRate"), $("stateErr"), ".pct", sBadNeg || sBadHigh,
+    sBadNeg ? "State rate can't be negative. Enter a rate from 0% to 20% — the result uses 0% until this is fixed." : "State rate is capped at 20% in this estimate.");
 }
 
 function render(){
@@ -1030,7 +1122,8 @@ function render(){
   $("outTotalTax").textContent = fmt(r.totalTax);
   $("outEff").textContent = pct1(r.effRate);
 
-  $("expWarn").classList.toggle("on", inp.expenses > inp.gross && inp.gross >= 0);
+  $("expWarn").classList.toggle("on", inp.expenses > inp.gross && inp.gross >= 0 && !inp.invalid.gross && !inp.invalid.expenses);
+  renderValidation(inp);
 
   updateStaticCopy(r);
   renderAllocation(r);
@@ -1062,7 +1155,10 @@ function summaryText(){
   lines.push("");
   lines.push("Annual take-home: " + fmt(r.takeHome) + " (" + fmt(r.monthly) + " / month)");
   lines.push("Set aside for tax each month: " + fmt(r.monthlyReserve));
-  if (r.paid > 0) lines.push("Payments already made: " + fmt(r.paid) + " — remaining balance: " + fmt(r.balance));
+  if (r.paid > 0) {
+    if (r.overpaid > 0) lines.push("Payments already made: " + fmt(r.paid) + " — overpayment vs the estimate: " + fmt(r.overpaid) + " (may be refunded or credited when you file; not a confirmed refund)");
+    else lines.push("Payments already made: " + fmt(r.paid) + " — remaining balance: " + fmt(r.balance));
+  }
   lines.push("");
   if (r.balance >= 1000) {
     lines.push("Quarterly payments (" + fmt(r.balance) + " ÷ 4):");

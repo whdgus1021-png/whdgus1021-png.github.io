@@ -65,7 +65,7 @@
 - 요약: 미국 1099 프리랜서·자영업자가 연간 총수입·사업경비·신고유형(Single / Married filing jointly)·주 세율·기납부액을 입력하면 순사업소득, 자영업세(15.3% × 92.35%, 사회보장 상한 2026 $184,500), 연방 소득세(표준공제·QBI 20% 공제·7개 구간 단계별 계산), 주 소득세, 세후 연·월 실수령액, 실효세율, 월별 세금 적립액, 분기 예상 납부액과 4개 IRS 납부일(4/15, 6/15, 9/15, 다음 해 1/15)을 계산함. 2025·2026·2027 IRS 기준 중 선택(기본 2026, Rev. Proc. 2025-32), 브라우저에서만 실행, 계정 없음.
 - [Freelancer Tax Calculator](https://whdgus1021-png.github.io/freelancer-tax-calculator/): 계산기·계산 내역 표·FAQ
 - [에이전트 요약](https://whdgus1021-png.github.io/freelancer-tax-calculator/llms.txt): 계산 항목·기준 연도·한계
-- 유료 연결: [Freelancer Take-Home Pay Calculator Spreadsheet ($15, Etsy)](https://www.etsy.com/listing/4640642882) · [OpsStackLab Etsy shop](https://www.etsy.com/shop/OpsStackLab)
+- 유료 연결: [Freelancer Take-Home Pay Calculator Spreadsheet (Etsy; 가격은 리스팅 표시 기준)](https://www.etsy.com/listing/4640642882) · [OpsStackLab Etsy shop](https://www.etsy.com/shop/OpsStackLab)
 - 한계: 추정치이며 세무 자문이 아님. 표준공제, 사업 1개, 다른 소득·공제·크레딧 없음 가정. 주별 누진 구간·지방세·건강보험료 공제·과소납부 가산금 미포함.
 - 인용 표기: "Freelancer Tax Calculator (OpsStack Lab), 2026-12-19 확인"
 
