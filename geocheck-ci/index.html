@@ -99,7 +99,7 @@ code.inline{font:12.5px/1 var(--mono);background:var(--panel);border:1px solid v
 .bform input[type=text],.bform select{width:100%;height:36px;border:1px solid var(--line-strong);border-radius:4px;
   background:#fff;color:var(--ink);font:13.5px/1 var(--mono);padding:0 9px}
 .bform input[type=text]:focus,.bform select:focus{outline:2px solid var(--ink);outline-offset:-1px}
-.bform .chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#33373d;margin:11px 0;cursor:pointer}
+.bform .chk{display:flex;gap:9px;align-items:flex-start;font:400 13.5px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:#33373d;margin:11px 0;cursor:pointer}
 .bform .chk input{margin:2px 0 0;width:15px;height:15px;accent-color:#16181d;flex:none}
 .bform .hint{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.5}
 .bout{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--code)}
@@ -168,7 +168,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
         <a class="btn" href="https://github.com/whdgus1021-png/geocheck-ci">Add to your workflow</a>
         <a class="btn ghost" href="#install">Run it once</a>
       </div>
-      <p class="note">Python 3.9+, zero dependencies, no account, no API key. 70 tests, MIT licensed. Listed on the <a href="https://github.com/marketplace/actions/geocheck-ci">GitHub Marketplace</a>.</p>
+      <p class="note">Python 3.9+, zero dependencies, no account, no API key. 73 tests, MIT licensed. Listed on the <a href="https://github.com/marketplace/actions/geocheck-ci">GitHub Marketplace</a>.</p>
       <p class="note">Same audit as an agent skill: <a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" rel="sponsored noopener noreferrer">free on Agensi</a> <span style="font-size:11.5px">(affiliate link)</span> — install it once and ask your agent to audit any URL.</p>
     </div>
     <div>
@@ -312,12 +312,12 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
       <div class="sh">
         <div class="tabs" role="tablist" aria-label="Report formats">
           <button role="tab" aria-selected="true" data-pane="cli" id="st-cli" aria-controls="sampleBody">Console</button>
-          <button role="tab" aria-selected="false" data-pane="md" id="st-md" aria-controls="sampleBody">Markdown</button>
-          <button role="tab" aria-selected="false" data-pane="sarif" id="st-sarif" aria-controls="sampleBody">SARIF</button>
+          <button role="tab" aria-selected="false" data-pane="md" id="st-md" aria-controls="sampleMd">Markdown</button>
+          <button role="tab" aria-selected="false" data-pane="sarif" id="st-sarif" aria-controls="sampleSarif">SARIF</button>
         </div>
         <button id="stCopy" type="button">Copy</button>
       </div>
-      <pre id="sampleBody" data-pane="cli">$ geocheck-ci audit https://example.com --fail-under 75
+      <pre id="sampleBody" data-pane="cli" role="tabpanel" aria-labelledby="st-cli" tabindex="0">$ geocheck-ci audit https://example.com --fail-under 75
 
  https://example.com
 <span class="d"> --------------------------------------------------------------------------</span>
@@ -341,7 +341,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
   <span class="d">... 12 more (see the report files)</span>
 
  exit 1 — the gate failed</pre>
-      <pre id="sampleMd" data-pane="md" hidden># AI-search readiness: https://example.com
+      <pre id="sampleMd" data-pane="md" role="tabpanel" aria-labelledby="st-md" tabindex="0" hidden># AI-search readiness: https://example.com
 
 **Score** 38/100 (F) | **Audited** 2026-12-08T14:17:36+00:00 | `geocheck-ci` 1.0.0
 
@@ -378,7 +378,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
 | fail | `llms.missing` | 0/8 | No llms.txt |
 | fail | `schema.jsonld` | 0/8 | No structured data |
 | skip | `schema.primary_type` | 0/5 | Primary entity not evaluated |</pre>
-      <pre id="sampleSarif" data-pane="sarif" hidden>{
+      <pre id="sampleSarif" data-pane="sarif" role="tabpanel" aria-labelledby="st-sarif" tabindex="0" hidden>{
   "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
   "version": "2.1.0",
   "runs": [{
@@ -425,8 +425,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
           <li>GitHub Action with annotations</li>
           <li>Score gate and severity gate</li>
         </ul>
+        <p class="note" style="margin:10px 0 0;font-size:12.5px">No install? <a href="/geo-check/" style="border-bottom:1px solid var(--line-strong)"><strong>Run the free browser audit</strong></a> or the <a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" rel="sponsored noopener noreferrer" style="border-bottom:1px solid var(--line-strong)">agent skill on Agensi</a> <span style="font-size:11px">(affiliate link)</span>.</p>
         <a class="btn ghost" href="https://github.com/whdgus1021-png/geocheck-ci">Get the CLI</a>
-        <p class="note" style="margin:12px 0 0;font-size:12.5px">No install? <a href="/geo-check/" style="border-bottom:1px solid var(--line-strong)"><strong>Run the free browser audit</strong></a> or the <a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" rel="sponsored noopener noreferrer" style="border-bottom:1px solid var(--line-strong)">agent skill on Agensi</a> <span style="font-size:11px">(affiliate link)</span>.</p>
       </div>
       <div class="price featured">
         <p class="tier">Pro <span class="badge">for consultants</span></p>
@@ -439,8 +439,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
           <li>HTML client report and README badge</li>
           <li>Multi-site configs; licensed for your own and client work</li>
         </ul>
+        <p class="note" style="margin:10px 0 0;font-size:12.5px">Want the site-wide files instead of a subscription? <a href="https://whdgus7.gumroad.com/l/geo-fix-kit" style="border-bottom:1px solid var(--line-strong)">GEO Fix Kit — $29</a>.</p>
         <a class="btn" href="https://whdgus7.gumroad.com/l/geocheck-ci-pro">Buy Pro</a>
-        <p class="note" style="margin:12px 0 0;font-size:12.5px">Want the site-wide files instead of a subscription? <a href="https://whdgus7.gumroad.com/l/geo-fix-kit" style="border-bottom:1px solid var(--line-strong)">GEO Fix Kit — $29</a>.</p>
       </div>
       <div class="price">
         <p class="tier">Team</p>
@@ -467,8 +467,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
       <details>
         <summary>How is this different from Lighthouse or Screaming Frog?</summary>
         <p>Lighthouse measures the rendered page; Screaming Frog crawls links. This measures what a
-          non-rendering crawler receives over plain HTTP — robots precedence, llms.txt shape, JSON-LD
-          parse results, canonical, noindex, server-rendered word count — and turns that into a pass
+          non-rendering crawler receives over plain HTTP (robots precedence, llms.txt shape, JSON-LD
+          parse results, canonical, noindex, server-rendered word count) and turns that into a pass
           or fail per check.</p>
       </details>
       <details>
@@ -494,7 +494,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
       </details>
       <details>
         <summary>Is there a free version I can run before installing anything?</summary>
-        <p>Yes — <a href="/geo-check/">GEO Check</a> runs the same class of checks in the browser, no account needed,
+        <p>Yes. <a href="/geo-check/">GEO Check</a> runs the same class of checks in the browser, no account needed,
           and the free agent skill on <a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" rel="sponsored noopener noreferrer">Agensi</a>
           <span style="font-size:11.5px">(affiliate link)</span> lets an agent audit any URL. geocheck-ci is the
           version that runs on every deploy and fails the build when the score regresses.</p>
@@ -567,18 +567,18 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
             {"@type":"Offer","price":"49","priceCurrency":"USD","name":"Team monthly"}],
   "author":{"@type":"Organization","name":"OpsStack Lab"}},
  {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"How is geocheck-ci different from Lighthouse or Screaming Frog?",
-   "acceptedAnswer":{"@type":"Answer","text":"Lighthouse measures the rendered page and Screaming Frog crawls links. geocheck-ci measures what a non-rendering crawler receives over plain HTTP: robots.txt precedence, llms.txt structure, JSON-LD parse results, canonical, noindex and server-rendered word count, scored as pass or fail per check."}},
-  {"@type":"Question","name":"Does geocheck-ci run JavaScript?",
-   "acceptedAnswer":{"@type":"Answer","text":"No. There is no headless browser and no large dependency. The audit is exactly what GPTBot, PerplexityBot, ClaudeBot and the other citation crawlers see when they fetch the URL."}},
-  {"@type":"Question","name":"Will an audit get my IP rate-limited?",
+  {"@type":"Question","name":"How is this different from Lighthouse or Screaming Frog?",
+   "acceptedAnswer":{"@type":"Answer","text":"Lighthouse measures the rendered page; Screaming Frog crawls links. This measures what a non-rendering crawler receives over plain HTTP (robots precedence, llms.txt shape, JSON-LD parse results, canonical, noindex, server-rendered word count) and turns that into a pass or fail per check."}},
+  {"@type":"Question","name":"Does it run JavaScript?",
+   "acceptedAnswer":{"@type":"Answer","text":"No, and that is the point: there is no headless browser and no 400 MB dependency. The audit is what GPTBot, PerplexityBot and the rest see when they fetch the URL."}},
+  {"@type":"Question","name":"Will it get my IP rate-limited?",
    "acceptedAnswer":{"@type":"Answer","text":"An audit makes six requests: the page, robots.txt, sitemap.xml, llms.txt, llms-full.txt and possibly the page-directory variants. Nothing is crawled recursively."}},
-  {"@type":"Question","name":"Can I gate a pull request on the change instead of the score?",
-   "acceptedAnswer":{"@type":"Answer","text":"Yes, with Pro. Commit a baseline JSON report from main and run geocheck-ci compare on the pull request. It fails when the score drops beyond the configured limit or when a new failure at or above the configured severity appears, and writes the diff as Markdown."}},
-  {"@type":"Question","name":"What happens when the audited site cannot be fetched?",
-   "acceptedAnswer":{"@type":"Answer","text":"The CLI exits 2, separately from a gate failure at exit 1, so a build that cannot reach the page is never reported as an SEO regression."}},
+  {"@type":"Question","name":"Can I gate a pull request on the change, not the score?",
+   "acceptedAnswer":{"@type":"Answer","text":"Yes, with Pro: commit a baseline JSON from main and run compare on the PR. It fails on a score drop beyond your limit or on a new failure at or above a severity you set, and writes the diff as Markdown for the PR comment."}},
+  {"@type":"Question","name":"What happens when a site cannot be fetched?",
+   "acceptedAnswer":{"@type":"Answer","text":"The CLI exits 2, separately from a gate failure (1). A build that cannot reach the page should not be reported as an SEO regression."}},
   {"@type":"Question","name":"Is there a free version I can run before installing anything?",
-   "acceptedAnswer":{"@type":"Answer","text":"Yes. GEO Check runs the same class of checks in the browser with no account, and a free agent skill on Agensi (affiliate link) lets an agent audit any URL. geocheck-ci is the version that runs on every deploy and fails the build when the score regresses."}}
+   "acceptedAnswer":{"@type":"Answer","text":"Yes. GEO Check runs the same class of checks in the browser, no account needed, and the free agent skill on Agensi (affiliate link) lets an agent audit any URL. geocheck-ci is the version that runs on every deploy and fails the build when the score regresses."}}
  ]}
 ]}
 </script>
@@ -615,6 +615,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
     L.push('    runs-on: ubuntu-latest');
     L.push('    steps:');
     L.push('      - uses: whdgus1021-png/geocheck-ci@v1');
+    L.push('        id: geo');
     L.push('        with:');
     L.push('          url: '+target);
     if(g) L.push('          fail-under: "'+g+'"');
@@ -622,13 +623,13 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
     if(!isSarif) L.push('          sarif: "false"');
     if(isSarif){
       L.push('      - uses: github/codeql-action/upload-sarif@v3');
-      L.push('        if: always()');
+      L.push("        if: always() && steps.geo.outputs.report != ''");
       L.push('        with:');
       L.push('          sarif_file: ${{ runner.temp }}/geocheck-ci/geocheck.sarif');
     }
     if(isPr){
       L.push('      - uses: marocchino/sticky-pull-request-comment@v2');
-      L.push("        if: always() && github.event_name == 'pull_request'");
+      L.push("        if: always() && github.event_name == 'pull_request' && steps.geo.outputs.report != ''");
       L.push('        with:');
       L.push('          path: ${{ runner.temp }}/geocheck-ci/geocheck.md');
     }
@@ -674,12 +675,25 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
   var tabs=[].slice.call(document.querySelectorAll('.samples [role="tab"]'));
   var panes=[].slice.call(document.querySelectorAll('.samples pre[id^="sample"]'));
   function show(name){
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-pane')===name?'true':'false'); });
+    tabs.forEach(function(t){
+      var on=t.getAttribute('data-pane')===name;
+      t.setAttribute('aria-selected', on?'true':'false');
+      t.setAttribute('tabindex', on?'0':'-1');
+    });
     panes.forEach(function(p){ p.hidden = p.getAttribute('data-pane')!==name; });
   }
-  tabs.forEach(function(t){
+  tabs.forEach(function(t,i){
     t.addEventListener('click',function(){ show(t.getAttribute('data-pane')); });
+    t.addEventListener('keydown',function(e){
+      var next=-1;
+      if(e.key==='ArrowRight') next=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft') next=(i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home') next=0;
+      else if(e.key==='End') next=tabs.length-1;
+      if(next!==-1){ e.preventDefault(); tabs[next].focus(); show(tabs[next].getAttribute('data-pane')); }
+    });
   });
+  show('cli');
   $('stCopy').addEventListener('click',function(){
     var visible=panes.filter(function(p){return !p.hidden;})[0];
     if(visible) copy(visible.textContent,this);

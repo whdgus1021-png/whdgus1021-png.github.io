@@ -64,48 +64,53 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What does GEO Check actually fetch?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Four public resources: the page HTML, /robots.txt, /llms.txt and /llms-full.txt. They are fetched by the browser tab, through a direct request first and public CORS relays only when the direct request is refused. Nothing is uploaded to a server of ours." }
+          "name": "What does the audit fetch, exactly?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Four public resources: the page HTML, /robots.txt, /llms.txt and /llms-full.txt. They are requested by this tab, direct first with public CORS relays only when the direct read is refused, and are not uploaded to any server of ours. There is no account and no cookie-based tracking." }
         },
         {
           "@type": "Question",
-          "name": "How are blocked crawlers scored?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Six agents that sit on the citation path are scored, out of 25 points: OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ClaudeBot and Claude-User. Training-only agents such as GPTBot, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Amazonbot and DuckAssistBot are reported but not scored, because they do not decide whether a page is cited today." }
+          "name": "Why are GPTBot and OAI-SearchBot scored differently?",
+          "acceptedAnswer": { "@type": "Answer", "text": "They are different tokens with different consequences. GPTBot collects training data; blocking it excludes you from future model training. OAI-SearchBot builds the ChatGPT search index and decides which pages can be cited; blocking it removes you from those answers today. The audit scores the six citation-path agents and reports the rest." }
         },
         {
           "@type": "Question",
-          "name": "Does a blocked GPTBot remove a site from ChatGPT answers?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not from ChatGPT Search citations, which come from OAI-SearchBot and on-demand fetches by ChatGPT-User. Blocking GPTBot excludes the site from future OpenAI training data instead. The audit separates the two so a site can make that trade-off deliberately." }
+          "name": "Does adding llms.txt improve citations?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is a proposed convention, not a ratified standard, and no engine guarantees it is read. What it reliably does is give crawlers and agents a short map of canonical pages with a one-line summary, removing ambiguity about what the site is and which page answers what. Low cost, low risk, and not a ranking lever on its own." }
         },
         {
           "@type": "Question",
-          "name": "Does llms.txt improve AI citations?",
-          "acceptedAnswer": { "@type": "Answer", "text": "llms.txt is a proposed convention, not a ratified standard, and no engine guarantees it is read. What it does reliably is give crawlers and agents a short map of canonical pages with a one-line summary, which removes ambiguity about what the site is. Treat it as a low-cost, low-risk signal, not a ranking lever." }
+          "name": "The URL audit says the site blocked the read. Now what?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the paste tabs. Open the page, view its source, and paste it with any robots.txt you have; the parser and the scoring are identical, and checks it cannot see are excluded from the denominator rather than counted as failures." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the competitor comparison work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Paste a second URL and both pages are read with the same rules, weights and parser, seconds apart, then compared on 17 signals: allowed crawlers, robots.txt, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph and canonical. Both pages are public and nothing is stored. The gap shows what a competitor does structurally that you do not; it is not a traffic or ranking estimate." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can any tool tell me whether ChatGPT will cite me?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not from outside. Citations depend on the question, the engine and the competing sources. What can be checked is whether the page is reachable, readable, quotable and attributable: the four steps the citation simulation walks for each engine, marking the first one the page fails." }
         },
         {
           "@type": "Question",
           "name": "Is the audit free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The full audit, score and fix list need no account. A paid toolkit provides the finished files the audit points to; nothing on the page requires a purchase to run a scan." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Score, findings and fix snippets need no account and no payment. The GEO Fix Kit is a paid download of the finished files the audit points to, for people who would rather not build them by hand." }
         },
         {
           "@type": "Question",
-          "name": "Can GEO Check compare my page against a competitor?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A second URL in the competitor field is audited with the same rules, weights and parser in the same run, and 17 signals are shown side by side: overall score, allowed crawlers, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph and canonical. It reads public pages only and reports what it measured, not a traffic estimate." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does the simulation tell me whether ChatGPT will cite me?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No, and neither can any tool working from outside. The simulation models four steps an answer engine takes — index reach, reading, passage extraction, attribution — and marks the first step the page fails, using the robots rules, parsed page and schema it just read. Whether a specific prompt cites a page depends on the question, the engine and the competing sources." }
-        },
-        {
-          "@type": "Question",
-          "name": "How is the 100-point score calculated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "25 points for crawler access, 20 for llms.txt and llms-full.txt, 30 for JSON-LD structured data and 25 for citation-ready page structure. A warning earns half its weight. Checks that cannot be evaluated — for example robots.txt in paste mode — leave the denominator with the score, so a skipped check neither helps nor hurts." }
+          "name": "Can I run these checks in CI instead of by hand?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. geocheck-ci is the same class of checks as a command-line tool and a GitHub Action: it audits a URL on every deploy, writes Markdown, JUnit and SARIF, and fails the build when robots.txt, llms.txt, JSON-LD or the server-rendered text regress. The CLI is free and MIT licensed." }
         },
         {
           "@type": "Question",
           "name": "Can I run GEO Check from an AI agent instead of the tab?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The same audit is published as a free agent skill on Agensi (affiliate link) — install it once and ask your agent to audit any URL. It uses the same rules and scoring as this page." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The same audit is published as a free agent skill on Agensi (affiliate link). Install it once and ask your agent to audit any URL. It uses the same rules and scoring as this page." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the score calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "25 points for crawler access, 20 for llms.txt and llms-full.txt, 30 for JSON-LD structured data and 25 for citation-ready structure. A warning earns half its weight; a check that could not be evaluated is removed from both sides of the fraction." }
         }
       ]
     }
@@ -115,7 +120,7 @@
 <style>
 :root{
   --bg:#fbfbfa; --paper:#ffffff; --soft:#f6f7f8; --soft2:#f1f3f4;
-  --ink:#0e1116; --ink2:#2c343b; --mut:#657079; --dim:#8b949c;
+  --ink:#0e1116; --ink2:#2c343b; --mut:#657079; --dim:#6d7480;
   --line:#e2e5e8; --line2:#eceff1;
   --pass:#0f7b4f; --warn:#8a5a00; --fail:#b42318; --info:#5b6670;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
@@ -124,6 +129,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#results,section.doc,.block[id]{scroll-margin-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 a{color:var(--ink);text-decoration:none}
@@ -205,7 +211,7 @@ button.ghost.sm{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padd
 #results{display:none;margin-top:30px}
 #results.on{display:block}
 .rhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.rhead .ttl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.rhead .ttl{margin:0;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
 .rhead .host{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);word-break:break-all}
 .rhead .meta{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--dim)}
 .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:2px 6px;color:var(--mut);white-space:nowrap}
@@ -341,11 +347,11 @@ pre.diff .ctx{display:block;color:var(--dim)}
 .next{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.next p{margin:0;font-size:12.5px;color:var(--mut)}
 .next a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
 .nxt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 4px}
-.nxt-c{border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:16px 16px 14px}
+.nxt-c{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:16px 16px 14px}
 .nxt-c .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
 .nxt-c h4{font-size:14.5px;line-height:1.35;margin:0 0 7px;color:var(--ink);letter-spacing:-.01em}
 .nxt-c p{font-size:13px;line-height:1.55;color:var(--ink2);margin:0 0 12px}
-.nxt-c a.go{display:inline-block;font-size:13px;font-weight:500;color:var(--paper);background:var(--ink);
+.nxt-c a.go{display:inline-block;align-self:flex-start;margin-top:auto;font-size:13px;font-weight:500;color:var(--paper);background:var(--ink);
   border-radius:4px;padding:7px 11px;text-decoration:none}
 .nxt-c a.go.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media (max-width:900px){.nxt{grid-template-columns:1fr}}
@@ -440,7 +446,7 @@ footer a{color:var(--mut)}
   <section class="hero">
     <p class="eyebrow">Site audit · runs in this tab · no account</p>
     <h1>Can an answer engine read, parse and cite this site?</h1>
-    <p class="lede">Enter a URL. GEO Check fetches four public files in your browser — the page HTML, <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code> — and scores what an assistant actually receives: which crawler agents your rules admit, whether a machine-readable map exists and is structured, which schema types parse, and whether the page contains a passage worth quoting.</p>
+    <p class="lede">Enter a URL. GEO Check fetches four public files in your browser (the page HTML, <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code>) and scores what an assistant actually receives: which crawler agents your rules admit, whether a machine-readable map exists and is structured, which schema types parse, and whether the page contains a passage worth quoting.</p>
     <p class="hint" style="margin-top:12px">Prefer the toolbar to the tab? The same checks ship as a browser add-on — <a href="https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc" target="_blank" rel="noopener">GEOCheck Inspector on Edge Add-ons</a> or <a href="https://addons.mozilla.org/firefox/addon/geocheck-inspector/" target="_blank" rel="noopener">on Firefox Add-ons</a>, free, active-tab only, nothing collected.</p>
   </section>
 
@@ -460,7 +466,7 @@ footer a{color:var(--mut)}
       <div class="inrow" style="margin-top:8px">
         <div class="grow"><label class="sr" for="cmp">Competitor URL, optional</label><input id="cmp" type="text" placeholder="Optional: a competitor URL to compare against" spellcheck="false" autocomplete="url"></div>
       </div>
-      <p class="hint">Reads four public files and nothing else: the page, <code>/robots.txt</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>. Direct first, then three public relays raced in parallel if the direct read is refused; a 10–12 second budget per request. Add a competitor URL to run the same checks on both pages and see the gap line by line. If a site blocks every route, the paste tabs score the same way.</p>
+      <p class="hint">Reads four public files and nothing else: the page, <code>/robots.txt</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>. Direct first, then four public relays raced in parallel if the direct read is refused; a 10–12 second budget per request. Add a competitor URL to run the same checks on both pages and see the gap line by line. If a site blocks every route, the paste tabs score the same way.</p>
     </div>
 
     <div class="pane" id="pane-html" role="tabpanel" aria-labelledby="tab-html" hidden>
@@ -482,7 +488,7 @@ footer a{color:var(--mut)}
 
   <section id="results" aria-live="polite">
     <div class="rhead">
-      <span class="ttl">Report</span>
+      <h2 class="ttl">Report</h2>
       <span class="host" id="resHost">—</span>
       <span class="meta"><span id="resStamp"></span><span class="chip" id="resStatus"></span></span>
     </div>
@@ -513,7 +519,7 @@ footer a{color:var(--mut)}
     <div class="block" id="simBlock">
       <h3><span class="bt">Citation path simulation</span><span class="bs" id="simNote"></span></h3>
       <div class="sim" id="simBody"></div>
-      <p class="cap">A simulation, not a live query. It maps the four steps an answer engine takes before it can name a page — index reach, read, passage extraction, attribution — and marks the first step the page fails. It does not ask ChatGPT or Perplexity anything; no tool can tell you from outside whether a specific prompt will cite you.</p>
+      <p class="cap">A simulation, not a live query. It maps the four steps an answer engine takes before it can name a page (index reach, read, passage extraction, attribution) and marks the first step the page fails. It does not ask ChatGPT or Perplexity anything; no tool can tell you from outside whether a specific prompt will cite you.</p>
     </div>
 
     <div class="block" id="planBlock">
@@ -525,27 +531,27 @@ footer a{color:var(--mut)}
     </div>
 
     <div class="block" id="nextSteps">
-      <h3><span class="bt">After the fixes: keep them, then do the rest of the site</span></h3>
+      <h3><span class="bt" id="nextStepsTitle">After the fixes: keep them, then do the rest of the site</span></h3>
       <div class="nxt">
         <div class="nxt-c">
           <p class="k">free · GitHub Action</p>
-          <h4>geocheck-ci — the same checks on every deploy</h4>
+          <h4>geocheck-ci: the same checks on every deploy</h4>
           <p>The next template change can undo everything above without anyone noticing. This runs the
-            same audit in the workflow and fails the build when the score regresses — 23 checks, 8 citation
+            same audit in the workflow and fails the build when the score regresses: 23 checks, 8 citation
             crawlers, SARIF for code scanning. Free and MIT; Pro adds the baseline diff. Listed on the
             <a href="https://github.com/marketplace/actions/geocheck-ci">GitHub Marketplace</a>.</p>
           <a class="go" href="/geocheck-ci/">Add the workflow →</a>
         </div>
         <div class="nxt-c">
           <p class="k">$29 · one-time files</p>
-          <h4>GEO Fix Kit — the pages you have not opened</h4>
+          <h4>GEO Fix Kit: the pages you have not opened</h4>
           <p>One URL is fixed. This generates llms.txt, robots additions and JSON-LD for a whole sitemap
             offline, with a checklist and a verifier for after the deploy. Solo $29, team $49.</p>
           <a class="go line" href="#kit">What is in the kit →</a>
         </div>
         <div class="nxt-c">
           <p class="k">free · agent skill</p>
-          <h4>GEO Check as an agent skill — on Agensi</h4>
+          <h4>GEO Check as an agent skill on Agensi</h4>
           <p>Install the same audit as a skill and ask your agent to score any URL. Free on Agensi
             (affiliate link).</p>
           <a class="go line" href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" target="_blank" rel="sponsored noopener noreferrer">Get the skill →</a>
@@ -594,13 +600,13 @@ footer a{color:var(--mut)}
     </div>
 
     <div class="block">
-      <h3><span class="bt">Patch preview — built from this page</span><span class="bs">copy · review · deploy</span></h3>
+      <h3><span class="bt">Patch preview: built from this page</span><span class="bs">copy · review · deploy</span></h3>
       <div class="snip">
-        <div class="sh"><span class="fn">robots.txt · diff</span><span class="d">what changes for the blocked agents on this path</span><button class="ghost sm cp" data-copy="snip-robots-diff" type="button">Copy</button></div>
+        <div class="sh"><span class="fn">robots.txt · diff</span><span class="d" id="robotsDiffDesc">what changes for the blocked agents on this path</span><button class="ghost sm cp" data-copy="snip-robots-diff" type="button">Copy</button></div>
         <pre class="diff" id="snip-robots-diff"></pre>
       </div>
       <div class="snip">
-        <div class="sh"><span class="fn">robots.txt · merge block</span><span class="d">paste under your existing groups, keep your sitemap line</span><button class="ghost sm cp" data-copy="snip-robots" type="button">Copy</button></div>
+        <div class="sh"><span class="fn">robots.txt · merge block</span><span class="d" id="robotsMergeDesc">paste under your existing groups, keep your sitemap line</span><button class="ghost sm cp" data-copy="snip-robots" type="button">Copy</button></div>
         <pre id="snip-robots"></pre>
       </div>
       <div class="snip">
@@ -648,7 +654,7 @@ footer a{color:var(--mut)}
       <div class="covrow"><div class="ck">25 pts<span>access</span></div><div class="ct"><b>Crawler permission.</b> <code>robots.txt</code> is parsed with group selection and longest-match precedence, then the decision for each of the six citation-path agents is reported with the directive and line number that produced it. A blocked agent removes the page from that assistant's answer pool, and that block is invisible in every rank tracker.</div></div>
       <div class="covrow"><div class="ck">20 pts<span>llms</span></div><div class="ct"><b>Machine-readable map.</b> Presence of <code>llms.txt</code> and <code>llms-full.txt</code>, then structure: an H1, a one-line blockquote summary, and at least two canonical links. Size, estimated tokens and link count are reported so an empty or oversized file is visible rather than merely present.</div></div>
       <div class="covrow"><div class="ck">30 pts<span>schema</span></div><div class="ct"><b>Structured facts.</b> Every <code>application/ld+json</code> block is parsed on its own; failures are listed with their index and error instead of being silently dropped. Detected types are inventoried, then weighed: Organization identity, a page-level type (WebPage, Product, Service, Article), FAQPage, Article typing where it is an article, and WebSite/BreadcrumbList.</div></div>
-      <div class="covrow"><div class="ck">25 pts<span>content</span></div><div class="ct"><b>Extractable answers.</b> Title and description length, canonical, Open Graph coverage, exactly one H1, and H2s phrased as the question a reader would type — the signals that mark a passage as an answer rather than a wall of prose.</div></div>
+      <div class="covrow"><div class="ck">25 pts<span>content</span></div><div class="ct"><b>Extractable answers.</b> Title and description length, canonical, Open Graph coverage, exactly one H1, and H2s phrased as the question a reader would type: the signals that mark a passage as an answer rather than a wall of prose.</div></div>
     </div>
   </section>
 
@@ -680,8 +686,8 @@ footer a{color:var(--mut)}
     <h2>Method and limits</h2>
     <dl class="dl">
       <div class="row"><dt>Robots evaluation</dt><dd>Groups are selected by the most specific matching <code>User-agent</code> token, falling back to <code>*</code>. Within the selected groups the longest matching path wins, and <code>Allow</code> wins a tie. Empty <code>Disallow:</code> means no restriction. <code>*</code> and <code>$</code> wildcards are honoured. The decision is reported for the audited path.</dd></div>
-      <div class="row"><dt>Not rendered</dt><dd>The raw HTML is parsed, not the rendered DOM. Content injected client-side after load is invisible to this audit — and to a crawler that does not execute scripts. Exception: when the page arrives through the Microlink relay, that relay's browser has already run the page's scripts, and the route column says <code>microlink</code>.</dd></div>
-      <div class="row"><dt>Cross-origin reads</dt><dd>A browser can only read another origin's file if that server allows it. When the direct read is refused, the public relays configured in this page are raced in parallel — AllOrigins, CodeTabs, cors.lol and Microlink — and whichever answers is named in the log. All of them are free shared services: they are rate-limited and some have started requiring a key, so a failed relay does not mean the file is missing, and a run can find no route at all. When that happens the page says so and offers the paste tabs, which score identically. Microlink returns a rendered DOM snapshot rather than the raw bytes, which the route column marks.</dd></div>
+      <div class="row"><dt>Not rendered</dt><dd>The raw HTML is parsed, not the rendered DOM. Content injected client-side after load is invisible to this audit, and to a crawler that does not execute scripts. Exception: when the page arrives through the Microlink relay, that relay's browser has already run the page's scripts, and the route column says <code>microlink</code>.</dd></div>
+      <div class="row"><dt>Cross-origin reads</dt><dd>A browser can only read another origin's file if that server allows it. When the direct read is refused, the public relays configured in this page are raced in parallel (AllOrigins, CodeTabs, cors.lol and Microlink) and whichever answers is named in the log. All of them are free shared services: they are rate-limited and some have started requiring a key, so a failed relay does not mean the file is missing, and a run can find no route at all. When that happens the page says so and offers the paste tabs, which score identically. Microlink returns a rendered DOM snapshot rather than the raw bytes, which the route column marks.</dd></div>
       <div class="row"><dt>Soft 404s</dt><dd>Many hosts answer a missing <code>/llms.txt</code> with the site's HTML and a 200. A response that parses as HTML is treated as absent, and the log says so.</dd></div>
       <div class="row"><dt>Scoring</dt><dd>Points per check are fixed and shown next to each finding. A warning earns half. Anything the run could not observe is excluded from both earned and available points, so a paste-mode audit compares fairly with a URL audit.</dd></div>
       <div class="row"><dt>What is not measured</dt><dd>Rank positions, click-through, freshness signals, internal linking depth, backlinks and actual citation frequency in each assistant. Those need per-query sampling, not a single fetch.</dd></div>
@@ -690,15 +696,15 @@ footer a{color:var(--mut)}
 
   <section class="doc" id="faq">
     <h2>Questions</h2>
-    <details class="faq" open><summary>What does the audit fetch, exactly?</summary><p>Four public resources: the page HTML, <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code>. They are requested by this tab — direct first, then public CORS relays if the direct read is refused — and are not uploaded to any server of ours. There is no account and no cookie-based tracking.</p></details>
+    <details class="faq" open><summary>What does the audit fetch, exactly?</summary><p>Four public resources: the page HTML, <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code>. They are requested by this tab, direct first with public CORS relays only when the direct read is refused, and are not uploaded to any server of ours. There is no account and no cookie-based tracking.</p></details>
     <details class="faq"><summary>Why are GPTBot and OAI-SearchBot scored differently?</summary><p>They are different tokens with different consequences. GPTBot collects training data; blocking it excludes you from future model training. OAI-SearchBot builds the ChatGPT search index and decides which pages can be cited; blocking it removes you from those answers today. The audit scores the six citation-path agents and reports the rest.</p></details>
-    <details class="faq"><summary>Does adding llms.txt improve citations?</summary><p>It is a proposed convention, not a ratified standard, and no engine guarantees it is read. What it reliably does is give crawlers and agents a short map of canonical pages with a one-line summary, removing ambiguity about what the site is and which page answers what. Low cost, low risk — not a ranking lever on its own.</p></details>
+    <details class="faq"><summary>Does adding llms.txt improve citations?</summary><p>It is a proposed convention, not a ratified standard, and no engine guarantees it is read. What it reliably does is give crawlers and agents a short map of canonical pages with a one-line summary, removing ambiguity about what the site is and which page answers what. Low cost, low risk, and not a ranking lever on its own.</p></details>
     <details class="faq"><summary>The URL audit says the site blocked the read. Now what?</summary><p>Use the paste tabs. Open the page, view its source, and paste it with any robots.txt you have; the parser and the scoring are identical, and checks it cannot see are excluded from the denominator rather than counted as failures.</p></details>
-    <details class="faq"><summary>How does the competitor comparison work?</summary><p>Paste a second URL and both pages are read with the same rules, weights and parser, seconds apart, then compared on 17 signals: allowed crawlers, robots.txt, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph and canonical. Both pages are public and nothing is stored. The gap shows what a competitor does structurally that you do not — it is not a traffic or ranking estimate.</p></details>
-    <details class="faq"><summary>Can any tool tell me whether ChatGPT will cite me?</summary><p>Not from outside. Citations depend on the question, the engine and the competing sources. What can be checked is whether the page is reachable, readable, quotable and attributable — the four steps the citation simulation walks for each engine, marking the first one the page fails.</p></details>
-    <details class="faq"><summary>Is the audit free?</summary><p>Yes — score, findings and fix snippets need no account and no payment. The GEO Fix Kit is a paid download of the finished files the audit points to, for people who would rather not build them by hand.</p></details>
-    <details class="faq"><summary>Can I run these checks in CI instead of by hand?</summary><p>Yes — <a href="/geocheck-ci/">geocheck-ci</a> is the same class of checks as a command-line tool and a GitHub Action: it audits a URL on every deploy, writes Markdown, JUnit and SARIF, and fails the build when robots.txt, llms.txt, JSON-LD or the server-rendered text regress. The CLI is free and MIT licensed.</p></details>
-    <details class="faq"><summary>Can I run GEO Check from an AI agent instead of the tab?</summary><p>Yes. The same audit is published as a free agent skill on Agensi (<a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" rel="sponsored noopener noreferrer">affiliate link</a>) — install it once and ask your agent to audit any URL. It uses the same rules and scoring as this page.</p></details>
+    <details class="faq"><summary>How does the competitor comparison work?</summary><p>Paste a second URL and both pages are read with the same rules, weights and parser, seconds apart, then compared on 17 signals: allowed crawlers, robots.txt, llms.txt size and links, llms-full.txt, schema blocks and types, publisher identity, FAQ markup, question headings, body words, internal links, title and description fit, Open Graph and canonical. Both pages are public and nothing is stored. The gap shows what a competitor does structurally that you do not; it is not a traffic or ranking estimate.</p></details>
+    <details class="faq"><summary>Can any tool tell me whether ChatGPT will cite me?</summary><p>Not from outside. Citations depend on the question, the engine and the competing sources. What can be checked is whether the page is reachable, readable, quotable and attributable: the four steps the citation simulation walks for each engine, marking the first one the page fails.</p></details>
+    <details class="faq"><summary>Is the audit free?</summary><p>Yes. Score, findings and fix snippets need no account and no payment. The GEO Fix Kit is a paid download of the finished files the audit points to, for people who would rather not build them by hand.</p></details>
+    <details class="faq"><summary>Can I run these checks in CI instead of by hand?</summary><p>Yes. <a href="/geocheck-ci/">geocheck-ci</a> is the same class of checks as a command-line tool and a GitHub Action: it audits a URL on every deploy, writes Markdown, JUnit and SARIF, and fails the build when robots.txt, llms.txt, JSON-LD or the server-rendered text regress. The CLI is free and MIT licensed.</p></details>
+    <details class="faq"><summary>Can I run GEO Check from an AI agent instead of the tab?</summary><p>Yes. The same audit is published as a free agent skill on Agensi (<a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" rel="sponsored noopener noreferrer">affiliate link</a>). Install it once and ask your agent to audit any URL. It uses the same rules and scoring as this page.</p></details>
     <details class="faq"><summary>How is the score calculated?</summary><p>25 points for crawler access, 20 for llms.txt and llms-full.txt, 30 for JSON-LD structured data and 25 for citation-ready structure. A warning earns half its weight; a check that could not be evaluated is removed from both sides of the fraction.</p></details>
   </section>
 </main>
@@ -957,6 +963,19 @@ function botDecision(groups,agent,path){
 }
 
 /* ---------------- HTML parsing ---------------- */
+/* A heading counts as question-form only when it reads like a question: it ends
+   with a question mark (or a Korean interrogative ending), or opens with an
+   auxiliary verb followed by a subject ("Is the audit free"). Statement
+   headings that merely start with what/how ("What is in the studio",
+   "How they fit together") do not count. */
+function isQuestion(t){
+  t=(t||"").replace(/\s+/g," ").trim();
+  if(!t) return false;
+  if(/[?\uff1f]\s*$/.test(t)) return true;
+  if(/(까요|나요|인가요|일까요|할까요|될까요|있나요|없나요|어때요|무엇인가요|어떤가요)\s*$/.test(t)) return true;
+  if(/^(is|are|am|was|were|do|does|did|can|could|should|will|would|has|have|had|may|might|must)\s+(it|this|that|these|those|the|a|an|i|we|you|they|he|she|there|my|our|your|their|its|any|each|every|one|two|some)\b/i.test(t)) return true;
+  return false;
+}
 function parseHtml(html,origin){
   var doc=new DOMParser().parseFromString(html||"","text/html");
   function meta(name){
@@ -965,8 +984,7 @@ function parseHtml(html,origin){
   }
   var h1s=[].slice.call(doc.querySelectorAll("h1")).map(function(h){return h.textContent.replace(/\s+/g," ").trim();}).filter(Boolean);
   var h2s=[].slice.call(doc.querySelectorAll("h2")).map(function(h){return h.textContent.replace(/\s+/g," ").trim();}).filter(Boolean);
-  var qWords=/^(how|what|why|when|where|which|who|is|are|can|could|do|does|should|will|was|were|왜|어떻게|무엇|언제|어디|누가|얼마|어떤|가능한가|있나요|되나요)\b/i;
-  var questionH2=h2s.filter(function(t){ return /\?\s*$/.test(t) || qWords.test(t); });
+  var questionH2=h2s.filter(isQuestion);
 
   var types={}, blocks=[].slice.call(doc.querySelectorAll('script[type="application/ld+json"]')), blockReports=[], invalid=0;
   function walk(node,depth){
@@ -1008,6 +1026,32 @@ function parseHtml(html,origin){
   };
   var microdata=doc.querySelectorAll("[itemtype]").length;
 
+  function linkDesc(a){
+    /* Text that tells a reader what this link leads to: the surrounding paragraph,
+       or the nearest paragraph in the same card or list item. */
+    function ownText(el){
+      if(!el) return "";
+      var c=el.cloneNode(true);
+      [].slice.call(c.querySelectorAll("a,button,script,style")).forEach(function(x){ x.remove(); });
+      return (c.textContent||"").replace(/\s+/g," ").trim();
+    }
+    var t="", own=a.closest("p,li,td,dd");
+    if(own) t=ownText(own);
+    for(var hop=0, box=a.parentElement; hop<4 && box && t.length<25; hop++, box=box.parentElement){
+      var ps=box.querySelectorAll("p");
+      for(var i=0;i<ps.length;i++){
+        if(ps[i].contains(a)) continue;
+        var pt=ownText(ps[i]);
+        if(pt.length>=25){ t=pt; break; }
+      }
+    }
+    if(t.length<25) return "";
+    if(t.length>140){
+      var cut=t.slice(0,140), dot=cut.lastIndexOf(". ");
+      t=(dot>60?cut.slice(0,dot+1):cut.replace(/\s+\S*$/,"")+"…");
+    }
+    return t;
+  }
   var seen={}, internal=[], external=[];
   [].slice.call(doc.querySelectorAll("a[href]")).forEach(function(a){
     var href=a.getAttribute("href")||"";
@@ -1018,7 +1062,7 @@ function parseHtml(html,origin){
     if(/^\//.test(href) && href==="/") { /* keep */ }
     seen[href]=1;
     var isInternal=href.charAt(0)==="/" || (origin && href.indexOf(origin)===0);
-    (isInternal?internal:external).push({href:href,label:label});
+    (isInternal?internal:external).push({href:href,label:label,desc:linkDesc(a)});
   });
 
   var faq=[];
@@ -1026,7 +1070,7 @@ function parseHtml(html,origin){
     if(faq.length>=6) return;
     var qt=(h.textContent||"").replace(/\s+/g," ").trim();
     if(!qt || qt.length>180) return;
-    if(!(/\?\s*$/.test(qt) || qWords.test(qt))) return;
+    if(!isQuestion(qt)) return;
     var sib=h.nextElementSibling, answer="";
     while(sib && !answer){
       if(/^(P|LI|BLOCKQUOTE|DD)$/.test(sib.tagName)) answer=(sib.textContent||"").replace(/\s+/g," ").trim();
@@ -1087,7 +1131,7 @@ function buildChecks(){
       detail:(S.mode==="paste"?
         "No robots.txt was pasted, so crawler access is left out of both earned and available points rather than counted as a failure.":
         "The file did not load in this browser (network, cross-origin refusal or server error), so crawler access is left out of both earned and available points instead of being counted as a failure."),
-      fix:"Open <code>/robots.txt</code> in a tab and switch to “Paste robots.txt” — the matching logic and weights are identical."}));
+      fix:"Open <code>/robots.txt</code> in a tab and switch to “Paste robots.txt”. The matching logic and weights are identical."}));
   } else {
     if(S.robots.state==="missing"){
       out.push(check({cat:"access",w:0,sev:"pass",title:"No robots.txt present",
@@ -1112,7 +1156,7 @@ function buildChecks(){
             ? "Line "+r.rule.line+" (<code>"+r.rule.type+": "+esc(r.rule.path)+"</code>) is the longest match for <code>"+esc(S.path)+"</code> and it allows."
             : (S.robots.state==="missing" ? "No rules exist; allowed by default."
               : "No directive in the "+(r.scope==="agent"?"agent group":"wildcard group")+" applies to <code>"+esc(S.path)+"</code>; allowed by default."))
-            + (r.partial?" Other paths in the same group are restricted — check that your money pages are not among them.":""),
+            + (r.partial?" Other paths in the same group are restricted; check that your money pages are not among them.":""),
           fix:r.partial?"Review the restricted paths and narrow them if a money page is covered.":""})));
       }
     });
@@ -1160,7 +1204,7 @@ function buildChecks(){
       title:!found?"Links cannot be checked":(linkCount+" canonical links"),
       detail:!found?"Nothing to evaluate without the file."
         :(linkCount>=2?"Linked pages found; agents know where to read next."
-          :"Fewer than two linked pages — the map is effectively empty."),
+          :"Fewer than two linked pages: the map is effectively empty."),
       fix:!found?"":"List 5–15 key pages, most important first, with a one-line description each."}));
 
     var fullFound=S.llmsFull.state==="found" && !!(S.llmsFull.text||"").trim();
@@ -1188,14 +1232,14 @@ function buildChecks(){
     out.push(check({cat:"schema",w:8,sev:any?"pass":"fail",
       title:any?"Structured data present":"No structured data",
       detail:any
-        ? p.jsonldBlocks+" JSON-LD block(s)"+(p.invalidJsonLd?", "+p.invalidJsonLd+" did not parse":"")+(p.microdata?", "+p.microdata+" microdata item(s)":"")+(typeList.length?" — types: "+esc(typeList.slice(0,8).join(", "))+(typeList.length>8?" +"+(typeList.length-8):""):"")
+        ? p.jsonldBlocks+" JSON-LD block(s)"+(p.invalidJsonLd?", "+p.invalidJsonLd+" did not parse":"")+(p.microdata?", "+p.microdata+" microdata item(s)":"")+(typeList.length?" · types: "+esc(typeList.slice(0,8).join(", "))+(typeList.length>8?" +"+(typeList.length-8):""):"")
         : "No JSON-LD or microdata found, so assistants have only prose to interpret.",
       fix:any?"":"Start with the Organization block below, then add FAQPage to any page that answers questions."}));
 
     var orgPass=p.hasType(["organization","localbusiness","corporation","person"]);
     out.push(check({cat:"schema",w:6,sev:orgPass?"pass":"fail",
       title:"Publisher identity",
-      detail:orgPass?"The page declares who publishes it.":"No Organization, LocalBusiness or Person markup — an engine cannot confirm the publisher behind the claim.",
+      detail:orgPass?"The page declares who publishes it.":"No Organization, LocalBusiness or Person markup, so an engine cannot confirm the publisher behind the claim.",
       fix:orgPass?"":"Add name, url, logo and sameAs (profile URLs) to an Organization block."}));
     var prodPass=p.hasType(["product","service","softwareapplication","offer","course","book","article","blogposting","newsarticle"]);
     out.push(check({cat:"schema",w:5,sev:prodPass?"pass":"warn",
@@ -1205,7 +1249,7 @@ function buildChecks(){
     var faqPass=p.hasType(["faqpage","qapage","howto"]);
     out.push(check({cat:"schema",w:5,sev:faqPass?"pass":"warn",
       title:"FAQ / Q&A markup",
-      detail:faqPass?"Question-answer pairs are machine readable — the highest-yield shape for quotation.":"No FAQPage or QAPage markup.",
+      detail:faqPass?"Question-answer pairs are machine readable, the highest-yield shape for quotation.":"No FAQPage or QAPage markup.",
       fix:faqPass?"":"Wrap the questions the page already answers in prose with FAQPage."}));
     var pagePass=p.hasType(["article","newsarticle","blogposting","techarticle","report","howto","product","softwareapplication","softwaresourcecode","webpage","faqpage","course","book","review","collectionpage","itemlist","dataset"]);
     var artPass=p.hasType(["article","blogposting","newsarticle","techarticle"]);
@@ -1363,7 +1407,7 @@ function compareRows(a,b){
   add({name:"FAQ / Q&A markup", w:3, av:ap?(ap.hasFaq?1:0):null, bv:bp?(bp.hasFaq?1:0):null,
     al:ap?(ap.hasFaq?"yes":"no"):"—", bl:bp?(bp.hasFaq?"yes":"no"):"—"});
   add({name:"Question-form headings", w:2, av:ap?ap.q:null, bv:bp?bp.q:null, al:ap?String(ap.q):"—", bl:bp?String(bp.q):"—", u:"headings"});
-  add({name:"Body words", w:1, av:ap?ap.words:null, bv:bp?bp.words:null, al:ap?String(ap.words):"—", bl:bp?String(bp.words):"—", fd:function(d){ return " by "+d.toLocaleString()+" words"; }});
+  add({name:"Body words", w:1, av:ap?ap.words:null, bv:bp?bp.words:null, al:ap?String(ap.words):"—", bl:bp?String(bp.words):"—", fd:function(d){ return " by "+d.toLocaleString()+" word"+(d===1?"":"s"); }});
   add({name:"Internal links", w:1, av:ap?ap.internal:null, bv:bp?bp.internal:null, al:ap?String(ap.internal):"—", bl:bp?String(bp.internal):"—", u:"links"});
   add({name:"Title length on spec", w:1, av:ap?(ap.title.length>=15&&ap.title.length<=70?1:0):null,
     bv:bp?(bp.title.length>=15&&bp.title.length<=70?1:0):null,
@@ -1411,7 +1455,8 @@ function simulate(rec){
     ];
     var stopped=null;
     stages.forEach(function(s){ if(!stopped && s.st==="fail") stopped=s; });
-    var unknown=stages.filter(function(s){ return s.st==="unknown"; }).length;
+    var unknownIds=stages.filter(function(s){ return s.st==="unknown"; }).map(function(s){ return s.id; });
+    var unknown=unknownIds.length;
     var warns=stages.filter(function(s){ return s.st==="warn"; }).length;
     var verdict = stopped ? "Stops at "+stopped.id : (unknown?"Unknown":(warns?"At risk":"Clear"));
     var why="";
@@ -1427,7 +1472,11 @@ function simulate(rec){
         why="Nothing marks the publisher (Organization/LocalBusiness), the canonical URL or an article date, so an engine cannot attribute the claim.";
       }
     } else if(unknown){
-      why="robots.txt could not be read here, so the index-reach step is unproven. Open /robots.txt in a tab or paste it.";
+      if(unknownIds.indexOf("reach")!==-1){
+        why="robots.txt could not be read here, so the index-reach step is unproven. Open /robots.txt in a tab or paste it.";
+      } else {
+        why="The robots rules open the index-reach step, but the page HTML was not read in this mode, so the read, extract and attribute steps are unproven. Score the page in the “Paste HTML” tab to test steps 2–4.";
+      }
     } else if(warns){
       why="Every step opens, but "+(warns===1?"one stage is thin":"two stages are thin")+" — closing the warnings above raises the chance an extractor keeps the passage.";
     } else {
@@ -1486,7 +1535,7 @@ function render(){
   $("grade").textContent=g.g;
   $("grade").style.color=g.c;
   $("scorePts").textContent=res.earned+" / "+res.possible+" pts";
-  $("scoreScale").textContent="/"+res.possible;
+  $("scoreScale").textContent="/100";
   $("verdict").textContent=(res.possible<100?("Partial audit: "+res.possible+" of the 100 points were observable in this mode ("+(100-res.possible)+" excluded), so the grade reflects only what was read. "):"")+g.line;
 
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1520,7 +1569,7 @@ function render(){
   /* fetch log */
   var ft=$("fetchTbl").querySelector("tbody"); ft.innerHTML="";
   if(!S.fetchLog.length){
-    ft.innerHTML='<tr><td colspan="6" style="color:var(--dim)">No network requests — paste mode.</td></tr>';
+    ft.innerHTML='<tr><td colspan="6" style="color:var(--dim)">No network requests (paste mode).</td></tr>';
   } else {
     S.fetchLog.forEach(function(f){
       var cls,statLabel;
@@ -1662,7 +1711,11 @@ function renderCompare(){
       if(typeof r.av!=="number"||typeof r.bv!=="number") return "";
       var d=Math.abs(r.av-r.bv);
       if(r.fd) return r.fd(d);
-      if(r.u) return " by "+(Math.round(d*10)/10)+" "+r.u;
+      if(r.u){
+        var n=Math.round(d*10)/10, unit=r.u;
+        if(n===1 && /s$/.test(unit)) unit=unit.replace(/s$/,"");
+        return " by "+n+" "+unit;
+      }
       return "";
     }
     if(r.verdict==="you"){ gap="you lead"+delta(); cls="win"; }
@@ -1745,6 +1798,10 @@ function renderPlan(){
   $("nextLine").textContent=items.length>6
     ? ("The remaining "+(items.length-6)+" items are smaller. Doing them by hand across one page is fine; across a sitemap it is not — that gap is what the kit fills.")
     : (items.length ? "Everything on this page is reachable by hand. Re-run the audit after deploying to confirm each point landed." : "No mechanical work is left on this page.");
+  var titleEl=$("nextStepsTitle");
+  if(titleEl) titleEl.textContent=items.length
+    ? "After the fixes: keep them, then do the rest of the site"
+    : "Nothing to fix on this page: keep it that way, then cover the rest of the site";
 }
 
 /* ---------------- patch preview ---------------- */
@@ -1764,27 +1821,33 @@ function buildPatches(){
   if(!desc) desc="One sentence on what this site offers and who it is for.";
   if(desc.length>220) desc=desc.slice(0,217).trim()+"…";
   var blocked=S.matrix.filter(function(r){ return r.scored && r.decision==="deny"; });
+  var hasRules=S.robots.state==="found";
+  /* When robots.txt is already served and nothing is blocked on this path, the diff
+     is empty: the explicit allow block below is only an optional way to write the
+     permission down, so it is shown in the merge block with its own caption. */
+  var needAdd=blocked.length>0 || !hasRules;
 
   /* robots diff */
   var lines=[];
   lines.push({c:"ctx",t:"# "+host+" · path "+path});
-  if(S.robots.state==="found"){
+  if(hasRules){
     lines.push({c:"ctx",t:"# current robots.txt, "+S.robots.text.split(/\r?\n/).length+" lines"});
     if(blocked.length){
       blocked.forEach(function(r){
         lines.push({c:"del",t:"- User-agent: "+r.name});
-        lines.push({c:"del",t:"- "+r.rule.type+": "+r.rule.path+"   (line "+r.rule.line+") — blocks this path"});
+        lines.push({c:"del",t:"- "+r.rule.type+": "+r.rule.path+"   (line "+r.rule.line+") · blocks this path"});
       });
     } else {
-      lines.push({c:"ctx",t:"# no scored agent is blocked on this path; nothing to remove"});
+      lines.push({c:"ctx",t:"# no scored agent is blocked on this path · no change required"});
     }
   } else if(S.robots.state==="missing"){
     lines.push({c:"ctx",t:"# no robots.txt is served; every agent is allowed by default"});
     lines.push({c:"ctx",t:"# adding the block below makes that intent explicit and survives template changes"});
   } else {
     lines.push({c:"ctx",t:"# robots.txt was not read here ("+robotsLabel(S.robots.state)+")"});
+    lines.push({c:"ctx",t:"# the block below is a safe starting point for the six citation-path agents"});
   }
-  var allowAgents=blocked.length?blocked.map(function(r){ return r.name; }):AGENTS.map(function(a){ return a.name; });
+  var allowAgents=blocked.length?blocked.map(function(r){ return r.name; }):(needAdd?AGENTS.map(function(a){ return a.name; }):[]);
   allowAgents.forEach(function(n){
     lines.push({c:"add",t:"+ User-agent: "+n});
     lines.push({c:"add",t:"+ Allow: /"});
@@ -1792,14 +1855,32 @@ function buildPatches(){
   });
   var diffHtml=lines.map(function(l){ return '<span class="'+l.c+'">'+esc(l.t)+"</span>"; }).join("");
   $("snip-robots-diff").innerHTML=diffHtml;
+  var diffDesc=$("robotsDiffDesc");
+  if(diffDesc){
+    diffDesc.textContent=blocked.length
+      ? "what changes for the blocked agents on this path"
+      : (hasRules ? "no scored agent is blocked on this path · no change required"
+        : (S.robots.state==="missing" ? "adds an explicit allow block for the six citation-path agents" : "starting block for the six citation-path agents (robots.txt was not read)"));
+  }
 
   /* robots merge block */
-  var merge=["# AI search crawlers — merges under your existing groups",
-    "# keep every Sitemap: and existing rule; do not replace the file"];
+  var merge=(hasRules && !blocked.length)
+    ? ["# AI search crawlers · optional explicit allow block",
+       "# Your robots.txt already lets these agents in on this path, so nothing here is required.",
+       "# Keep it only if you want the permission written down; merge it under your existing groups",
+       "# and keep every Sitemap: and existing rule."]
+    : ["# AI search crawlers · merges under your existing groups",
+       "# keep every Sitemap: and existing rule; do not replace the file"];
   var mergeAgents=blocked.length?blocked.map(function(r){ return r.name; }):AGENTS.map(function(a){ return a.name; });
   mergeAgents.forEach(function(n){ merge.push("","User-agent: "+n,"Allow: /"); });
   merge.push("","Sitemap: "+base+"/sitemap.xml","");
   $("snip-robots").textContent=merge.join("\n");
+  var mergeDesc=$("robotsMergeDesc");
+  if(mergeDesc){
+    mergeDesc.textContent=(hasRules && !blocked.length)
+      ? "optional: explicit allow block · your file already allows these agents on this path"
+      : "paste under your existing groups, keep your sitemap line";
+  }
 
   /* llms.txt from this page */
   var internal=(p&&p.links?p.links:[]).filter(function(l){
@@ -1811,10 +1892,18 @@ function buildPatches(){
   var L=["# "+name,"","> "+desc,""];
   L.push("## Key pages");
   if(internal.length){
+    var usedDesc={};
     internal.forEach(function(l){
       var abs;
       try{ abs=new URL(l.href,base+(path==="/"?"/":path)).href; }catch(e){ abs=base+"/"; }
-      L.push("- ["+l.label.replace(/[.\s]+$/,"")+"]("+abs+"): "+((p&&p.h1s[0])?p.h1s[0].slice(0,80):"what this page answers"));
+      var label=String(l.label||"").replace(/[\s→←↑↓»›>·]+$/,"").replace(/[\s.]+$/,"").trim();
+      if(!label) label=abs;
+      /* Each link gets its own one-line note only when the page has one for it;
+         a description repeated across links is left out rather than copied. */
+      var d=(l.desc||"").trim();
+      if(d && usedDesc[d]) d="";
+      if(d) usedDesc[d]=1;
+      L.push("- ["+label+"]("+abs+")"+(d?": "+d:""));
     });
   } else {
     L.push("- [Home]("+base+"/): what this site offers");
@@ -1851,15 +1940,15 @@ function buildPatches(){
       return {"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}};
     })});
   }
-  var out=graph.length?JSON.stringify({"@context":"https://schema.org","@graph":graph},null,2):"// Nothing to add: Organization, WebSite, BreadcrumbList and FAQPage are already on this page.\n";
-  $("snip-jsonld").textContent=out+"\n";
-
   var added=graph.map(function(g){ return g["@type"]; });
   var skipped=[];
   if(has("Organization")) skipped.push("Organization");
   if(has("WebSite")) skipped.push("WebSite");
-  if(has("BreadcrumbList")) skipped.push("BreadcrumbList");
+  if(has("BreadcrumbList") && path!=="/") skipped.push("BreadcrumbList");
   if(p&&p.faq&&p.faq.length&&has("FAQPage")) skipped.push("FAQPage");
+  var out=graph.length?JSON.stringify({"@context":"https://schema.org","@graph":graph},null,2)
+    :("// Nothing to add: "+(skipped.length?skipped.join(", ")+(skipped.length===1?" is":" are")+" already on this page.":"the required types are already on this page.")+"\n");
+  $("snip-jsonld").textContent=out+"\n";
   $("artNote").innerHTML="<span><b>Adds</b> "+(added.length?esc(added.join(", ")):"nothing")+
     (skipped.length?" &nbsp; <b>Keeps</b> "+esc(skipped.join(", "))+" already on the page":"")+
     " &nbsp; <b>From</b> this page's title, description, links and question headings"+
@@ -2313,6 +2402,11 @@ $("copySummary").addEventListener("click",function(){
 
 /* deep link */
 try{
+  if(window.matchMedia&&window.matchMedia("(max-width:560px)").matches){
+    var mUrl=$("url"), mCmp=$("cmp");
+    if(mUrl) mUrl.placeholder="example.com";
+    if(mCmp) mCmp.placeholder="competitor URL (optional)";
+  }
   var qp=new URLSearchParams(location.search);
   var pre=qp.get("url");
   var prec=qp.get("cmp");
