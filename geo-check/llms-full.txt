@@ -101,6 +101,6 @@ the full report; the add-on is the two-click version for pages you are already r
 ## 8. Agent skill (Agensi)
 
 The same audit is also published as a free installable agent skill on Agensi (affiliate link):
-https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit — install it once
+https://www.agensi.io/r/OPSSTACKLAB?to=/skills/search-readiness-audit-for-small-sites — install it once
 and ask your agent to audit any URL. The skill is free to install; the audit rules and scoring are
 the same as this page.

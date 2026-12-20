@@ -554,7 +554,7 @@ footer a{color:var(--mut)}
           <h4>GEO Check as an agent skill on Agensi</h4>
           <p>Install the same audit as a skill and ask your agent to score any URL. Free on Agensi
             (affiliate link).</p>
-          <a class="go line" href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" target="_blank" rel="sponsored noopener noreferrer">Get the skill →</a>
+          <a class="go line" href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/search-readiness-audit-for-small-sites" target="_blank" rel="sponsored noopener noreferrer">Get the skill →</a>
         </div>
       </div>
     </div>
@@ -704,7 +704,7 @@ footer a{color:var(--mut)}
     <details class="faq"><summary>Can any tool tell me whether ChatGPT will cite me?</summary><p>Not from outside. Citations depend on the question, the engine and the competing sources. What can be checked is whether the page is reachable, readable, quotable and attributable: the four steps the citation simulation walks for each engine, marking the first one the page fails.</p></details>
     <details class="faq"><summary>Is the audit free?</summary><p>Yes. Score, findings and fix snippets need no account and no payment. The GEO Fix Kit is a paid download of the finished files the audit points to, for people who would rather not build them by hand.</p></details>
     <details class="faq"><summary>Can I run these checks in CI instead of by hand?</summary><p>Yes. <a href="/geocheck-ci/">geocheck-ci</a> is the same class of checks as a command-line tool and a GitHub Action: it audits a URL on every deploy, writes Markdown, JUnit and SARIF, and fails the build when robots.txt, llms.txt, JSON-LD or the server-rendered text regress. The CLI is free and MIT licensed.</p></details>
-    <details class="faq"><summary>Can I run GEO Check from an AI agent instead of the tab?</summary><p>Yes. The same audit is published as a free agent skill on Agensi (<a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/geocheck-ai-search-readiness-audit" rel="sponsored noopener noreferrer">affiliate link</a>). Install it once and ask your agent to audit any URL. It uses the same rules and scoring as this page.</p></details>
+    <details class="faq"><summary>Can I run GEO Check from an AI agent instead of the tab?</summary><p>Yes. The same audit is published as a free agent skill on Agensi (<a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/search-readiness-audit-for-small-sites" rel="sponsored noopener noreferrer">affiliate link</a>). Install it once and ask your agent to audit any URL. It uses the same rules and scoring as this page.</p></details>
     <details class="faq"><summary>How is the score calculated?</summary><p>25 points for crawler access, 20 for llms.txt and llms-full.txt, 30 for JSON-LD structured data and 25 for citation-ready structure. A warning earns half its weight; a check that could not be evaluated is removed from both sides of the fraction.</p></details>
   </section>
 </main>
