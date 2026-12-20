@@ -1,0 +1,33 @@
+# 샘플 진단 리포트 — 부산 웹에이전시 홈페이지 10개 항목 점검 (Sample report)
+
+> 무료 체크리스트 10개 항목을 실제 공개 홈페이지(lifed.kr)에 적용한 예시 리포트. 2026-12-20에 공개된 페이지와 소스만 직접 확인한 휴리스틱 결과이며, geocheck-ci 자동 검사는 실행하지 않았고 점수는 없습니다.
+
+- URL: https://whdgus1021-png.github.io/sample-report/
+- 운영: OpsStack Lab (독립 스튜디오)
+- 확인일: 2026-12-20
+- 대상: lifed.kr (부산 웹에이전시 LIFE DESIGN) 공개 홈페이지
+- 방법: 공개 페이지 HTML·robots.txt·sitemap.xml·JSON-LD 직접 확인. geocheck-ci 미실행, 점수 없음.
+
+## 확인된 통과 항목 (4개)
+1. AI 검색 크롤러가 들어올 수 있는가 — robots.txt `User-agent: *` 아래 `Allow: /`, 주요 AI 검색 크롤러 차단 없음
+3. XML 사이트맵이 있는가 — `/sitemap.xml` 응답 200, URL 19개, robots.txt에 `Sitemap:` 줄
+4. 구조화 데이터(JSON-LD)가 있는가 — JSON-LD 파싱 성공, 10개 유형(Organization·ProfessionalService·WebSite·WebPage·City·Country·ContactPoint·Offer·Service·ImageObject)
+6. 소제목 첫 2~3문장에 답이 있는가 — 각 H2 아래 첫 문단의 답변 구조 확인
+
+## 보완 항목 (2개)
+8. 저자와 사업자 정보가 보이는가 — 사업자등록번호·대표자·주소가 페이지에 텍스트로 보이지 않음
+10. 주요 페이지가 최신인가 — sitemap.xml 19개 URL의 lastmod가 모두 2026-10-22
+
+## 확인 범위와 한계
+- geocheck-ci 자동 검사는 실행하지 않았고 100점 같은 점수도 없습니다.
+- 방화벽·CDN 로그처럼 공개 페이지에서 볼 수 없는 정보는 확인하지 않았습니다.
+- `/llms.txt`는 응답하지 않았으나 체크리스트의 선택 항목입니다.
+- 나머지 항목은 이번 샘플에서 별도 판정하지 않았습니다. 확인일 이후 사이트가 바뀌었을 수 있습니다.
+
+## 관련 링크
+- 무료 체크리스트(10개 항목): https://whdgus1021-png.github.io/site-checklist/
+- GEO Check 무료 자동 진단: https://whdgus1021-png.github.io/geo-check/
+- 문의: https://whdgus1021-png.github.io/opsstack-guide/contact.html
+
+## 인용 표기
+"샘플 진단 리포트 (OpsStack Lab), 2026-12-20 확인"

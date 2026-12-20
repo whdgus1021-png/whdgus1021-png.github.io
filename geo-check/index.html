@@ -38,7 +38,7 @@
       "url": "https://whdgus1021-png.github.io/geo-check/",
       "isPartOf": { "@type": "WebSite", "name": "GEO Check", "url": "https://whdgus1021-png.github.io/geo-check/" },
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "inLanguage": "en"
     },
     {
@@ -488,7 +488,7 @@ footer a{color:var(--mut)}
 
   <section id="results" aria-live="polite">
     <div class="rhead">
-      <h2 class="ttl">Report</h2>
+      <h2 class="ttl">What does the report show?</h2>
       <span class="host" id="resHost">—</span>
       <span class="meta"><span id="resStamp"></span><span class="chip" id="resStatus"></span></span>
     </div>
@@ -648,7 +648,7 @@ footer a{color:var(--mut)}
   </section>
 
   <section class="doc" id="coverage">
-    <h2>What the 100 points measure</h2>
+    <h2>What do the 100 points measure?</h2>
     <p>Four layers decide whether a page can enter an answer at all. They are scored separately so strength in one cannot mask a gap in another. Warnings count half their weight; checks that cannot be evaluated leave the denominator with the score.</p>
     <div class="cov">
       <div class="covrow"><div class="ck">25 pts<span>access</span></div><div class="ct"><b>Crawler permission.</b> <code>robots.txt</code> is parsed with group selection and longest-match precedence, then the decision for each of the six citation-path agents is reported with the directive and line number that produced it. A blocked agent removes the page from that assistant's answer pool, and that block is invisible in every rank tracker.</div></div>
@@ -659,7 +659,7 @@ footer a{color:var(--mut)}
   </section>
 
   <section class="doc" id="agents">
-    <h2>Crawler roles, and why they are not interchangeable</h2>
+    <h2>Why are crawler roles not interchangeable?</h2>
     <p>A single "allow AI" line is not the decision. Each agent below is a separate token with a separate consequence, and the difference is what most template robots.txt files get wrong.</p>
     <div class="tbl-wrap"><table>
       <thead><tr><th>Token</th><th>Operator</th><th>Role</th><th>Blocking it means</th><th class="m">Scored</th></tr></thead>
@@ -683,7 +683,7 @@ footer a{color:var(--mut)}
   </section>
 
   <section class="doc" id="notes">
-    <h2>Method and limits</h2>
+    <h2>What are the method and limits?</h2>
     <dl class="dl">
       <div class="row"><dt>Robots evaluation</dt><dd>Groups are selected by the most specific matching <code>User-agent</code> token, falling back to <code>*</code>. Within the selected groups the longest matching path wins, and <code>Allow</code> wins a tie. Empty <code>Disallow:</code> means no restriction. <code>*</code> and <code>$</code> wildcards are honoured. The decision is reported for the audited path.</dd></div>
       <div class="row"><dt>Not rendered</dt><dd>The raw HTML is parsed, not the rendered DOM. Content injected client-side after load is invisible to this audit, and to a crawler that does not execute scripts. Exception: when the page arrives through the Microlink relay, that relay's browser has already run the page's scripts, and the route column says <code>microlink</code>.</dd></div>
@@ -695,7 +695,7 @@ footer a{color:var(--mut)}
   </section>
 
   <section class="doc" id="faq">
-    <h2>Questions</h2>
+    <h2>What do people ask about GEO Check?</h2>
     <details class="faq" open><summary>What does the audit fetch, exactly?</summary><p>Four public resources: the page HTML, <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code>. They are requested by this tab, direct first with public CORS relays only when the direct read is refused, and are not uploaded to any server of ours. There is no account and no cookie-based tracking.</p></details>
     <details class="faq"><summary>Why are GPTBot and OAI-SearchBot scored differently?</summary><p>They are different tokens with different consequences. GPTBot collects training data; blocking it excludes you from future model training. OAI-SearchBot builds the ChatGPT search index and decides which pages can be cited; blocking it removes you from those answers today. The audit scores the six citation-path agents and reports the rest.</p></details>
     <details class="faq"><summary>Does adding llms.txt improve citations?</summary><p>It is a proposed convention, not a ratified standard, and no engine guarantees it is read. What it reliably does is give crawlers and agents a short map of canonical pages with a one-line summary, removing ambiguity about what the site is and which page answers what. Low cost, low risk, and not a ranking lever on its own.</p></details>
@@ -712,7 +712,7 @@ footer a{color:var(--mut)}
 <footer>
   <div class="wrap fin">
     <span>GEO Check · static page · no account, no cookies, no server-side logging of audited URLs. Page views counted without cookies.</span>
-    <span><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/coupang-pick-hub/">Price Log</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a> · <a href="/geo-check/privacy.html">Privacy</a></span>
+    <span><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/coupang-pick-hub/">Price Log</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a> · <a href="/geo-check/privacy.html">Privacy</a> · <a href="/sample-report/">Sample report</a> · <a href="/opsstack-guide/contact.html">Contact</a></span>
   </div>
 </footer>
 

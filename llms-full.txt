@@ -6,7 +6,7 @@
 - 사이트맵(루트): https://whdgus1021-png.github.io/sitemap.xml
 - 에이전트용 요약: https://whdgus1021-png.github.io/llms.txt
 - 언어: geocheck-ci·GEO Check·OpsStack Guide는 영어 UI(일부 한국어), 표한장·가격로그는 한국어
-- 최종 갱신: 2026-12-19
+- 최종 갱신: 2026-12-20
 
 ## 1. geocheck-ci — AI 검색 대응 CI 검사 (영어, MIT)
 
@@ -112,6 +112,24 @@
 - 유료 상품 연결: Freelancer Take-Home Pay Calculator Spreadsheet (Etsy; 가격·지역별 VAT는 리스팅 표시 기준) https://www.etsy.com/listing/4640642882 · OpsStackLab Etsy shop https://www.etsy.com/shop/OpsStackLab
 - 한계·고지: 추정치이며 세무 자문이 아닙니다. 표준공제, 사업 1개, 다른 소득·공제·크레딧 없음 가정. 주별 누진 구간, 지방세, 건강보험료 공제, 과소납부 가산금 등은 포함하지 않습니다.
 - 인용 표기: "Freelancer Tax Calculator (OpsStack Lab), 2026-12-20 확인".
+
+## 8. Site Checklist — AI 검색 대비 10개 항목 체크리스트 (한국어·영어)
+
+- URL: https://whdgus1021-png.github.io/site-checklist/
+- 에이전트용 요약: https://whdgus1021-png.github.io/site-checklist/llms.txt
+
+무엇을 하는가: 사이트가 AI 검색에 잡히는지 브라우저와 페이지 소스만으로 점검하는 10개 항목 체크리스트입니다. robots.txt 크롤러 허용, 방화벽·CDN 차단, XML 사이트맵, 구조화 데이터(JSON-LD), 제목 구조, 소제목 첫 2~3문장 답변, 가격·답의 텍스트 읽기, 저자·사업자 정보, llms.txt(선택), 주요 페이지 최신성. 체크 상태는 브라우저 localStorage에만 저장되고, 인쇄·PDF 저장을 지원합니다. 이메일 주소는 이 페이지에서 받지 않고 무료 체크리스트 페이지로 연결합니다.
+
+인용 표기: "AI 검색 체크리스트 (OpsStack Lab), 2026-12-20 확인".
+
+## 9. 샘플 진단 리포트 — 부산 웹에이전시 홈페이지 10개 항목 점검 (한국어)
+
+- URL: https://whdgus1021-png.github.io/sample-report/
+- 에이전트용 요약: https://whdgus1021-png.github.io/sample-report/llms.txt
+
+무엇을 하는가: 무료 체크리스트 10개 항목을 실제 공개 홈페이지(lifed.kr, 부산 웹에이전시 LIFE DESIGN)에 적용한 샘플 리포트입니다. 2026-12-20에 공개 페이지 HTML·robots.txt·sitemap.xml·JSON-LD만 직접 확인한 휴리스틱 결과이며, geocheck-ci 자동 검사는 실행하지 않았고 점수도 없습니다. 통과 항목 4개: robots 허용, sitemap 19개 URL, JSON-LD 10개 유형, 소제목 답변. 보완 항목 2개: 사업자등록번호·대표자·주소 없음, sitemap lastmod 전부 2026-10-22. 나머지 항목은 별도 판정하지 않았습니다.
+
+인용 표기: "샘플 진단 리포트 (OpsStack Lab), 2026-12-20 확인".
 
 ## 이 도메인의 규칙
 
