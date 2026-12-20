@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 사이트가 AI 검색에 잡히는지 10개 항목으로 점검 — AI Search Checklist | OpsStack Lab</title>
+<meta name="description" content="robots.txt, XML 사이트맵, 구조화 데이터(JSON-LD), 제목 구조, 첫 문단 답변, 저자·사업자 정보, llms.txt까지. 브라우저와 페이지 소스만으로 확인하는 AI 검색 대응 10개 항목 체크리스트(한국어·영어). 체크 상태 저장과 인쇄·PDF 지원, 이메일 불필요.">
+<link rel="canonical" href="https://whdgus1021-png.github.io/site-checklist/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#fbfbfa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpsStack Lab">
+<meta property="og:title" content="AI 검색 체크리스트 — 내 사이트가 AI 검색에 잡히는지 10개 항목으로 점검">
+<meta property="og:description" content="robots.txt, 사이트맵, 구조화 데이터(JSON-LD), 제목 구조, 첫 문단 답변까지. 브라우저와 페이지 소스만으로 확인하는 AI 검색 대응 10개 항목 체크리스트. 체크 상태 저장, 인쇄·PDF 지원.">
+<meta property="og:url" content="https://whdgus1021-png.github.io/site-checklist/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 검색 체크리스트 — 10개 항목으로 점검">
+<meta name="twitter:description" content="브라우저와 페이지 소스만으로 확인하는 AI 검색 대응 10개 항목 체크리스트. 한/영 전환, 체크 상태 저장, 인쇄·PDF.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230e1116'/%3E%3Cpath d='M20 44V20h24v24z' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="alternate" type="text/plain" href="/site-checklist/llms.txt" title="Summary for LLM agents">
+<script data-goatcounter="https://opsstackguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://whdgus1021-png.github.io/#org",
+      "name": "OpsStack Lab",
+      "url": "https://whdgus1021-png.github.io/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://whdgus1021-png.github.io/#site",
+      "name": "OpsStack Lab",
+      "url": "https://whdgus1021-png.github.io/",
+      "publisher": { "@id": "https://whdgus1021-png.github.io/#org" },
+      "inLanguage": ["ko", "en"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whdgus1021-png.github.io/site-checklist/#page",
+      "url": "https://whdgus1021-png.github.io/site-checklist/",
+      "name": "내 사이트가 AI 검색에 잡히는지 10개 항목으로 점검 — AI Search Checklist",
+      "description": "브라우저와 페이지 소스만으로 직접 확인하는 AI 검색 대응 10개 항목 체크리스트. robots.txt, 크롤러 차단, XML 사이트맵, 구조화 데이터(JSON-LD), 제목 구조, 첫 문단 답변, 읽히는 가격, 저자·사업자 정보, llms.txt, 최신성.",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "isPartOf": { "@id": "https://whdgus1021-png.github.io/#site" },
+      "inLanguage": ["ko", "en"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "OpsStack Lab", "item": "https://whdgus1021-png.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "AI Search Checklist", "item": "https://whdgus1021-png.github.io/site-checklist/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://whdgus1021-png.github.io/site-checklist/#faq",
+      "inLanguage": ["ko", "en"],
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI 검색 최적화는 기존 SEO와 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "기존 SEO는 검색 결과 페이지에서 링크 순위를 올리는 일이고, AI 검색 최적화(GEO·AEO)는 챗GPT·퍼플렉시티·제미나이·클로드 같은 답변 엔진이 인용할 수 있도록 페이지를 준비하는 일입니다. 크롤러 접근, 분명한 제목 구조, 첫 문단의 결론, 구조화 데이터, 저자·사업자 정보가 함께 갖춰져야 인용되기 쉽습니다. 정확한 HTML과 유용한 콘텐츠라는 기본은 그대로 중요합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "10개 항목을 모두 통과하면 AI 검색에 바로 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 체크리스트는 AI 검색 엔진이 페이지를 읽고 인용하기 위한 최소 조건을 점검하는 도구입니다. 통과하면 읽히고 인용될 가능성은 높아지지만, 실제 노출은 경쟁 콘텐츠, 검색 의도와의 일치, 백링크, 색인 반영 시간(보통 며칠에서 몇 주)의 영향을 받습니다. 통과한 뒤에도 주요 페이지가 바뀔 때마다 다시 확인하는 것이 좋습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "robots.txt에서 AI 크롤러를 허용했는데도 검색에 안 보이면 무엇을 확인해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "robots.txt가 허용이어도 방화벽이나 CDN이 403 또는 자바스크립트 챌린지를 돌려줄 수 있습니다. 다음으로 페이지 소스에서 본문이 자바스크립트 없이도 보이는지, 사이트맵과 내부 링크로 연결돼 있는지, canonical이나 noindex가 색인을 막고 있지 않은지 확인하세요. 여기까지 정상이면 색인 반영까지 며칠에서 몇 주를 기다립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "llms.txt는 꼭 있어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "필수는 아닙니다. llms.txt는 사이트 요약과 주요 페이지 링크를 마크다운으로 정리해 LLM 에이전트에 제공하는 선택 파일입니다. 현재 주요 검색 엔진이 색인을 위해 llms.txt를 요구하지는 않으므로, robots.txt·사이트맵·구조화 데이터·첫 문단 답변을 먼저 갖추고 여유가 있을 때 추가하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "이 체크리스트는 어떻게 받고, 얼마나 자주 다시 확인해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이메일 주소를 받지 않습니다. 각 항목을 체크한 뒤 인쇄 · PDF 저장 버튼을 누르면 현재 언어와 체크 상태 그대로 1페이지 PDF나 종이로 저장됩니다. 체크 상태는 이 브라우저에만 저장됩니다. 확인 주기는 템플릿·주소·가격·CDN 설정을 바꿨을 때와 분기마다 한 번이면 충분하고, 전체 점검을 자동으로 돌리려면 GEO Check 무료 진단을 이용하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is AI search optimization different from traditional SEO?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Traditional SEO works on ranking links on a search results page. AI search optimization (GEO and AEO) prepares a page to be cited inside a generated answer from ChatGPT, Perplexity, Gemini or Claude. Crawler access, a clear heading structure, a conclusion in the first paragraph, structured data and visible author or business details all help. Accurate HTML and genuinely useful content still matter most." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my site show up in AI search if I pass all 10 checks?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not automatically. The checklist covers the minimum conditions an AI answer engine needs to read and cite a page. Passing raises your odds of being read and quoted, but real visibility depends on competing content, how well the page matches the question, backlinks and indexing time (usually days to weeks). Re-check after major page changes." }
+        },
+        {
+          "@type": "Question",
+          "name": "I allowed AI crawlers in robots.txt but I still don't show up. What should I check?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Even when robots.txt allows a crawler, a firewall or CDN can still return a 403 or a JavaScript challenge. Next, check that the main text is visible in page source without JavaScript, that the page is linked from your sitemap and internal links, and that canonical or noindex is not blocking indexing. If all of that is fine, wait a few days to weeks for indexing." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an llms.txt file?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, it is optional. llms.txt is a plain Markdown file that summarizes the site and links its key pages for LLM agents. No major search engine requires it for indexing today, so set up robots.txt, a sitemap, structured data and first-paragraph answers first, then add llms.txt when you have time." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I save the checklist, and how often should I re-check?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No email address is collected. Tick each item, then press the Print · Save PDF button to keep a one-page PDF or paper copy in the current language with your checked state. Progress is stored in this browser only. Re-check when you change a template, URL, price or CDN setting, and once a quarter; for an automated full audit, use the free GEO Check." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#fbfbfa; --paper:#ffffff; --soft:#f6f7f8; --soft2:#f1f3f4;
+  --ink:#0e1116; --ink2:#2c343b; --mut:#657079; --dim:#8b949c;
+  --line:#e2e5e8; --line2:#eceff1;
+  --green:#0f7b4f; --green-soft:#e9f4ef;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Liberation Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.check-wrap{max-width:880px}
+#checklist,#next,#faq{scroll-margin-top:72px}
+.mono{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* language switching (all copy for both languages is in the HTML) */
+html[data-lang="ko"] .lang-en{display:none}
+html[data-lang="en"] .lang-ko{display:none}
+html[data-lang="ko"] h1{line-height:1.22;letter-spacing:-.025em}
+html[data-lang="en"] h1{line-height:1.1;letter-spacing:-.028em}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:30;background:rgba(251,251,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:54px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;flex:none}
+.wm{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;white-space:nowrap}
+.hdr-sub{font-size:12.5px;color:var(--dim);border-left:1px solid var(--line);padding-left:14px;white-space:nowrap}
+.nav{margin-left:auto;display:flex;gap:20px}
+.nav a{font-size:13px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.lang-switch{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:4px;padding:2px;background:var(--soft)}
+.lang-switch button{appearance:none;border:0;background:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:4px 7px;border-radius:3px;color:var(--mut);cursor:pointer;line-height:1.2}
+.lang-switch button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.hdr-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--mut);border:1px solid var(--line);border-radius:3px;padding:3px 6px}
+@media(max-width:760px){
+  .hdr-sub,.hdr-tag,.nav{display:none}
+  .lang-switch{margin-left:auto}
+}
+
+/* hero */
+.hero{padding:44px 0 26px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 16px}
+h1{font-size:clamp(29px,4.2vw,44px);font-weight:650;margin:0 0 16px;max-width:27ch}
+.lede{margin:0;color:var(--ink2);font-size:16px;line-height:1.68;max-width:70ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px;color:var(--mut);margin:18px 0 0;padding:0;list-style:none}
+.hero-meta li{position:relative}
+.hero-meta li+li{padding-left:22px}
+.hero-meta li+li::before{content:"";position:absolute;left:0;top:.66em;width:3px;height:3px;border-radius:50%;background:var(--dim)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.hero-note{font-size:12px;color:var(--mut);margin:10px 0 0;max-width:72ch;line-height:1.55}
+
+/* buttons */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap;line-height:1.25}
+.btn:hover{border-color:#b9c0c6}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid:hover{background:#20272e;border-color:#20272e}
+.btn.lg{font-size:13.5px;padding:11px 16px;border-radius:5px}
+.btn.sm{font-size:11.5px;padding:6px 9px}
+.btn.ghost{background:transparent}
+.btn svg{flex:none}
+
+/* checklist */
+.checklist-sec{border-top:1px solid var(--line);padding:0 0 40px}
+.check-top{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;padding:34px 0 18px}
+.sec-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.check-top h2{font-size:26px;letter-spacing:-.02em;font-weight:650;margin:0 0 7px;line-height:1.25}
+.sec-sub{margin:0;font-size:13.5px;color:var(--ink2);max-width:56ch;line-height:1.62}
+.progress-box{flex:0 0 auto;width:264px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:12px 14px 12px}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.progress-k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.progress-count{font-size:17px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1}
+.bar-track{height:6px;border-radius:2px;background:var(--soft2);overflow:hidden}
+.bar-fill{display:block;height:100%;width:0;background:var(--ink);transition:width .18s ease}
+.progress-box.complete .bar-fill{background:var(--green)}
+.progress-box.complete .progress-count{color:var(--green)}
+.progress-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+@media(max-width:680px){
+  .check-top{padding-top:28px;align-items:stretch}
+  .progress-box{width:100%}
+}
+
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:13px;align-items:flex-start;padding:15px 16px 14px;background:var(--paper);border:1px solid var(--line);border-radius:6px;transition:border-color .12s,background-color .12s}
+.item+.item{margin-top:8px}
+.item.done{background:#f7faf8;border-color:#c9d6cf}
+.item.done .num{color:var(--green)}
+.item-check{flex:none;position:relative;width:22px;height:22px;margin-top:1px}
+.item-input{position:absolute;inset:0;width:22px;height:22px;margin:0;opacity:0;cursor:pointer;z-index:2}
+.box-hit{position:absolute;inset:0;display:block;cursor:pointer}
+.box{position:absolute;inset:0;border:1px solid #a7b0b8;border-radius:4px;background:var(--paper);transition:background-color .12s,border-color .12s}
+.item-input:hover+.box-hit .box{border-color:var(--mut)}
+.item-input:checked+.box-hit .box{background:var(--ink);border-color:var(--ink)}
+.item-input:checked+.box-hit .box::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.item-input:focus-visible+.box-hit .box{outline:2px solid var(--ink);outline-offset:2px}
+.num{flex:none;width:20px;padding-top:3px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--dim);font-variant-numeric:tabular-nums}
+.item-main{min-width:0;flex:1}
+.item-title{font-size:15.5px;font-weight:650;margin:0;letter-spacing:-.01em;line-height:1.42}
+.item-title label{cursor:pointer}
+.how{margin:5px 0 0;font-size:13px;color:var(--ink2);line-height:1.62;max-width:74ch}
+.how-k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-right:6px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--soft2);border:1px solid var(--line2);border-radius:3px;padding:1px 4px;word-break:break-word;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero-meta{display:block}
+  .hero-meta li+li{padding-left:0;margin-top:4px}
+  .hero-meta li+li::before{display:none}
+  .item{gap:10px;padding:13px 12px 12px}
+  .num{display:none}
+  .item-title{font-size:14.5px}
+  .how{font-size:12.5px}
+  .btn.lg{flex:1 1 auto}
+}
+
+/* next step CTA */
+.next-sec{padding:0 0 42px}
+.cta-box{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:22px 24px 22px}
+.cta-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mut);margin:0 0 9px}
+.cta-box h2{font-size:21px;font-weight:650;margin:0 0 8px;letter-spacing:-.018em;line-height:1.3}
+.cta-box p{font-size:13.5px;color:var(--ink2);margin:0 0 15px;max-width:66ch;line-height:1.66}
+.cta-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* FAQ */
+.faq-sec{border-top:1px solid var(--line);padding:38px 0 44px}
+.faq-sec h2{font-size:24px;letter-spacing:-.02em;font-weight:650;margin:0 0 6px}
+.faq-sec .fsub{margin:0 0 18px;font-size:14px;color:var(--mut);max-width:62ch}
+.faq{border-top:1px solid var(--line);max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:15px 0}
+.faq summary{font-size:15px;font-weight:600;letter-spacing:-.005em}
+.faq details p{margin:9px 0 0;font-size:14px;line-height:1.68;color:var(--ink2);max-width:74ch}
+details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font-family:var(--mono);font-weight:400;color:var(--mut);font-size:15px;line-height:1;margin-left:12px}
+details[open]>summary::after{content:"–"}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color:var(--mut)}
+.fin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;line-height:1.7}
+.fin>span{max-width:70ch}
+.fin a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+.fin a:hover{border-color:var(--dim)}
+@media(max-width:760px){.fin{display:block}.fin>span{display:block;margin-bottom:8px}}
+
+/* print-only bits */
+.print-only{display:none}
+.print-head .ph-title{font-size:16px;font-weight:650;color:#000;margin:0 0 4px;line-height:1.32}
+.print-head .ph-sub{font-size:10px;color:#333;margin:0 0 4px;line-height:1.45}
+.print-head .ph-meta{font-size:9.5px;color:#444;margin:0 0 10px;line-height:1.5}
+.print-foot{font-size:9px;color:#444;margin-top:10px;line-height:1.5;border-top:1px solid #ccc;padding-top:6px}
+
+/* print */
+@media print{
+  @page{margin:12mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;color:#000;font-size:10.5px}
+  .hdr,.hero,.check-top,.next-sec,.faq-sec,footer,.no-print{display:none!important}
+  .wrap,.check-wrap{max-width:none;padding:0}
+  .checklist-sec{border:0;padding:0}
+  .print-only{display:block}
+  .items{margin-top:6px}
+  .item{background:#fff!important;border:1px solid #c4c4c4!important;border-radius:3px;padding:7px 9px 6px;margin-top:5px;page-break-inside:avoid;break-inside:avoid}
+  .item.done{background:#fff!important;border-color:#8a8a8a!important}
+  .num{display:block;font-size:9px;width:16px;padding-top:2px;color:#444}
+  .item{gap:8px}
+  .item-check{width:16px;height:16px}
+  .item-input{width:16px;height:16px}
+  .box{border-color:#666;border-radius:2px}
+  .item-input:checked+.box-hit .box{background:#000!important;border-color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .item-input:checked+.box-hit .box::after{left:5px;top:2px;width:4px;height:8px;border-width:0 1.5px 1.5px 0}
+  .item-title{font-size:11.5px;line-height:1.35}
+  .how{font-size:9.5px;color:#333;margin-top:2px;max-width:none;line-height:1.45}
+  .how-k{font-size:8.5px}
+  code{font-size:8.5px;background:#f1f1f1!important;border:1px solid #ddd!important;padding:0 2px}
+  a{text-decoration:none;color:#000}
+  details>summary::after{content:""}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="/">
+      <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#0e1116" stroke-width="2.4"/><circle cx="16" cy="16" r="5.2" fill="#0e1116"/></svg>
+      <span class="wm">OPSSTACK LAB</span>
+    </a>
+    <span class="hdr-sub">AI search checklist</span>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#checklist"><span class="lang-ko">체크리스트</span><span class="lang-en">Checklist</span></a>
+      <a href="#next"><span class="lang-ko">자동 진단</span><span class="lang-en">Auto audit</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
+    <span class="hdr-tag" aria-hidden="true">FREE</span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free checklist · AI search readiness</p>
+    <h1><span class="lang-ko">내 사이트가 AI 검색에 잡히는지 10개 항목으로 점검</span><span class="lang-en">Is your site visible to AI search? A 10-point check</span></h1>
+    <p class="lede">
+      <span class="lang-ko">robots.txt, 사이트맵, 구조화 데이터, 첫 문단 답변까지. 브라우저와 페이지 소스만으로 직접 확인하는 1페이지 체크리스트입니다. 이메일 주소 없이 바로 체크하고 인쇄·PDF로 저장할 수 있습니다.</span>
+      <span class="lang-en">From robots.txt and sitemaps to structured data and first-paragraph answers. A one-page checklist you can run yourself with just a browser and view-source — check items, then print or save as PDF. No email required.</span>
+    </p>
+    <ul class="hero-meta">
+      <li><span class="lang-ko">10개 항목 · 5~10분</span><span class="lang-en">10 checks · 5–10 minutes</span></li>
+      <li><span class="lang-ko">브라우저와 페이지 소스만으로 확인</span><span class="lang-en">Browser and view-source only</span></li>
+      <li><span class="lang-ko">체크 상태는 이 브라우저에만 저장</span><span class="lang-en">Progress stays in this browser only</span></li>
+    </ul>
+    <div class="hero-actions">
+      <!-- CTA target is set in one place: CTA_URL in the script at the bottom (all data-cta links). -->
+      <a class="btn solid lg" data-cta href="/geo-check/"><span class="lang-ko">무료 체크리스트 받기</span><span class="lang-en">Get the free checklist</span></a>
+      <button class="btn lg" type="button" data-print>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+        <span class="lang-ko">인쇄 · PDF 저장</span><span class="lang-en">Print · Save PDF</span>
+      </button>
+    </div>
+    <p class="hero-note"><span class="lang-ko">이메일 주소를 받지 않습니다. 버튼을 누르면 GEO Check 무료 자동 진단으로 이동합니다.</span><span class="lang-en">No email address is collected. The button opens the free GEO Check audit.</span></p>
+  </div>
+</section>
+
+<section class="checklist-sec" id="checklist">
+  <div class="wrap check-wrap">
+    <div class="print-only print-head">
+      <p class="ph-title"><span class="lang-ko">내 사이트가 AI 검색에 잡히는지 10개 항목으로 점검</span><span class="lang-en">Is your site visible to AI search? A 10-point check</span></p>
+      <p class="ph-sub"><span class="lang-ko">robots.txt, 사이트맵, 구조화 데이터, 첫 문단 답변까지 — 브라우저와 페이지 소스만으로 확인하는 1페이지 체크리스트</span><span class="lang-en">From robots.txt and sitemaps to structured data and first-paragraph answers — a one-page self-check</span></p>
+      <p class="ph-meta" id="printMeta"></p>
+    </div>
+
+    <div class="check-top">
+      <div>
+        <p class="sec-kicker">Checklist · 10 items</p>
+        <h2 id="checklist-title"><span class="lang-ko">10개 항목 체크리스트</span><span class="lang-en">The 10-point checklist</span></h2>
+        <p class="sec-sub"><span class="lang-ko">각 항목을 직접 확인하고 체크하세요. 체크 상태는 이 브라우저에만 저장되며, 인쇄하면 지금 체크한 그대로 1페이지 PDF가 됩니다.</span><span class="lang-en">Check each item as you confirm it on your own site. Progress is saved in this browser only, and the printed copy keeps your checked state on one page.</span></p>
+      </div>
+      <div class="progress-box" id="progressBox">
+        <div class="progress-head">
+          <span class="progress-k"><span class="lang-ko">진행률</span><span class="lang-en">Progress</span></span>
+          <span class="progress-count" id="count" aria-live="polite">0 / 10</span>
+        </div>
+        <div class="bar-track" id="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="checklist-title"><span class="bar-fill" id="barFill"></span></div>
+        <div class="progress-actions">
+          <button class="btn sm" type="button" data-print><span class="lang-ko">인쇄 · PDF 저장</span><span class="lang-en">Print · Save PDF</span></button>
+          <button class="btn sm ghost" type="button" id="resetBtn"><span class="lang-ko">체크 초기화</span><span class="lang-en">Reset checks</span></button>
+        </div>
+      </div>
+    </div>
+
+    <ol class="items" aria-labelledby="checklist-title">
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-1" data-index="0">
+          <label class="box-hit" for="chk-1" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">01</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-1"><span class="lang-ko">AI 검색 크롤러가 들어올 수 있는가</span><span class="lang-en">AI search crawlers can reach your pages</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>주소창에서 도메인 뒤에 <code>/robots.txt</code>를 붙여 열고, <code>User-agent: *</code> 아래 <code>Allow: /</code>가 있는지, <code>GPTBot</code>·<code>OAI-SearchBot</code>·<code>PerplexityBot</code>·<code>ClaudeBot</code>을 막는 <code>Disallow</code>가 없는지 봅니다.</span><span class="lang-en"><b class="how-k">Check</b>Open <code>/robots.txt</code> on your domain. Under <code>User-agent: *</code> you want <code>Allow: /</code> and no <code>Disallow</code> blocking <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>PerplexityBot</code> or <code>ClaudeBot</code>.</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-2" data-index="1">
+          <label class="box-hit" for="chk-2" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">02</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-2"><span class="lang-ko">방화벽·CDN이 크롤러를 막고 있지 않은가</span><span class="lang-en">Firewall or CDN not blocking crawlers</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>시크릿 창에서 페이지가 200으로 열리고 자바스크립트 챌린지가 뜨지 않는지 봅니다. Cloudflare·CDN을 쓴다면 Bot Fight Mode나 WAF 차단 로그에 AI 크롤러가 찍히지 않았는지 확인합니다.</span><span class="lang-en"><b class="how-k">Check</b>Load the page in a private window — no 403, no JavaScript challenge. On Cloudflare or a CDN, look at Bot Fight Mode and WAF logs for blocked AI crawlers.</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-3" data-index="2">
+          <label class="box-hit" for="chk-3" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">03</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-3"><span class="lang-ko">XML 사이트맵이 있는가</span><span class="lang-en">XML sitemap</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b><code>/sitemap.xml</code>(또는 <code>/sitemap_index.xml</code>)을 열어 주요 URL이 들어 있는지, <code>robots.txt</code> 마지막 줄에 <code>Sitemap: https://…/sitemap.xml</code>이 적혀 있는지 봅니다.</span><span class="lang-en"><b class="how-k">Check</b>Open <code>/sitemap.xml</code> (or <code>/sitemap_index.xml</code>), confirm your key URLs are listed, and make sure robots.txt ends with a <code>Sitemap:</code> line.</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-4" data-index="3">
+          <label class="box-hit" for="chk-4" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">04</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-4"><span class="lang-ko">구조화 데이터(JSON-LD)가 있는가</span><span class="lang-en">Structured data (JSON-LD)</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>페이지 소스에서 <code>application/ld+json</code>을 찾아 <code>Organization</code>·<code>WebPage</code>·<code>FAQPage</code> 같은 타입이 보이는지, 구글 Rich Results Test에 URL을 넣었을 때 오류가 없는지 확인합니다.</span><span class="lang-en"><b class="how-k">Check</b>Search the page source for <code>application/ld+json</code> — you should see types like <code>Organization</code>, <code>WebPage</code> or <code>FAQPage</code> — then run the URL through Google's Rich Results Test for parsing errors.</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-5" data-index="4">
+          <label class="box-hit" for="chk-5" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">05</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-5"><span class="lang-ko">제목 구조가 분명한가</span><span class="lang-en">Clear headings (one H1)</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>페이지 소스에서 <code>&lt;h1&gt;</code>을 검색해 정확히 하나인지, <code>&lt;h2&gt;</code>·<code>&lt;h3&gt;</code>가 순서를 건너뛰지 않고 이어지는지 봅니다.</span><span class="lang-en"><b class="how-k">Check</b>Search the source for <code>&lt;h1&gt;</code> — there should be exactly one — and make sure <code>&lt;h2&gt;</code> and <code>&lt;h3&gt;</code> follow in order without skipping a level.</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-6" data-index="5">
+          <label class="box-hit" for="chk-6" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">06</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-6"><span class="lang-ko">소제목 첫 2~3문장에 답이 있는가</span><span class="lang-en">Each section answers its heading in the first 2-3 sentences</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>본문의 각 <code>&lt;h2&gt;</code> 바로 아래 첫 문단을 읽고, 제목이 던진 질문의 결론이 첫 2~3문장 안에 나오는지 봅니다.</span><span class="lang-en"><b class="how-k">Check</b>Read the first paragraph under each <code>&lt;h2&gt;</code>. Does the conclusion to the heading's question appear in the first 2–3 sentences?</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-7" data-index="6">
+          <label class="box-hit" for="chk-7" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">07</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-7"><span class="lang-ko">가격과 답이 글자로 읽히는가</span><span class="lang-en">Prices and answers readable as text</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>가격·조건·표를 마우스로 드래그하거나 <code>Ctrl+F</code>(Mac은 <code>⌘F</code>)로 찾아 선택되는지 봅니다. 이미지 안에만 들어 있으면 AI 크롤러도 읽지 못합니다.</span><span class="lang-en"><b class="how-k">Check</b>Select a price with the cursor or find it with <code>Ctrl+F</code> (<code>⌘F</code> on Mac). If it only lives inside an image, an AI crawler cannot read it either.</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-8" data-index="7">
+          <label class="box-hit" for="chk-8" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">08</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-8"><span class="lang-ko">저자와 사업자 정보가 보이는가</span><span class="lang-en">Author and business info visible</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>페이지 하단이나 About에 작성자·담당자 이름, 연락처 이메일, 사업자 정보(상호·주소·등록번호)가 텍스트로 보이는지 봅니다.</span><span class="lang-en"><b class="how-k">Check</b>Footer or About page — look for an author name, contact email and business details (company name, address, registration number) as visible text.</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-9" data-index="8">
+          <label class="box-hit" for="chk-9" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">09</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-9"><span class="lang-ko">llms.txt가 있는가(선택)</span><span class="lang-en">llms.txt (optional)</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>루트의 <code>/llms.txt</code>를 열어 사이트 요약과 주요 페이지 링크가 마크다운으로 정리돼 있는지 봅니다. 없어도 되는 선택 항목입니다.</span><span class="lang-en"><b class="how-k">Check</b>Open <code>/llms.txt</code> at the site root and look for a Markdown summary with links to key pages. Optional — no major search engine requires it yet.</span></p>
+        </div>
+      </li>
+      <li class="item">
+        <span class="item-check">
+          <input class="item-input" type="checkbox" id="chk-10" data-index="9">
+          <label class="box-hit" for="chk-10" aria-hidden="true"><span class="box"></span></label>
+        </span>
+        <span class="num" aria-hidden="true">10</span>
+        <div class="item-main">
+          <h3 class="item-title"><label for="chk-10"><span class="lang-ko">주요 페이지가 최신인가</span><span class="lang-en">Key pages current</span></label></h3>
+          <p class="how"><span class="lang-ko"><b class="how-k">확인</b>푸터의 최종 수정일이나 사이트맵의 <code>&lt;lastmod&gt;</code>를 보고, 주요 페이지에 지난해 가격·순위·연도가 그대로 남아 있지 않은지 봅니다.</span><span class="lang-en"><b class="how-k">Check</b>Look at the footer date or the sitemap's <code>&lt;lastmod&gt;</code>. Key pages should be current — no stale year, price or ranking left over from last year.</span></p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="print-only print-foot">
+      <span class="lang-ko">OpsStack Lab · AI 검색 체크리스트 · 무료 자동 진단: https://whdgus1021-png.github.io/geo-check/</span>
+      <span class="lang-en">OpsStack Lab · AI Search Checklist · Free auto audit: https://whdgus1021-png.github.io/geo-check/</span>
+    </div>
+  </div>
+</section>
+
+<section class="next-sec" id="next">
+  <div class="wrap">
+    <div class="cta-box">
+      <p class="cta-k">Next step · Free auto audit</p>
+      <h2><span class="lang-ko">10개 항목을 직접 확인했다면, 같은 점검을 자동으로 100점 진단해 보세요</span><span class="lang-en">Checked the 10 items by hand? Run the same checks automatically.</span></h2>
+      <p><span class="lang-ko">GEO Check는 URL 하나만 넣으면 페이지 HTML, <code>robots.txt</code>, <code>llms.txt</code>, 구조화 데이터를 방문자 브라우저에서 읽어 100점 만점으로 점수화하고, 무엇을 먼저 고칠지 알려 줍니다. 입력한 값은 서버로 보내지 않습니다.</span><span class="lang-en">Enter one URL. GEO Check reads the page HTML, <code>robots.txt</code>, <code>llms.txt</code> and structured data in your browser, scores what an answer engine actually receives out of 100, and tells you what to fix first. Nothing you enter is uploaded.</span></p>
+      <div class="cta-actions">
+        <a class="btn solid" data-cta href="/geo-check/"><span class="lang-ko">GEO Check 무료 자동 진단 →</span><span class="lang-en">Open the free GEO Check audit →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-sec" id="faq">
+  <div class="wrap">
+    <h2><span class="lang-ko">자주 묻는 질문</span><span class="lang-en">Frequently asked questions</span></h2>
+    <p class="fsub"><span class="lang-ko">체크리스트와 AI 검색 노출에 대해 자주 나오는 질문 5가지.</span><span class="lang-en">Five questions people ask about the checklist and AI search visibility.</span></p>
+    <div class="faq">
+      <details class="lang-ko">
+        <summary>AI 검색 최적화는 기존 SEO와 무엇이 다른가요?</summary>
+        <p>기존 SEO는 검색 결과 페이지에서 링크 순위를 올리는 일이고, AI 검색 최적화(GEO·AEO)는 챗GPT·퍼플렉시티·제미나이·클로드 같은 답변 엔진이 인용할 수 있도록 페이지를 준비하는 일입니다. 크롤러 접근, 분명한 제목 구조, 첫 문단의 결론, 구조화 데이터, 저자·사업자 정보가 함께 갖춰져야 인용되기 쉽습니다. 정확한 HTML과 유용한 콘텐츠라는 기본은 그대로 중요합니다.</p>
+      </details>
+      <details class="lang-ko">
+        <summary>10개 항목을 모두 통과하면 AI 검색에 바로 나오나요?</summary>
+        <p>아닙니다. 이 체크리스트는 AI 검색 엔진이 페이지를 읽고 인용하기 위한 최소 조건을 점검하는 도구입니다. 통과하면 읽히고 인용될 가능성은 높아지지만, 실제 노출은 경쟁 콘텐츠, 검색 의도와의 일치, 백링크, 색인 반영 시간(보통 며칠에서 몇 주)의 영향을 받습니다. 통과한 뒤에도 주요 페이지가 바뀔 때마다 다시 확인하는 것이 좋습니다.</p>
+      </details>
+      <details class="lang-ko">
+        <summary>robots.txt에서 AI 크롤러를 허용했는데도 검색에 안 보이면 무엇을 확인해야 하나요?</summary>
+        <p>robots.txt가 허용이어도 방화벽이나 CDN이 403 또는 자바스크립트 챌린지를 돌려줄 수 있습니다. 다음으로 페이지 소스에서 본문이 자바스크립트 없이도 보이는지, 사이트맵과 내부 링크로 연결돼 있는지, canonical이나 noindex가 색인을 막고 있지 않은지 확인하세요. 여기까지 정상이면 색인 반영까지 며칠에서 몇 주를 기다립니다.</p>
+      </details>
+      <details class="lang-ko">
+        <summary>llms.txt는 꼭 있어야 하나요?</summary>
+        <p>필수는 아닙니다. llms.txt는 사이트 요약과 주요 페이지 링크를 마크다운으로 정리해 LLM 에이전트에 제공하는 선택 파일입니다. 현재 주요 검색 엔진이 색인을 위해 llms.txt를 요구하지는 않으므로, robots.txt·사이트맵·구조화 데이터·첫 문단 답변을 먼저 갖추고 여유가 있을 때 추가하세요.</p>
+      </details>
+      <details class="lang-ko">
+        <summary>이 체크리스트는 어떻게 받고, 얼마나 자주 다시 확인해야 하나요?</summary>
+        <p>이메일 주소를 받지 않습니다. 각 항목을 체크한 뒤 인쇄 · PDF 저장 버튼을 누르면 현재 언어와 체크 상태 그대로 1페이지 PDF나 종이로 저장됩니다. 체크 상태는 이 브라우저에만 저장됩니다. 확인 주기는 템플릿·주소·가격·CDN 설정을 바꿨을 때와 분기마다 한 번이면 충분하고, 전체 점검을 자동으로 돌리려면 GEO Check 무료 진단을 이용하세요.</p>
+      </details>
+
+      <details class="lang-en">
+        <summary>How is AI search optimization different from traditional SEO?</summary>
+        <p>Traditional SEO works on ranking links on a search results page. AI search optimization (GEO and AEO) prepares a page to be cited inside a generated answer from ChatGPT, Perplexity, Gemini or Claude. Crawler access, a clear heading structure, a conclusion in the first paragraph, structured data and visible author or business details all help. Accurate HTML and genuinely useful content still matter most.</p>
+      </details>
+      <details class="lang-en">
+        <summary>Will my site show up in AI search if I pass all 10 checks?</summary>
+        <p>Not automatically. The checklist covers the minimum conditions an AI answer engine needs to read and cite a page. Passing raises your odds of being read and quoted, but real visibility depends on competing content, how well the page matches the question, backlinks and indexing time (usually days to weeks). Re-check after major page changes.</p>
+      </details>
+      <details class="lang-en">
+        <summary>I allowed AI crawlers in robots.txt but I still don't show up. What should I check?</summary>
+        <p>Even when robots.txt allows a crawler, a firewall or CDN can still return a 403 or a JavaScript challenge. Next, check that the main text is visible in page source without JavaScript, that the page is linked from your sitemap and internal links, and that canonical or noindex is not blocking indexing. If all of that is fine, wait a few days to weeks for indexing.</p>
+      </details>
+      <details class="lang-en">
+        <summary>Do I need an llms.txt file?</summary>
+        <p>No, it is optional. llms.txt is a plain Markdown file that summarizes the site and links its key pages for LLM agents. No major search engine requires it for indexing today, so set up robots.txt, a sitemap, structured data and first-paragraph answers first, then add llms.txt when you have time.</p>
+      </details>
+      <details class="lang-en">
+        <summary>How do I save the checklist, and how often should I re-check?</summary>
+        <p>No email address is collected. Tick each item, then press the Print · Save PDF button to keep a one-page PDF or paper copy in the current language with your checked state. Progress is stored in this browser only. Re-check when you change a template, URL, price or CDN setting, and once a quarter; for an automated full audit, use the free GEO Check.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fin">
+    <span class="lang-ko">AI 검색 체크리스트 · 정적 페이지 · 계정 없음. 체크 상태는 이 브라우저의 localStorage(키 opsstack-ai-checklist-v1)에만 저장되며 서버로 전송되지 않습니다. 페이지 조회수는 쿠키 없는 GoatCounter로만 집계합니다.</span>
+    <span class="lang-en">AI Search Checklist · static page · no account. Check state is stored only in this browser's localStorage (key opsstack-ai-checklist-v1) and never sent. Page views are counted cookie-free by GoatCounter.</span>
+    <span><a href="/">OpsStack Lab</a> · <a href="/geo-check/">GEO Check</a> · <a href="/geocheck-ci/">geocheck-ci</a> · <a href="/freelancer-tax-calculator/">Freelancer Tax Calculator</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="/site-checklist/llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ------------------------------------------------------------------
+ * CTA_URL — the single place to change where every data-cta link goes.
+ * When Pally's landing page URL is ready, replace this one line.
+ * (The static href="/geo-check/" in the HTML is only the no-JS fallback.)
+ * ------------------------------------------------------------------ */
+var CTA_URL = "/geo-check/";
+
+var LS_CHECKS = "opsstack-ai-checklist-v1";
+var LS_LANG = "opsstack-ai-checklist-lang";
+var TOTAL = 10;
+
+var TITLE = {
+  ko: "내 사이트가 AI 검색에 잡히는지 10개 항목으로 점검 — AI Search Checklist | OpsStack Lab",
+  en: "Is your site visible to AI search? A 10-point check — OpsStack Lab"
+};
+var DESC = {
+  ko: "robots.txt, XML 사이트맵, 구조화 데이터(JSON-LD), 제목 구조, 첫 문단 답변, 저자·사업자 정보, llms.txt까지. 브라우저와 페이지 소스만으로 확인하는 AI 검색 대응 10개 항목 체크리스트(한국어·영어). 체크 상태 저장과 인쇄·PDF 지원, 이메일 불필요.",
+  en: "A 10-point AI search checklist — crawler access, XML sitemap, JSON-LD, headings, first-paragraph answers, visible business info and llms.txt — checked with just a browser and view-source. Saves progress, prints or saves to PDF, no email required."
+};
+
+var root = document.documentElement;
+var boxes = Array.prototype.slice.call(document.querySelectorAll(".item-input"));
+var countEl = document.getElementById("count");
+var barFill = document.getElementById("barFill");
+var progressbar = document.getElementById("progressbar");
+var progressBox = document.getElementById("progressBox");
+var resetBtn = document.getElementById("resetBtn");
+
+function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function safeSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+/* ?ref=... arrives from Threads, blog, Pinterest or Etsy posts.
+ * Anything outside [A-Za-z0-9_-] is dropped; without ?ref the page works as is. */
+var REF = "";
+try {
+  var rawRef = new URLSearchParams(window.location.search).get("ref") || "";
+  REF = rawRef.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24);
+} catch(e) {}
+
+function applyCta(){
+  var href = CTA_URL;
+  if (REF) href += (href.indexOf("?") === -1 ? "?" : "&") + "ref=" + encodeURIComponent(REF);
+  var links = document.querySelectorAll("a[data-cta]");
+  for (var i = 0; i < links.length; i++) links[i].setAttribute("href", href);
+}
+
+function savedChecks(){
+  var raw = safeGet(LS_CHECKS);
+  if (!raw) return [];
+  try {
+    var arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(function(n){ return typeof n === "number" && n >= 0 && n < TOTAL; });
+  } catch(e){ return []; }
+}
+
+function updateProgress(){
+  var n = 0;
+  boxes.forEach(function(b){
+    var item = b.closest(".item");
+    if (b.checked) n++;
+    if (item) item.classList.toggle("done", b.checked);
+  });
+  if (countEl) countEl.textContent = n + " / " + TOTAL;
+  var pct = Math.round(n / TOTAL * 100);
+  if (barFill) barFill.style.width = pct + "%";
+  if (progressbar) {
+    progressbar.setAttribute("aria-valuenow", String(n));
+    progressbar.setAttribute("aria-valuetext", n + " / " + TOTAL);
+  }
+  if (progressBox) progressBox.classList.toggle("complete", n === TOTAL);
+}
+
+function saveChecks(){
+  var arr = [];
+  boxes.forEach(function(b){ if (b.checked) arr.push(Number(b.getAttribute("data-index"))); });
+  safeSet(LS_CHECKS, JSON.stringify(arr));
+}
+
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+function updatePrintMeta(){
+  var el = document.getElementById("printMeta");
+  if (!el) return;
+  var lang = root.getAttribute("data-lang") === "en" ? "en" : "ko";
+  var n = 0;
+  boxes.forEach(function(b){ if (b.checked) n++; });
+  var d = new Date();
+  var date = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  var url = "https://whdgus1021-png.github.io/site-checklist/";
+  el.textContent = lang === "en"
+    ? url + " · printed " + date + " · checked " + n + " of " + TOTAL
+    : url + " · 인쇄 " + date + " · 확인 " + n + " / " + TOTAL;
+}
+
+function applyLang(lang, persist){
+  lang = lang === "en" ? "en" : "ko";
+  root.setAttribute("data-lang", lang);
+  root.setAttribute("lang", lang);
+  document.title = TITLE[lang];
+  var md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute("content", DESC[lang]);
+  var btns = document.querySelectorAll("[data-lang-set]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang-set") === lang ? "true" : "false");
+  }
+  updatePrintMeta();
+  if (persist) safeSet(LS_LANG, lang);
+}
+
+var initialLang = safeGet(LS_LANG);
+if (initialLang !== "ko" && initialLang !== "en") {
+  var navLang = (navigator.language || "ko").toLowerCase();
+  initialLang = navLang.indexOf("ko") === 0 ? "ko" : "en";
+}
+
+var saved = savedChecks();
+boxes.forEach(function(b){
+  var idx = Number(b.getAttribute("data-index"));
+  b.checked = saved.indexOf(idx) !== -1;
+  b.addEventListener("change", function(){
+    saveChecks();
+    updateProgress();
+    updatePrintMeta();
+  });
+});
+
+applyCta();
+updateProgress();
+applyLang(initialLang, false);
+updatePrintMeta();
+
+var langBtns = document.querySelectorAll("[data-lang-set]");
+for (var j = 0; j < langBtns.length; j++) {
+  (function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang-set"), true); });
+  })(langBtns[j]);
+}
+
+var printBtns = document.querySelectorAll("[data-print]");
+for (var k = 0; k < printBtns.length; k++) {
+  printBtns[k].addEventListener("click", function(){
+    updatePrintMeta();
+    window.print();
+  });
+}
+
+if (resetBtn) {
+  resetBtn.addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    saveChecks();
+    updateProgress();
+    updatePrintMeta();
+  });
+}
+
+window.addEventListener("beforeprint", updatePrintMeta);
+})();
+</script>
+</body>
+</html>
