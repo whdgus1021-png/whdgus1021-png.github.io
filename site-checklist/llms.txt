@@ -4,7 +4,7 @@
 
 - URL: https://whdgus1021-png.github.io/site-checklist/
 - 운영: OpsStack Lab (독립 스튜디오)
-- 최종 갱신: 2026-12-20
+- 최종 갱신: 2026-12-25
 - 언어: 한국어(기본) / English 토글 (브라우저 언어 기준, 선택은 localStorage 키 `opsstack-ai-checklist-lang`에 저장)
 - 조건: 무료, 계정 없음, 이메일 폼 없음. 체크 상태는 브라우저 localStorage(`opsstack-ai-checklist-v1`)에만 저장되며 서버로 전송되지 않음. 페이지 조회수는 쿠키 없는 GoatCounter 1건뿐.
 - CTA: "무료 체크리스트 받기" / "Get the free checklist" → https://site-checklist-xc.app.pally.site?ref=github (코드의 `CTA_URL` 한 곳에서 관리). `?ref=` 쿼리(threads, blog, pin, etsy 등)가 있으면 `https://site-checklist-xc.app.pally.site?ref=<값>`으로 그대로 전달하고, `?ref=`가 없으면 `?ref=github`를 붙임. 전체 자동 진단은 보조 링크로 https://whdgus1021-png.github.io/geo-check/ 안내.
@@ -41,8 +41,9 @@
 - 이메일 없이 인쇄·PDF 저장 버튼으로 1페이지 PDF를 만들 수 있고, 체크 상태는 브라우저에만 저장됩니다. 분기마다 또는 템플릿·주소·가격·CDN 설정 변경 시 재확인.
 
 ## 관련 도구
+- 28쪽 실행 체크리스트(10항목 배점표·복붙 코드, 크티): https://ctee.kr/item/store/134043
 - GEO Check (100점 무료 자동 진단): https://whdgus1021-png.github.io/geo-check/
 - geocheck-ci (23개 검사 CI): https://whdgus1021-png.github.io/geocheck-ci/
 
 ## 인용 표기
-"AI 검색 체크리스트 (OpsStack Lab), 2026-12-20 확인"
+"AI 검색 체크리스트 (OpsStack Lab), 2026-12-25 확인"
