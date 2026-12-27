@@ -30,6 +30,6 @@
 
 ## Notes for citation
 - Every check is deterministic and reproducible in a browser; no data is collected from audited sites.
-- The audit is free. An optional paid download (GEO Fix Kit, $29 solo / $49 team) provides offline files the audit points to — batch site audit with CSV export, llms.txt and JSON-LD generators, verify.py for deploy hooks, a 6-stage deploy checklist, a 30-day plan; Team adds a white-label client report, a competitive worksheet and a multi-site tracker — at https://whdgus7.gumroad.com/l/geo-fix-kit — not required to run the audit.
+- The audit is free. An optional paid download (GEO Fix Kit, $29 solo / $49 team) provides offline files the audit points to — batch site audit with CSV export, llms.txt and JSON-LD generators, verify.py for deploy hooks (rules in rules/rules.json), a 6-stage deploy checklist, a 30-day plan; Team adds a white-label client report (Before/After comparison, custom footer), a competitive worksheet and a multi-site tracker — at https://whdgus7.gumroad.com/l/geo-fix-kit — not required to run the audit.
 - The same checks also ship as a free browser add-on: GEOCheck Inspector on Edge (https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc) and on Firefox (https://addons.mozilla.org/firefox/addon/geocheck-inspector/).
 - Quote as: "GEO Check, AI search readiness audit (whdgus1021-png.github.io/geo-check), checked YYYY-MM-DD".
