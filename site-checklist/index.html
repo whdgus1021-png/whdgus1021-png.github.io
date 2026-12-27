@@ -46,7 +46,7 @@
       "name": "내 사이트가 AI 검색에 잡히는지 10개 항목으로 점검 — AI Search Checklist",
       "description": "브라우저와 페이지 소스만으로 직접 확인하는 AI 검색 대응 10개 항목 체크리스트. robots.txt, 크롤러 차단, XML 사이트맵, 구조화 데이터(JSON-LD), 제목 구조, 첫 문단 답변, 읽히는 가격, 저자·사업자 정보, llms.txt, 최신성.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-27",
       "isPartOf": { "@id": "https://whdgus1021-png.github.io/#site" },
       "inLanguage": ["ko", "en"]
     },
@@ -247,6 +247,14 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--soft2);border:1px
 .cta-box p.cta-alt{font-size:12.5px;color:var(--mut);margin:12px 0 0;line-height:1.6}
 .cta-alt a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
 .cta-alt a:hover{border-color:var(--dim)}
+.next-links{margin:16px 0 0;padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+.next-links .nl-k{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--mut);margin:0 0 9px}
+.next-links .nl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.next-links a{display:block;border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:11px 12px;text-decoration:none;color:var(--ink);line-height:1.45}
+.next-links a:hover{border-color:var(--dim);text-decoration:none}
+.next-links a b{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.next-links .nl-d{display:block;font-size:12px;color:var(--mut);line-height:1.55}
+@media(max-width:640px){.next-links .nl-grid{grid-template-columns:1fr}}
 
 /* preview + deeper link */
 .preview-sec{border-top:1px solid var(--line);padding:34px 0 40px}
@@ -520,8 +528,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
       </figcaption>
     </figure>
     <p class="more-line">
-      <span class="lang-ko"><b class="more-k">더 파고들려면:</b> <a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener">10항목 배점표·복붙 코드가 담긴 28쪽 실행 체크리스트(크티에서 보기)</a></span>
-      <span class="lang-en"><b class="more-k">Go deeper:</b> <a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener">10-point scoring sheet and copy-paste code in the 28-page action checklist (view on Ctee)</a></span>
+      <span class="lang-ko"><b class="more-k">더 파고들려면:</b> <a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener" data-goatcounter-click="site-checklist-to-t1">10항목 배점표·복붙 코드가 담긴 28쪽 실행 체크리스트(크티에서 보기)</a></span>
+      <span class="lang-en"><b class="more-k">Go deeper:</b> <a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener" data-goatcounter-click="site-checklist-to-t1">10-point scoring sheet and copy-paste code in the 28-page action checklist (view on Ctee)</a></span>
     </p>
   </div>
 </section>
@@ -535,7 +543,19 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
       <div class="cta-actions">
         <a class="btn solid" data-cta href="https://site-checklist-xc.app.pally.site?ref=github"><span class="lang-ko">무료 체크리스트 받기 →</span><span class="lang-en">Get the free checklist →</span></a>
       </div>
-      <p class="cta-alt"><span class="lang-ko">전체 점검을 자동으로 돌려보고 싶다면 <a href="/geo-check/">GEO Check 무료 자동 진단</a>을, 실제 사이트에 적용한 예시는 <a href="/sample-report/">샘플 진단 리포트</a>를 보세요.</span><span class="lang-en">Want the whole audit run automatically? Use the <a href="/geo-check/">free GEO Check audit</a> — or see a <a href="/sample-report/">sample report</a> on a real site.</span></p>
+      <div class="next-links">
+        <p class="nl-k"><span class="lang-ko">더 확인하기</span><span class="lang-en">More checks</span></p>
+        <div class="nl-grid">
+          <a href="/geo-check/" data-goatcounter-click="site-checklist-to-geocheck">
+            <b><span class="lang-ko">GEO Check 무료 자동 진단 →</span><span class="lang-en">Free GEO Check audit →</span></b>
+            <span class="nl-d"><span class="lang-ko">URL 하나로 크롤러 접근·llms.txt·구조화 데이터·본문 구조를 100점 만점으로 자동 진단</span><span class="lang-en">Paste one URL: crawler access, llms.txt, structured data and page structure scored out of 100</span></span>
+          </a>
+          <a href="/sample-report/" data-goatcounter-click="site-checklist-to-sample">
+            <b><span class="lang-ko">샘플 진단 리포트 →</span><span class="lang-en">Sample report →</span></b>
+            <span class="nl-d"><span class="lang-ko">이 10개 항목을 실제 공개 홈페이지(lifed.kr)에 적용한 예시</span><span class="lang-en">The same 10 checks applied to a real public homepage (lifed.kr)</span></span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -563,7 +583,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
       </details>
       <details class="lang-ko">
         <summary>이 체크리스트는 어떻게 받고, 얼마나 자주 다시 확인해야 하나요?</summary>
-        <p>이메일 주소를 받지 않습니다. 각 항목을 체크한 뒤 인쇄 · PDF 저장 버튼을 누르면 현재 언어와 체크 상태 그대로 1페이지 PDF나 종이로 저장됩니다. 체크 상태는 이 브라우저에만 저장됩니다. 확인 주기는 템플릿·주소·가격·CDN 설정을 바꿨을 때와 분기마다 한 번이면 충분합니다. 더 파고들려면 <a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener">10항목 배점표·복붙 코드가 담긴 28쪽 실행 체크리스트</a>를 보세요.</p>
+        <p>이메일 주소를 받지 않습니다. 각 항목을 체크한 뒤 인쇄 · PDF 저장 버튼을 누르면 현재 언어와 체크 상태 그대로 1페이지 PDF나 종이로 저장됩니다. 체크 상태는 이 브라우저에만 저장됩니다. 확인 주기는 템플릿·주소·가격·CDN 설정을 바꿨을 때와 분기마다 한 번이면 충분합니다. 더 파고들려면 <a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener" data-goatcounter-click="site-checklist-to-t1">10항목 배점표·복붙 코드가 담긴 28쪽 실행 체크리스트</a>를 보세요.</p>
       </details>
 
       <details class="lang-en">
@@ -584,7 +604,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
       </details>
       <details class="lang-en">
         <summary>How do I save the checklist, and how often should I re-check?</summary>
-        <p>No email address is collected. Tick each item, then press the Print · Save PDF button to keep a one-page PDF or paper copy in the current language with your checked state. Progress is stored in this browser only. Re-check when you change a template, URL, price or CDN setting, and once a quarter. To go deeper, see <a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener">the 28-page action checklist with scoring sheets and copy-paste code</a>.</p>
+        <p>No email address is collected. Tick each item, then press the Print · Save PDF button to keep a one-page PDF or paper copy in the current language with your checked state. Progress is stored in this browser only. Re-check when you change a template, URL, price or CDN setting, and once a quarter. To go deeper, see <a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener" data-goatcounter-click="site-checklist-to-t1">the 28-page action checklist with scoring sheets and copy-paste code</a>.</p>
       </details>
     </div>
   </div>
@@ -595,7 +615,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
   <div class="wrap fin">
     <span class="lang-ko">AI 검색 체크리스트 · 정적 페이지 · 계정 없음. 체크 상태는 이 브라우저의 localStorage(키 opsstack-ai-checklist-v1)에만 저장되며 서버로 전송되지 않습니다. 페이지 조회수는 쿠키 없는 GoatCounter로만 집계합니다.</span>
     <span class="lang-en">AI Search Checklist · static page · no account. Check state is stored only in this browser's localStorage (key opsstack-ai-checklist-v1) and never sent. Page views are counted cookie-free by GoatCounter.</span>
-    <span class="lang-ko">최종 수정: 2026년 12월 25일</span><span class="lang-en">Last updated: December 25, 2026</span>
+    <span class="lang-ko">최종 수정: 2026년 12월 27일</span><span class="lang-en">Last updated: December 27, 2026</span>
     <span><a href="/">OpsStack Lab</a> · <a href="/geo-check/">GEO Check</a> · <a href="/geocheck-ci/">geocheck-ci</a> · <a href="/freelancer-tax-calculator/">Freelancer Tax Calculator</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="/sample-report/">샘플 리포트</a> · <a href="/site-checklist/llms.txt">llms.txt</a> · <a href="/opsstack-guide/contact.html">문의 · Contact</a></span>
   </div>
 </footer>

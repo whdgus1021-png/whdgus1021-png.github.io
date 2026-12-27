@@ -38,7 +38,7 @@
       "url": "https://whdgus1021-png.github.io/geo-check/",
       "isPartOf": { "@type": "WebSite", "name": "GEO Check", "url": "https://whdgus1021-png.github.io/geo-check/" },
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-27",
       "inLanguage": "en"
     },
     {
@@ -56,7 +56,8 @@
         "100-point citation-readiness scorecard and a downloadable Markdown report",
         "Head-to-head comparison against a competitor URL on 17 signals",
         "Paste-ready robots.txt diff, llms.txt and JSON-LD generated from the audited page",
-        "Citation-path simulation per engine and an impact-by-effort fix order"
+        "Citation-path simulation per engine and an impact-by-effort fix order",
+        "Copy Fix Prompt: the failing and warning checks plus generated files copied as a prompt for a coding assistant"
       ]
     },
     {
@@ -391,6 +392,18 @@ pre.diff .ctx{display:block;color:var(--dim)}
 .buy a.ghost{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 16px;height:42px;line-height:40px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink2)}
 .buy a.ghost:hover{border-color:#b9c0c6;text-decoration:none}
 .buy .fine{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.03em}
+.kit p.diff{font-size:12.5px;line-height:1.65;color:var(--ink2);border-left:2px solid var(--ink);padding-left:12px;margin:0 0 14px;max-width:74ch}
+.kit p.files{font-size:12px;line-height:1.7;color:var(--ink2);background:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:10px 12px;margin:0 0 14px;max-width:none}
+.kit p.files b{color:var(--ink)}
+.kit code,.fixprompt code,.nxt-c code{font-family:var(--mono);font-size:.88em;background:var(--soft2);border:1px solid var(--line2);border-radius:3px;padding:.5px 4px;color:var(--ink)}
+.ko-bridge{margin:10px 0 0;font-size:12.5px;color:var(--mut);line-height:1.6}
+.ko-bridge a{color:var(--ink2);border-bottom:1px solid var(--line)}
+.ko-bridge a:hover{border-color:var(--dim);text-decoration:none}
+.fixprompt{margin:14px 16px 16px;padding:13px 15px;border:1px solid var(--line);border-radius:5px;background:var(--soft);display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.fixprompt p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2);max-width:60ch}
+.fixprompt p b{color:var(--ink);font-weight:600}
+.fixprompt button{appearance:none;flex:none;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:4px;padding:0 16px;height:38px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;font-weight:600;cursor:pointer}
+.fixprompt button:hover{background:#20272e}
 
 /* static sections */
 section.doc{padding:46px 0 0}
@@ -448,6 +461,7 @@ footer a{color:var(--mut)}
     <h1>Can an answer engine read, parse and cite this site?</h1>
     <p class="lede">Enter a URL. GEO Check fetches four public files in your browser (the page HTML, <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code>) and scores what an assistant actually receives: which crawler agents your rules admit, whether a machine-readable map exists and is structured, which schema types parse, and whether the page contains a passage worth quoting.</p>
     <p class="hint" style="margin-top:12px">Prefer the toolbar to the tab? The same checks ship as a browser add-on — <a href="https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc" target="_blank" rel="noopener">GEOCheck Inspector on Edge Add-ons</a> or <a href="https://addons.mozilla.org/firefox/addon/geocheck-inspector/" target="_blank" rel="noopener">on Firefox Add-ons</a>, free, active-tab only, nothing collected.</p>
+    <p class="ko-bridge">한국어 방문자: 먼저 <a href="/site-checklist/" data-goatcounter-click="geo-check-to-checklist">10개 항목 무료 체크리스트</a>로 직접 확인하거나, <a href="/sample-report/" data-goatcounter-click="geo-check-to-sample">실제 사이트 샘플 진단 리포트</a>를 볼 수 있습니다.</p>
   </section>
 
   <section class="panel" id="audit">
@@ -527,6 +541,10 @@ footer a{color:var(--mut)}
       <div class="mx" id="mx"></div>
       <div class="road" id="road"></div>
       <p class="cap">Impact is the points the check is worth in this rubric, half weight for a warning. Effort is an estimate of the hands-on time to make the change, not calendar time. Order is impact first, then effort.</p>
+      <div class="fixprompt">
+        <p><b>Fix list as a prompt.</b> Copies this run's failing and warning checks — with the fix lines and the files generated from this page — for Cursor, Claude or any coding assistant.</p>
+        <button type="button" id="copyPrompt" data-goatcounter-click="geo-check-copy-prompt" data-goatcounter-title="Copy Fix Prompt">Copy Fix Prompt (for Cursor / Claude / coding assistant)</button>
+      </div>
       <div class="next"><p id="nextLine"></p><a href="#kit">Files for the rest of the list</a></div>
     </div>
 
@@ -536,17 +554,22 @@ footer a{color:var(--mut)}
         <div class="nxt-c">
           <p class="k">free · GitHub Action</p>
           <h4>geocheck-ci: the same checks on every deploy</h4>
-          <p>The next template change can undo everything above without anyone noticing. This runs the
-            same audit in the workflow and fails the build when the score regresses: 23 checks, 8 citation
-            crawlers, SARIF for code scanning. Free and MIT; Pro adds the baseline diff. Listed on the
+          <p>A one-off scan or a PDF is a snapshot from today; the next template change can silently undo it.
+            This runs the same audit in the workflow and fails the build when the score regresses: 23 checks,
+            8 citation crawlers, Markdown / JUnit / SARIF reports. Free and MIT; Pro adds the baseline diff
+            (<code>compare</code>) so each pull request carries its own before/after gate. Listed on the
             <a href="https://github.com/marketplace/actions/geocheck-ci">GitHub Marketplace</a>.</p>
           <a class="go" href="/geocheck-ci/">Add the workflow →</a>
         </div>
         <div class="nxt-c">
-          <p class="k">$29 · one-time files</p>
+          <p class="k">$29 solo · $49 team · 30-day refund</p>
           <h4>GEO Fix Kit: the pages you have not opened</h4>
-          <p>One URL is fixed. This generates llms.txt, robots additions and JSON-LD for a whole sitemap
-            offline, with a checklist and a verifier for after the deploy. Solo $29, team $49.</p>
+          <p>One URL is fixed. The kit is 15 offline files that run from disk with no account:
+            <code>tools/site-audit.html</code> scores a URL list or a sitemap in one batch and exports CSV,
+            <code>llms-txt-generator.html</code> writes llms.txt + llms-full.txt,
+            <code>jsonld-builder.html</code> builds 5 schema types, and <code>verify.py</code> re-checks the
+            live files after deploy. By hand, a 20-page sitemap is 20 runs in this tab; here it is one list.
+            Team adds a white-label client report and a multi-site tracker.</p>
           <a class="go line" href="#kit">What is in the kit →</a>
         </div>
         <div class="nxt-c">
@@ -625,22 +648,24 @@ footer a{color:var(--mut)}
       <div class="kb">
         <h4>What this page already gives you, and the part it cannot.</h4>
         <p>The audit above is complete for one URL and free: every finding, the competitor gap, the four artifacts generated from your own page, and the report. What a single tab cannot do is repeat that across a sitemap, verify the result after deploy, or hand a client something with your name on it. That is what the kit is: the same logic as files you run offline, over a whole site.</p>
+        <p class="diff"><b>Not another one-off scan or PDF.</b> A free scan or a PDF is a snapshot of one page today. The kit is the files around it that keep working: <code>tools/verify.py</code> exits 1 when a required file is missing, so a deploy hook can run it on every release; the 6-stage checklist records what was verified and how to roll back; and Team adds a white-label client report plus <code>audit/multi-site-tracker.csv</code> — one row per site per run, so the before/after history stays on record. The CI gate itself is <a href="/geocheck-ci/">geocheck-ci</a> above.</p>
         <table>
           <thead><tr><th>Work</th><th>Free audit (this page)</th><th>Solo $29</th><th>Team $49</th></tr></thead>
           <tbody>
             <tr><td>One page, 100-point score</td><td>Yes</td><td>Yes, offline</td><td>Yes, offline</td></tr>
-            <tr><td>Head-to-head vs competitor</td><td>Yes</td><td>Worksheet + tracker</td><td>Worksheet + tracker</td></tr>
-            <tr><td>llms.txt / robots / JSON-LD</td><td>One page, copy by hand</td><td>Batch generator, site-wide</td><td>Batch + JSON-LD library</td></tr>
-            <tr><td>Pages per run</td><td>1</td><td>Sitemap list, unlimited</td><td>Sitemap list, unlimited</td></tr>
-            <tr><td>Post-deploy verification</td><td>Re-run by hand</td><td>Checklist with commands</td><td>Verifier script + history sheet</td></tr>
-            <tr><td>Client deliverable</td><td>Markdown / PDF, yours</td><td>Audit template</td><td>White-label report template</td></tr>
+            <tr><td>Pages per run</td><td>One URL per run</td><td>URL list or sitemap, CSV export</td><td>URL list or sitemap, CSV export</td></tr>
+            <tr><td>Head-to-head vs competitor</td><td>Yes, second URL</td><td>&mdash;</td><td>Worksheet + tracker</td></tr>
+            <tr><td>llms.txt / robots / JSON-LD</td><td>One page, copy by hand</td><td>Generators + 5 JSON-LD files</td><td>Same files</td></tr>
+            <tr><td>Post-deploy verification</td><td>Re-run by hand</td><td>verify.py + 6-stage checklist</td><td>Same + multi-site tracker</td></tr>
+            <tr><td>Client deliverable</td><td>Markdown / PDF, yours</td><td>Audit template (one sheet per site)</td><td>+ white-label client report</td></tr>
             <tr><td>Multi-site</td><td>&mdash;</td><td>1 client</td><td>Unlimited, tracker included</td></tr>
           </tbody>
         </table>
-        <p class="not">Comparable AI-visibility subscriptions start at &euro;29/month (Otterly Lite) and $95/month (Peec AI Starter) for prompt tracking this tool does not attempt. The kit is a one-time file set for the mechanical work, with a 30-day refund and no account.</p>
+        <p class="files"><b>What is in the ZIP — Solo, 15 files:</b> <code>tools/site-audit.html</code> (URL list or sitemap, CSV export) · <code>tools/llms-txt-generator.html</code> (llms.txt + llms-full.txt) · <code>tools/jsonld-builder.html</code> (5 schema types, required-field validation) · <code>tools/verify.py</code> (post-deploy check, exit code for CI) · <code>snippets/robots-ai-allow.txt</code> · <code>snippets/llms.txt.example</code> · 5 <code>snippets/jsonld/*.json</code> · <code>checklists/deploy-checklist.md</code> (6 stages, with rollback) · <code>plans/30-day-ai-visibility-plan.md</code> · <code>audit/audit-template.md</code> · <code>START-HERE.txt</code>. <b>Team adds 3 files:</b> <code>tools/client-report.html</code> (paste an audit .md, get a white-label, print-ready client report) · <code>audit/competitive-worksheet.md</code> (17-signal gap sheet) · <code>audit/multi-site-tracker.csv</code> (one row per site per run).</p>
+        <p class="not">By hand, this tab checks one URL per run — a 20-page sitemap is 20 runs. In the kit, <code>tools/site-audit.html</code> takes the URL list or the sitemap address in one batch run offline. Comparable AI-visibility subscriptions start at &euro;29/month (Otterly Lite) and $95/month (Peec AI Starter) for prompt tracking this tool does not attempt. The kit is a one-time file set for the mechanical work, with a 30-day refund and no account.</p>
         <div class="buy">
-          <a class="primary" id="buy-solo" href="https://whdgus7.gumroad.com/l/geo-fix-kit" target="_blank" rel="noopener">Solo &mdash; $29</a>
-          <a class="ghost" id="buy-team" href="https://whdgus7.gumroad.com/l/geo-fix-kit-team" target="_blank" rel="noopener">Team &mdash; $49</a>
+          <a class="primary" id="buy-solo" href="https://whdgus7.gumroad.com/l/geo-fix-kit" target="_blank" rel="noopener" data-goatcounter-click="geo-check-to-solo">Solo &mdash; $29</a>
+          <a class="ghost" id="buy-team" href="https://whdgus7.gumroad.com/l/geo-fix-kit-team" target="_blank" rel="noopener" data-goatcounter-click="geo-check-to-team">Team &mdash; $49</a>
           <span class="fine">Gumroad checkout &middot; ZIP delivered immediately &middot; 30-day refund</span>
         </div>
       </div>
@@ -712,7 +737,7 @@ footer a{color:var(--mut)}
 <footer>
   <div class="wrap fin">
     <span>GEO Check · static page · no account, no cookies, no server-side logging of audited URLs. Page views counted without cookies.</span>
-    <span><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/coupang-pick-hub/">Price Log</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a> · <a href="/geo-check/privacy.html">Privacy</a> · <a href="/sample-report/">Sample report</a> · <a href="/opsstack-guide/contact.html">Contact</a></span>
+    <span><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/coupang-pick-hub/">Price Log</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="https://whdgus7.gumroad.com" target="_blank" rel="noopener">Store</a> · <a href="/geo-check/privacy.html">Privacy</a> · <a href="/sample-report/" data-goatcounter-click="geo-check-to-sample">Sample report</a> · <a href="/opsstack-guide/contact.html">Contact</a></span>
   </div>
 </footer>
 
@@ -2109,6 +2134,78 @@ function buildMarkdown(){
   return L.join("\n");
 }
 
+/* ---------------- coding-assistant prompt ---------------- */
+function plainText(s){
+  return String(s==null?"":s).replace(/<[^>]+>/g,"").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+}
+function buildFixPrompt(){
+  var res=S.score||scoreAll(S.checks);
+  var g=gradeOf(res.pct);
+  var L=[];
+  var page=(S.mode==="url"&&S.target)?S.target:(S.host||"pasted source (no URL)");
+  var items=S.checks.filter(function(c){ return !c.skip && (c.sev==="fail"||c.sev==="warn"); })
+    .map(function(c){ return {c:c, impact:Math.round((c.sev==="fail"?c.w:c.w*0.5)*10)/10, eff:effortOf(c)}; })
+    .sort(function(a,b){ return (b.impact-a.impact)||(a.eff-b.eff); });
+  var passing=S.checks.filter(function(c){ return !c.skip && c.sev==="pass"; });
+  var auditUrl="https://whdgus1021-png.github.io/geo-check/"+(S.mode==="url"&&S.target?"?url="+encodeURIComponent(S.target):"");
+
+  L.push("You are fixing a web page so AI answer engines (ChatGPT search, Perplexity, Claude) can read, parse and cite it.");
+  L.push("Make the smallest changes in my codebase that resolve the items below. Keep the existing design, copy and facts: do not invent business details, numbers, reviews, URLs or schema fields that are not already on the page.");
+  L.push("");
+  L.push("Page: "+page);
+  L.push("Audit: GEO Check (https://whdgus1021-png.github.io/geo-check/) — "+res.pct+"/100, grade "+g.g+" ("+res.earned+" of "+res.possible+" observable points), checked "+S.stamp+"; input mode: "+S.mode+".");
+  L.push("");
+
+  if(!items.length){
+    L.push("No check in this run is failing or warning.");
+    if(S.mode==="robots") L.push("Only robots.txt was read, so the page HTML, llms.txt and JSON-LD checks were not evaluated. Confirm with a full URL or HTML audit before treating the page as done.");
+    if(passing.length){
+      L.push("");
+      L.push("Checks already passing — keep them passing:");
+      passing.forEach(function(c){ L.push("- "+plainText(c.title)); });
+    }
+    L.push("");
+    L.push("After any change, re-run the audit: "+auditUrl);
+    return L.join("\n");
+  }
+
+  L.push("FIX THESE "+items.length+" ITEM"+(items.length===1?"":"S")+", IN THIS ORDER (highest impact first, then lowest effort):");
+  L.push("");
+  items.forEach(function(it,i){
+    var c=it.c;
+    L.push((i+1)+". ["+(c.sev==="fail"?"FAIL":"WARNING")+" · "+CATS[c.cat].label+" · +"+it.impact+" pts · ~"+it.eff+" min] "+plainText(c.title));
+    L.push("   What the audit found: "+plainText(c.detail));
+    if(c.fix) L.push("   What to change: "+plainText(c.fix));
+    if(c.fixCode){
+      L.push("   Suggested file (generated from this page — review before deploying):");
+      String(c.fixCode).replace(/\n+$/,"").split("\n").forEach(function(ln){ L.push("     "+ln); });
+    }
+    L.push("");
+  });
+
+  var patches=[];
+  var rb=$("snip-robots"), lm=$("snip-llms"), jl=$("snip-jsonld");
+  if(rb && rb.textContent.trim()) patches.push({title:"robots.txt — merge block (keep existing Sitemap: and rules; do not replace the file)", body:rb.textContent.replace(/\n+$/,"")});
+  if(lm && lm.textContent.trim()) patches.push({title:"llms.txt — draft built from this page's title, description, links and question headings", body:lm.textContent.replace(/\n+$/,"")});
+  if(jl && jl.textContent.trim() && !/^\/\/\s*Nothing to add/.test(jl.textContent.trim())) patches.push({title:"JSON-LD — @graph for the types missing from this page", body:jl.textContent.replace(/\n+$/,"")});
+  if(patches.length){
+    L.push("FILES ALREADY GENERATED FROM THIS PAGE (review before deploying):");
+    patches.forEach(function(p){
+      L.push("");
+      L.push("### "+p.title);
+      L.push(p.body);
+    });
+    L.push("");
+  }
+
+  if(passing.length){
+    L.push("CHECKS ALREADY PASSING — do not break them: "+passing.map(function(c){ return plainText(c.title); }).join("; ")+".");
+    L.push("");
+  }
+  L.push("VERIFY: after deploying, re-run the audit at "+auditUrl+" and confirm the score moved. Warnings earn half weight; checks that could not be evaluated are left out of the denominator.");
+  return L.join("\n");
+}
+
 /* ---------------- runners ---------------- */
 function stampNow(){
   var d=new Date();
@@ -2391,6 +2488,12 @@ $("copySummary").addEventListener("click",function(){
   var line=(S.host||"Site")+" — GEO Check "+res.pct+"/100 ("+res.earned+"/"+res.possible+" pts). "+
     Object.keys(CATS).map(function(k){ var c=res.cats[k]; return CATS[k].label+" "+Math.round(c.e)+"/"+Math.round(c.p); }).join(", ")+". "+S.stamp;
   copyText(line,b,"Copied","Copy score line");
+});
+
+$("copyPrompt").addEventListener("click",function(){
+  var b=this;
+  if(!S.checks || !S.checks.length){ toast("Run an audit first — the prompt is built from this page's findings."); return; }
+  copyText(buildFixPrompt(),b,"Copied ✓","Copy Fix Prompt (for Cursor / Claude / coding assistant)");
 });
 
 [].slice.call(document.querySelectorAll("[data-copy]")).forEach(function(btn){

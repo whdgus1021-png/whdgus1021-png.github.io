@@ -66,6 +66,8 @@ All three are mechanical to fix. None of them is a content rewrite project.
 - If the site refuses cross-origin reads, open the page, view its source, and paste it into the
   Paste HTML tab together with robots.txt. The scoring is identical.
 - The result downloads as a Markdown report; a shareable link reproduces the same URL audit.
+- Copy Fix Prompt copies the failing and warning checks, the fix lines and the files generated from
+  that page as one prompt for Cursor, Claude or another coding assistant.
 
 ## 5. Honest limits
 
@@ -79,12 +81,14 @@ All three are mechanical to fix. None of them is a content rewrite project.
 
 ## 6. Optional paid kit
 
-The audit lists what is missing. The GEO Fix Kit is an instantly delivered download containing
-the finished files: two offline HTML generators (llms.txt / llms-full.txt, and a JSON-LD builder
-for five schema types with required-field validation), a merge-safe robots.txt allow block, five
-finished JSON-LD files, a six-stage deploy checklist with rollback, and a 30-day plan. Solo $29,
-Team $49 (adds a multi-site tracker and a client-ready audit sheet). Self-serve; no consulting,
-call or custom work.
+The audit lists what is missing. The GEO Fix Kit is an instantly delivered download of offline
+files that run from disk: a batch site audit (a URL list or a sitemap, with CSV export), an
+llms.txt / llms-full.txt generator, a JSON-LD builder for five schema types with required-field
+validation, verify.py for a post-deploy check and deploy-hook exit code, a merge-safe robots.txt
+allow block, five finished JSON-LD files, a six-stage deploy checklist with rollback, a 30-day
+plan, an audit sheet and START-HERE — 15 files in Solo ($29). Team ($49) adds a white-label,
+print-ready client report, a 17-signal competitive worksheet and a multi-site tracker (one row
+per site per run). Self-serve; no consulting, call or custom work.
 
 Contact and issues: open an issue at
 https://github.com/whdgus1021-png/whdgus1021-png.github.io

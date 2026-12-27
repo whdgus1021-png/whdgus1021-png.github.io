@@ -45,7 +45,7 @@
       "name": "샘플 진단 리포트 — 부산 웹에이전시 홈페이지 10개 항목 점검",
       "description": "무료 체크리스트 10개 항목을 실제 공개 홈페이지(lifed.kr)에 적용한 샘플 진단 리포트. 공개 페이지와 소스만 2026-12-20에 직접 확인했으며 geocheck-ci 자동 검사는 실행하지 않았고 점수는 없습니다.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-27",
       "inLanguage": "ko",
       "isPartOf": { "@id": "https://whdgus1021-png.github.io/#site" },
       "publisher": { "@id": "https://whdgus1021-png.github.io/#org" }
@@ -146,6 +146,21 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--soft2);border:1px
 .btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.solid:hover{background:#20272e}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cmp3{width:100%;min-width:640px;border-collapse:collapse;font-size:13px;background:var(--paper);border:1px solid var(--line)}
+.cmp3 th,.cmp3 td{padding:10px 12px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top;line-height:1.55}
+.cmp3 thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:600;background:var(--soft);white-space:nowrap}
+.cmp3 tbody tr:last-child td{border-bottom:0}
+.cmp3 td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.cmp3 a{color:var(--ink);border-bottom:1px solid var(--line);text-decoration:none}
+.cmp3 a:hover{border-color:var(--dim)}
+.cmp3 .p{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--ink2)}
+.scroll{overflow-x:auto;border-radius:6px;margin:0 0 24px}
+.steps{margin:0 0 8px;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;padding:0 0 0 30px;margin:0 0 9px;font-size:13.5px;color:var(--ink2);line-height:1.65}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10.5px;display:flex;align-items:center;justify-content:center}
+.steps code{font-family:var(--mono);font-size:11.5px;background:var(--soft2);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+.steps a{color:var(--ink2);border-bottom:1px solid var(--line);text-decoration:none}
+.steps a:hover{border-color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font-size:12px;color:var(--mut)}
 .fin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;line-height:1.7}
 .fin>span{max-width:70ch}
@@ -195,7 +210,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
       <li><span class="badge pass">통과</span><span><b>4. 구조화 데이터(JSON-LD)가 있는가</b><span>JSON-LD 블록이 파싱되고 Organization·ProfessionalService·WebSite·WebPage·City·Country·ContactPoint·Offer·Service·ImageObject 등 10개 유형이 확인됐습니다.</span></span></li>
       <li><span class="badge pass">통과</span><span><b>6. 소제목 첫 2~3문장에 답이 있는가</b><span>각 소제목(<code>&lt;h2&gt;</code>) 아래 첫 문단에서 제목이 던진 내용에 답하는 구조가 확인됐습니다.</span></span></li>
     </ul>
-    <p class="checklist-link">기준이 된 10개 항목은 <a href="/site-checklist/">무료 체크리스트</a>에서 그대로 볼 수 있습니다.</p>
+    <p class="checklist-link">기준이 된 10개 항목은 <a href="/site-checklist/" data-goatcounter-click="sample-report-to-checklist">무료 체크리스트</a>에서 그대로 볼 수 있습니다.</p>
   </div>
 </section>
 
@@ -251,13 +266,50 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
 
 <section class="kind" id="next">
   <div class="wrap">
+    <h2>어떤 방법으로 내 사이트를 점검할 수 있나요?</h2>
+    <p class="sec-sub">세 가지는 서로 다른 도구입니다. 직접 확인할지, 자동으로 스캔할지, 배점표와 수정 코드까지 받을지 고르면 됩니다.</p>
+    <div class="scroll">
+      <table class="cmp3">
+        <colgroup><col style="width:17%"><col style="width:43%"><col style="width:19%"><col style="width:21%"></colgroup>
+        <thead><tr><th>방법</th><th>무엇을 하는가</th><th>범위</th><th>비용 · 형식</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="/site-checklist/" data-goatcounter-click="sample-report-to-checklist">무료 10개 체크</a></td>
+            <td>10개 항목을 브라우저와 페이지 소스로 직접 확인하고 체크합니다.</td>
+            <td>내 사이트 1곳 · 직접 판단</td>
+            <td class="p">무료 · 웹 1페이지, 인쇄·PDF</td>
+          </tr>
+          <tr>
+            <td><a href="/geo-check/" data-goatcounter-click="sample-report-to-geocheck">자동 1페이지 스캔</a></td>
+            <td>URL 하나를 넣으면 크롤러 접근·llms.txt·구조화 데이터·본문 구조를 100점 만점으로 자동 진단합니다.</td>
+            <td>1페이지 · 계정 없음</td>
+            <td class="p">무료 · 웹 진단 + Markdown 리포트</td>
+          </tr>
+          <tr>
+            <td><a href="https://ctee.kr/item/store/134043" target="_blank" rel="noopener" data-goatcounter-click="sample-report-to-t1">한국어 실행 체크리스트</a></td>
+            <td>10개 항목 배점표와 붙여넣는 수정 템플릿 10개를 담은 실행 자료입니다.</td>
+            <td>직접 적용 · 한국어</td>
+            <td class="p">₩2,900 · PDF 28쪽 (크티)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5분 안에 내 사이트에서 바로 확인하는 순서는?</h2>
+    <p class="sec-sub">robots.txt부터 순서대로 보면 됩니다. 준비물은 브라우저 하나입니다.</p>
+    <ol class="steps">
+      <li>내 사이트 주소 뒤에 <code>/robots.txt</code>를 붙여 열고 <code>Disallow: /</code>처럼 AI 검색 크롤러를 막는 줄이 있는지 봅니다.</li>
+      <li><a href="/site-checklist/" data-goatcounter-click="sample-report-to-checklist">무료 10개 체크</a>에서 10개 항목을 직접 체크하거나, <a href="/geo-check/" data-goatcounter-click="sample-report-to-geocheck">GEO Check</a>에 URL을 넣어 자동 점수와 고칠 순서를 확인합니다.</li>
+      <li>고칠 항목이 나오면 <a href="/geo-check/" data-goatcounter-click="sample-report-to-geocheck">GEO Check</a>의 패치 미리보기(robots.txt·llms.txt·JSON-LD)를 복사해 적용하고, 다시 돌려 점수가 올랐는지 비교합니다.</li>
+    </ol>
+
     <div class="cta-box">
       <p class="eyebrow" style="margin-bottom:8px">Next step</p>
       <h2>내 사이트도 같은 기준으로 점검해 볼 수 있나요?</h2>
       <p class="sec-sub" style="margin-bottom:0">10개 항목을 직접 확인하려면 무료 체크리스트를, URL 하나로 자동 점검을 돌리려면 GEO Check를 이용하세요. 둘 다 계정 없이 브라우저에서 바로 실행됩니다.</p>
       <div class="actions">
-        <a class="btn solid" href="/site-checklist/">무료 체크리스트 보기 →</a>
-        <a class="btn" href="/geo-check/">GEO Check 자동 진단</a>
+        <a class="btn solid" href="/site-checklist/" data-goatcounter-click="sample-report-to-checklist">무료 체크리스트 보기 →</a>
+        <a class="btn" href="/geo-check/" data-goatcounter-click="sample-report-to-geocheck">GEO Check 자동 진단</a>
         <a class="btn" href="https://ctee.kr/item/store/134043" data-goatcounter-click="sample-report-to-t1">한국어 실행 체크리스트 상품 보기 →</a>
         <a class="btn" href="/opsstack-guide/contact.html">문의하기</a>
       </div>

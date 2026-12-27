@@ -12,6 +12,7 @@
 - [Patch preview](https://whdgus1021-png.github.io/geo-check/): a robots.txt diff naming the matched directive and line, a merge-safe allow block, an llms.txt draft built from the page's own title, description, links and question headings, and a JSON-LD @graph (Organization, WebSite, BreadcrumbList, FAQPage) containing only the blocks the page is missing.
 - [Citation-path simulation](https://whdgus1021-png.github.io/geo-check/): for ChatGPT Search, Perplexity, Claude, Google AI Overviews and Microsoft Copilot, the four steps — index reach, read, passage extraction, attribution — with the first failing step marked. A model, not a live query.
 - [Fix order](https://whdgus1021-png.github.io/geo-check/): every failing and warning check placed by impact (points at stake) and effort (estimated hands-on minutes), with a Markdown report and a print/PDF view.
+- [Copy Fix Prompt](https://whdgus1021-png.github.io/geo-check/): one click copies the failing and warning checks, the fix lines and the files generated from that page as a prompt for Cursor, Claude or any coding assistant.
 
 ## What the score measures
 - [Crawler access — 25 points](https://whdgus1021-png.github.io/geo-check/#coverage): robots.txt, parsed with group selection and longest-match precedence, evaluated for six citation-path agents (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ClaudeBot, Claude-User) and reported with the matched directive and line number.
@@ -29,6 +30,6 @@
 
 ## Notes for citation
 - Every check is deterministic and reproducible in a browser; no data is collected from audited sites.
-- The audit is free. An optional paid download (GEO Fix Kit, $29 solo / $49 team) provides the files the audit points to, at https://whdgus7.gumroad.com/l/geo-fix-kit — not required to run the audit.
+- The audit is free. An optional paid download (GEO Fix Kit, $29 solo / $49 team) provides offline files the audit points to — batch site audit with CSV export, llms.txt and JSON-LD generators, verify.py for deploy hooks, a 6-stage deploy checklist, a 30-day plan; Team adds a white-label client report, a competitive worksheet and a multi-site tracker — at https://whdgus7.gumroad.com/l/geo-fix-kit — not required to run the audit.
 - The same checks also ship as a free browser add-on: GEOCheck Inspector on Edge (https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc) and on Firefox (https://addons.mozilla.org/firefox/addon/geocheck-inspector/).
 - Quote as: "GEO Check, AI search readiness audit (whdgus1021-png.github.io/geo-check), checked YYYY-MM-DD".
