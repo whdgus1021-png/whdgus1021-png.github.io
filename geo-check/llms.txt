@@ -3,7 +3,7 @@
 > A free, no-signup browser tool that fetches a page's HTML, /robots.txt, /llms.txt and /llms-full.txt and scores what an AI answer engine actually receives: crawler permissions, machine-readable map, parsed structured data and extractable page structure, out of 100 points.
 
 ## Run it
-- [Audit a website](https://whdgus1021-png.github.io/geo-check/): enter a URL, or paste page HTML / robots.txt. Fetching and scoring happen in the visitor's browser; no account, no server-side logging.
+- [Audit a website](https://whdgus1021-png.github.io/geo-check/): enter a URL, or paste page HTML / robots.txt. Fetching and scoring happen in the visitor's browser; no account, no server-side logging of the audit. Page views are counted by cookie-free GoatCounter.
 - [GEOCheck Inspector — browser add-on](https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc): the same checks as a browser add-on that scores the tab you are on — Edge Add-ons or Firefox Add-ons (https://addons.mozilla.org/firefox/addon/geocheck-inspector/). Free, `activeTab` + `scripting` only, no host permissions, nothing collected.
 - [Agent skill on Agensi (free)](https://www.agensi.io/r/OPSSTACKLAB?to=/skills/search-readiness-audit-for-small-sites): the same audit as an installable agent skill; affiliate link
 
