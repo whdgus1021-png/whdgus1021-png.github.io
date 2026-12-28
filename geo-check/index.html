@@ -436,6 +436,46 @@ footer a{color:var(--mut)}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 <script data-goatcounter="https://opsstackguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Campaign carry-through: keep utm_* on same-site links and in the URL after the audit run */
+(function(){
+  var KEYS=["utm_source","utm_medium","utm_campaign"];
+  var found={}; var has=false;
+  try{
+    var q=new URLSearchParams(location.search);
+    KEYS.forEach(function(k){ var v=q.get(k); if(v){ found[k]=v.slice(0,80); has=true; } });
+  }catch(e){}
+  var STORE="opsstack_utm_v1";
+  try{
+    if(has){ sessionStorage.setItem(STORE, JSON.stringify(found)); }
+    else{
+      var raw=sessionStorage.getItem(STORE);
+      if(raw){ var o=JSON.parse(raw); if(o&&typeof o==="object"){ var any=false; KEYS.forEach(function(k){ if(o[k]){ found[k]=String(o[k]).slice(0,80); any=true; } }); if(any) has=true; } }
+    }
+  }catch(e){}
+  window.opsstackUtmParams=function(){ return found; };
+  window.opsstackUtmQS=function(prefix){
+    var s=""; if(!has) return s;
+    KEYS.forEach(function(k){ if(found[k]) s+=(prefix||"&")+k+"="+encodeURIComponent(found[k]); });
+    return s;
+  };
+  function apply(){
+    if(!has) return;
+    var links=document.querySelectorAll("a[href]");
+    for(var i=0;i<links.length;i++){
+      var a=links[i], h=a.getAttribute("href");
+      if(!h||h.charAt(0)==="#") continue;
+      if(/^(mailto:|tel:|javascript:|data:)/i.test(h)) continue;
+      var u; try{ u=new URL(h, location.href); }catch(e){ continue; }
+      if(u.origin!==location.origin) continue;
+      var changed=false;
+      KEYS.forEach(function(k){ if(found[k]&&!u.searchParams.has(k)){ u.searchParams.set(k, found[k]); changed=true; } });
+      if(changed) a.setAttribute("href", u.pathname+u.search+u.hash);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", apply); else apply();
+})();
+</script>
 </head>
 <body>
 <header class="hdr">
@@ -2370,7 +2410,7 @@ function runUrl(){
   }).then(function(){
     running=false; setBusy(false);
     if(S&&S.checks.length){
-      try{ history.replaceState(null,"",location.pathname+"?url="+encodeURIComponent(S.target)); }catch(e){}
+      try{ history.replaceState(null,"",location.pathname+"?url="+encodeURIComponent(S.target)+(window.opsstackUtmQS?window.opsstackUtmQS("&"):"")); }catch(e){}
     }
   });
 }

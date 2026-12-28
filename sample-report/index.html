@@ -20,6 +20,46 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230e1116'/%3E%3Cpath d='M20 44V20h24v24z' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="alternate" type="text/plain" href="/sample-report/llms.txt" title="Summary for LLM agents">
 <script data-goatcounter="https://opsstackguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Campaign carry-through: keep utm_* on same-site links and in the URL after the audit run */
+(function(){
+  var KEYS=["utm_source","utm_medium","utm_campaign"];
+  var found={}; var has=false;
+  try{
+    var q=new URLSearchParams(location.search);
+    KEYS.forEach(function(k){ var v=q.get(k); if(v){ found[k]=v.slice(0,80); has=true; } });
+  }catch(e){}
+  var STORE="opsstack_utm_v1";
+  try{
+    if(has){ sessionStorage.setItem(STORE, JSON.stringify(found)); }
+    else{
+      var raw=sessionStorage.getItem(STORE);
+      if(raw){ var o=JSON.parse(raw); if(o&&typeof o==="object"){ var any=false; KEYS.forEach(function(k){ if(o[k]){ found[k]=String(o[k]).slice(0,80); any=true; } }); if(any) has=true; } }
+    }
+  }catch(e){}
+  window.opsstackUtmParams=function(){ return found; };
+  window.opsstackUtmQS=function(prefix){
+    var s=""; if(!has) return s;
+    KEYS.forEach(function(k){ if(found[k]) s+=(prefix||"&")+k+"="+encodeURIComponent(found[k]); });
+    return s;
+  };
+  function apply(){
+    if(!has) return;
+    var links=document.querySelectorAll("a[href]");
+    for(var i=0;i<links.length;i++){
+      var a=links[i], h=a.getAttribute("href");
+      if(!h||h.charAt(0)==="#") continue;
+      if(/^(mailto:|tel:|javascript:|data:)/i.test(h)) continue;
+      var u; try{ u=new URL(h, location.href); }catch(e){ continue; }
+      if(u.origin!==location.origin) continue;
+      var changed=false;
+      KEYS.forEach(function(k){ if(found[k]&&!u.searchParams.has(k)){ u.searchParams.set(k, found[k]); changed=true; } });
+      if(changed) a.setAttribute("href", u.pathname+u.search+u.hash);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", apply); else apply();
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +85,7 @@
       "name": "샘플 진단 리포트 — 부산 웹에이전시 홈페이지 10개 항목 점검",
       "description": "무료 체크리스트 10개 항목을 실제 공개 홈페이지(lifed.kr)에 적용한 샘플 진단 리포트. 공개 페이지와 소스만 2026-12-20에 직접 확인했으며 geocheck-ci 자동 검사는 실행하지 않았고 점수는 없습니다.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "inLanguage": "ko",
       "isPartOf": { "@id": "https://whdgus1021-png.github.io/#site" },
       "publisher": { "@id": "https://whdgus1021-png.github.io/#org" }
@@ -81,6 +121,11 @@
           "@type": "Question",
           "name": "내 사이트도 점검해 볼 수 있나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "네. 무료 체크리스트(/site-checklist/)로 직접 확인하거나 GEO Check(/geo-check/)로 자동 진단을 돌려볼 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "10개 항목 판정표는 어떻게 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "페이지 안의 10개 항목 판정표 요청 양식(Google Forms)에 이메일 주소를 적고 수집·이용 동의에 체크해 보내면, 확인 후 영업일 기준 2~3일 안에 A4 1장 PDF로 회신합니다. 무료이며 광고·뉴스레터는 보내지 않습니다." }
         }
       ]
     }
@@ -166,6 +211,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
 .fin>span{max-width:70ch}
 .fin a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
 .fin a:hover{border-color:var(--dim)}
+.lead{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:18px 20px 16px;margin:6px 0 0}
+.lead-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:6px;background:#fff;display:block}
+@media(max-width:600px){.lead-frame{height:720px}}
+.lead-open{font-size:12.5px;color:var(--mut);margin:10px 0 0;line-height:1.65}
+.lead-open a{color:var(--ink2);border-bottom:1px solid var(--line);text-decoration:none}
+.lead-note{font-size:12px;color:var(--mut);margin:10px 0 0;line-height:1.65}
+.lead-note a{color:var(--ink2);border-bottom:1px solid var(--line);text-decoration:none}
 </style>
 </head>
 <body>
@@ -180,6 +232,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
       <a href="#passed">통과 항목</a>
       <a href="#improve">보완 항목</a>
       <a href="#scope">확인 범위</a>
+      <a href="#rubric">판정표 받기</a>
       <a href="#faq">FAQ</a>
     </nav>
   </div>
@@ -197,6 +250,18 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
       <li>방법: 공개 페이지·소스 직접 확인</li>
       <li>점수 없음 · geocheck-ci 미실행</li>
     </ul>
+  </div>
+</section>
+
+<section class="kind" id="rubric">
+  <div class="wrap">
+    <h2>10개 항목 판정표를 이메일로 받아 볼 수 있나요?</h2>
+    <p class="sec-sub">이 리포트에 쓴 것과 같은 기준의 <strong>AI 검색 10개 항목 판정표</strong>(A4 1장 PDF)를 이메일로 보내드립니다. 아래 양식에 이메일 주소를 적고, 동의 항목에 직접 체크한 뒤 보내 주세요. 자동 발송이 아니어서 확인 후 영업일 기준 2~3일 안에 회신합니다.</p>
+    <div class="lead">
+      <iframe id="rubric-form" class="lead-frame" title="10개 항목 판정표 요청 양식 (Google Forms)" src="https://docs.google.com/forms/d/e/1FAIpQLSeiwm88eSqH-p4ELaOT3IxqfDegnVlfDbBlHS6UqpZs0PZQgA/viewform?embedded=true" loading="lazy" referrerpolicy="no-referrer">양식이 보이지 않으면 아래 링크에서 열어 주세요.</iframe>
+      <p class="lead-open">양식이 보이지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiwm88eSqH-p4ELaOT3IxqfDegnVlfDbBlHS6UqpZs0PZQgA/viewform" target="_blank" rel="noopener" data-goatcounter-click="sample-report-email-form-open">새 창에서 판정표 요청 양식 열기</a> · 메일이 편하시면 <a href="mailto:hello@opsstacklab.33mail.com?subject=10%EA%B0%9C%20%ED%95%AD%EB%AA%A9%20%ED%8C%90%EC%A0%95%ED%91%9C%20%EC%9A%94%EC%B2%AD" data-goatcounter-click="sample-report-email-mailto">hello@opsstacklab.33mail.com</a> 으로 보내 주세요.</p>
+      <p class="lead-note"><strong>이메일 수집·이용 안내</strong> — 수집 항목: 이메일 주소 · 목적: 10개 항목 판정표 회신 1회 · 보관: Google Forms 응답함에 보관하며 삭제를 요청하시면 지웁니다 · 광고·뉴스레터에는 쓰지 않습니다. 동의 체크박스는 미리 체크돼 있지 않으며, 직접 체크해야 제출됩니다. <a href="/geo-check/privacy.html">개인정보 안내</a></p>
+    </div>
   </div>
 </section>
 
@@ -260,6 +325,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
         <summary>내 사이트도 점검해 볼 수 있나요?</summary>
         <p>네. 무료 체크리스트(/site-checklist/)로 직접 확인하거나 GEO Check(/geo-check/)로 자동 진단을 돌려볼 수 있습니다.</p>
       </details>
+      <details>
+        <summary>10개 항목 판정표는 어떻게 받을 수 있나요?</summary>
+        <p>위의 <a href="#rubric">10개 항목 판정표 요청 양식</a>에 이메일 주소를 적고 수집·이용 동의에 체크해 보내면, 확인 후 영업일 기준 2~3일 안에 A4 1장 PDF로 회신합니다. 무료이며 광고·뉴스레터는 보내지 않습니다.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -320,7 +389,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
 
 <footer>
   <div class="wrap fin">
-      <span>샘플 진단 리포트 · 공개 페이지 직접 확인 · 2026-12-20 · 점수 없음 · geocheck-ci 미실행. 페이지 조회수와 상품 링크 클릭은 쿠키 없는 GoatCounter로만 집계합니다.</span>
+      <span>샘플 진단 리포트 · 공개 페이지 직접 확인 · 2026-12-20 · 점수 없음 · geocheck-ci 미실행. 페이지 조회수와 링크 클릭은 쿠키 없는 GoatCounter로만 집계하며, 판정표 요청 양식만 Google Forms를 사용합니다.</span>
     <span><a href="/">OpsStack Lab</a> · <a href="/site-checklist/">Site Checklist</a> · <a href="/geo-check/">GEO Check</a> · <a href="/geocheck-ci/">geocheck-ci</a> · <a href="/freelancer-tax-calculator/">Freelancer Tax Calculator</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="/sample-report/llms.txt">llms.txt</a> · <a href="/opsstack-guide/contact.html">문의 · Contact</a></span>
   </div>
 </footer>

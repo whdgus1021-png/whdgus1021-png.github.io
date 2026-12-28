@@ -658,10 +658,18 @@ function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return nu
 function safeSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 
 /* ?ref=... arrives from Threads, blog, Pinterest or Etsy posts.
- * Anything outside [A-Za-z0-9_-] is dropped; without ?ref we fall back to DEFAULT_REF. */
+ * Without ?ref, reuse utm_source (URL or the campaign saved earlier in this tab).
+ * Anything outside [A-Za-z0-9_-] is dropped; without either we fall back to DEFAULT_REF. */
 var REF = "";
 try {
-  var rawRef = new URLSearchParams(window.location.search).get("ref") || "";
+  var qs = new URLSearchParams(window.location.search);
+  var rawRef = qs.get("ref") || qs.get("utm_source") || "";
+  if (!rawRef) {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem("opsstack_utm_v1") || "{}");
+      if (saved && saved.utm_source) rawRef = String(saved.utm_source);
+    } catch (e2) {}
+  }
   REF = rawRef.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24);
 } catch(e) {}
 
